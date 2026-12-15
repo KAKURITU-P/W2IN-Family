@@ -42,6 +42,9 @@
     });
   }
 
+  /* Keep the toggle's state and theme-color in sync with the inline head script. */
+  applyTheme(root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light', false);
+
   /* Preview aid for screenshots: ?theme=light|dark, not persisted. */
   var previewTheme = new URLSearchParams(window.location.search).get('theme');
   if (previewTheme === 'light' || previewTheme === 'dark') applyTheme(previewTheme, false);

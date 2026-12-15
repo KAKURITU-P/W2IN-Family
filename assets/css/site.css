@@ -1228,7 +1228,7 @@ th.num {
   height: 0.45rem;
   margin-right: 0.35rem;
   border-radius: 50%;
-  background: var(--good);
+  background: var(--accent);
   vertical-align: 0.08em;
 }
 

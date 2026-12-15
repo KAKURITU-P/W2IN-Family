@@ -29,6 +29,7 @@ jobs:
           mkdir -p _site
           cp index.html clients.html w2in.html pads.html downloads.html developers.html about.html 404.html 418.html _site/
           cp -r assets i18n data _site/
+          cp LICENSE NOTICE.md _site/
           touch _site/.nojekyll
 
       - name: Upload artifact
