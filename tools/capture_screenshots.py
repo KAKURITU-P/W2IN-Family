@@ -107,6 +107,7 @@ class CDP:
 
 def capture(chrome: str, shot: dict) -> dict:
     port = free_port()
+    (ROOT / "build").mkdir(exist_ok=True)
     profile = Path(tempfile.mkdtemp(prefix="w2in-cdp-", dir=ROOT / "build"))
     process = subprocess.Popen(
         [
