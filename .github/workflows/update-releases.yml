@@ -1,0 +1,60 @@
+name: Update release data
+
+on:
+  schedule:
+    # Hourly. GitHub may delay scheduled runs under load.
+    - cron: "17 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: update-releases
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Test the updater
+        run: python -m unittest discover -s tools -p "test_*.py"
+
+      - name: Refresh release data
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python tools/update_releases.py
+
+      - name: Commit and push when changed
+        id: commit
+        run: |
+          if git diff --quiet -- data/releases.json; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            echo "No release changes; skipping commit and deploy."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/releases.json
+          git commit -m "Update release data"
+          git push
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+
+      - name: Deploy the updated site
+        if: steps.commit.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        # A push made with GITHUB_TOKEN does not trigger another workflow,
+        # so dispatch the Pages workflow explicitly.
+        run: gh workflow run pages.yml --ref main

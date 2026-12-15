@@ -1,6 +1,6 @@
 # コンテンツの参照元一覧
 
-最終確認: 2026-12-15
+最終確認: 2026-12-16
 
 このサイトの記述は、以下の一次情報から作成した。数値・機能・制限は出典に書かれている範囲だけを掲載し、利用者数・評価・受賞などの実績は追加していない。
 
@@ -9,7 +9,7 @@
 | 対象 | 主な出典 | 用途 |
 | --- | --- | --- |
 | WingRDP | `H:\AIcoder\WingRDP\README.md`、<https://github.com/KAKURITU-P/WingRDP>、GitHub Releases API（v1.5.4） | 対応端末、画面構成、機能、署名鍵の注意 |
-| SWingRDP | `H:\AIcoder\SWingRDP\README.md`、`docs/known-limitations.md`、<https://github.com/KAKURITU-P/SWingRDP>、Releases API（v1.1.6） | v1.1.6 の構成、対応端末、未検証事項、Legacy TCP |
+| SWingRDP | `H:\AIcoder\SWingRDP\README.md`、`docs/known-limitations.md`、<https://github.com/KAKURITU-P/SWingRDP>、Releases API（v1.1.7） | v1.1.7 の構成、対応端末、未検証事項、Legacy TCP |
 | W2IN 公式 Wiki | <https://github.com/KAKURITU-P/W2In/wiki>（日本語）、<https://github.com/KAKURITU-P/W2In/wiki/Home-EN>（英語） | 規格解説・Input 開発・Runtime 実装の公式技術文書 |
 | W2IN 規格 | <https://github.com/KAKURITU-P/W2In> の `README.md`、`spec/`（`01-overview.md`、`02-protocol.md`、`03-package-format.md`）、`docs/10-limitations.md`、`docs/17-input-developer-guide.md`、`spec-v1.0` タグ（制定コミット `e1abd50`、2026-12-15） | 名称、読み、設計思想、権限、セキュリティ、制限、1.0 制定 |
 | W2IN のローカル参照 | `H:\AIcoder\SWingRDP\third-party\w2in`（上流 `2b0fed6` = v0.1.0-beta.9 のスナップショット） | SDK、スキーマ、参照実装の構成確認 |

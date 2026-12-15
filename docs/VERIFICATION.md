@@ -101,7 +101,17 @@ Chrome 159 で 9 HTML ページ（index, clients, w2in, pads, downloads, develop
 - Safari / Firefox での折り返しとスクロールバーの見え方。
 - 実機のタッチスクロール。
 
-## 8. 未検証
+## 8. Release データの自動更新（2026-12-16）
+
+- `tools/test_update_releases.py`: 16 tests、OK。Latest の尊重、draft 除外、Pre-release の選定、Release なし、HTTP 403 / 通信失敗時のデータ保全、不正データの拒否、未知リポジトリの拒否、無変更時の非更新を確認。
+- 実 API との照合: 7リポジトリすべて取得。SWingRDP は `v1.1.7` が Latest だったため `data/releases.json` を v1.1.6 から更新。他の6リポジトリは既存値と一致。
+- `python tools/check_links.py`: 351 links in 9 HTML files、0 errors、0 warnings。
+- `python tools/check_i18n.py`: 640 keys、0 missing、0 unused。
+- ブラウザ（Chrome、ローカル HTTP）: clients / downloads / w2in / pads を JA / EN で確認。SWingRDP `v1.1.7`、APK / SHA256SUMS の v1.1.7 リンク、未検証事項、W2IN Box v1.0.0 を表示し、コンソールエラー 0。
+- レスポンシブ: 390 / 834 / 1440 px の clients / downloads / index / w2in / pads で横スクロールなし。
+- GitHub Actions の定期実行と変更時のコミット・Pages dispatch は、ワークフロー定義とユニットテストで確認。実運用の実行結果は公開後に確認する。
+
+## 9. 未検証
 
 - Safari、Firefox、実 Android / iOS 端末、各社 WebView。
 - スクリーンリーダー（NVDA / TalkBack など）による実機読み上げ。

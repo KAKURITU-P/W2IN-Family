@@ -46,7 +46,7 @@ W2IN-Family/
 ├── data/third-party-inputs.json
 ├── tools/                  更新・検査・スクリーンショット用
 ├── docs/                   制作記録、デプロイ、更新手順、検証
-└── .github/workflows/pages.yml
+└── .github/workflows/      Pages 公開と Release データの定期更新
 ```
 
 ## ローカルプレビュー
@@ -64,15 +64,16 @@ python -m http.server 8000
 python tools/check_links.py              # 内部リンク・アンカー
 python tools/check_links.py --external   # 外部リンクも（ネットワーク必要）
 python tools/check_i18n.py               # 英語キーの不足・未使用
+python -m unittest discover -s tools -p "test_*.py"  # Release 更新のテスト
 ```
 
-2026-12-15 時点の結果:
+直近の確認結果:
 
 | 検査 | 結果 |
 | --- | --- |
-| 内部リンク | 327 links / 9 HTML files、0 errors、0 warnings |
+| 内部リンク | 351 links / 9 HTML files、0 errors、0 warnings（2026-12-16） |
 | 外部リンク | 0 errors、0 warnings |
-| 英語キー | 617 keys、0 missing、0 unused |
+| 英語キー | 640 keys、0 missing、0 unused（2026-12-16） |
 | Lighthouse（Chromium、index / w2in / clients） | Accessibility 100、Best Practices 100、SEO 100 |
 | ブラウザコンソール | 全9ページでエラーなし |
 | 可読性レイアウト | 全9ページで横スクロールなし。表・コードは内部スクロール |
@@ -84,15 +85,20 @@ python tools/check_i18n.py               # 英語キーの不足・未使用
 
 各製品の配布元は GitHub Releases です。ポータルは実行時に GitHub API を呼びません。
 
+`.github/workflows/update-releases.yml` が1時間ごと（および手動実行）に `data/releases.json` を更新します。変更があるときだけコミットし、GitHub Pages のワークフローを dispatch します。
+
 ```powershell
+python -m unittest discover -s tools -p "test_*.py"
 python tools/update_releases.py
 ```
 
-GitHub API から最新の安定版とプレリリースを取得し、`data/releases.json` を更新します。レート制限・通信失敗時は既存データを保持します。`GITHUB_TOKEN` は環境変数からのみ読み、サイトには含めません。手順の詳細は [docs/UPDATE-PRODUCTS.md](docs/UPDATE-PRODUCTS.md)。
+Stable は GitHub の Latest 指定を尊重し、Pre-release は draft を除いた最新版を使います。取得・検証に1つでも失敗した場合は既存データを一切書き換えません。`GITHUB_TOKEN` は環境変数からのみ読み、サイトには含めません。手順の詳細は [docs/UPDATE-PRODUCTS.md](docs/UPDATE-PRODUCTS.md)。
 
 ## GitHub Pages へのデプロイ
 
 `.github/workflows/pages.yml` を同梱しています。リポジトリの **Settings → Pages → Source: GitHub Actions** を選び、`main` へ push すると、サイトに必要なファイルだけを `_site/` に集めて公開します。手動実行にも対応。
+
+Release データの更新ワークフローが `data/releases.json` をコミットした場合も、`pages.yml` を明示的に dispatch して再デプロイします（`GITHUB_TOKEN` による push は別ワークフローを起動しないため）。
 
 ブランチ配信（`main` / root）でも動きますが、その場合は `docs/` や `tools/` も公開物に含まれます。手順と注意は [docs/DEPLOY.md](docs/DEPLOY.md)。
 

@@ -1,6 +1,6 @@
 # 製品情報とリリース情報の更新手順
 
-最終確認: 2026-12-15
+最終確認: 2026-12-16
 
 ## 情報の置き場所
 
@@ -16,19 +16,39 @@
 
 ## バージョン情報の更新
 
+`data/releases.json` は GitHub Actions が1時間ごとに更新する（`.github/workflows/update-releases.yml`）。手動実行もできる。
+
+### 自動更新
+
+- 1時間間隔（毎時17分、cron `17 * * * *`）と `workflow_dispatch` に対応する。
+- 対象は `tools/update_releases.py` の `REPOSITORIES` に固定した7リポジトリだけ。未掲載製品（EasyW2IN など）を自動で追加しない。
+- Stable は GitHub の `/releases/latest`（Latest 指定）を尊重し、Pre-release は draft を除いた最新の公開版から選ぶ。
+- タグ、名称、公開日、公開済みアセット名を保存する。
+- API エラー、通信障害、レート制限（HTTP 403 / 429）では `data/releases.json` を一切書き換えず、前回の正常データを保持してジョブを失敗させる。
+- 正常に取得できた「Release なし」は `null` として保存し、取得失敗とは区別する。
+- 取得結果を検証してから JSON を生成し、既存内容と変わらなければファイルもコミットも更新しない。変更時だけコミットし、`pages.yml` を明示的に dispatch して再デプロイする。
+- `GITHUB_TOKEN` はワークフロー内だけに渡す。サイトの HTML / JavaScript には絶対に置かない。
+- 公開サイトは実行時に GitHub API を呼ばない。`data/releases.json` の読み込みに失敗しても、各製品の GitHub Releases へのリンクは残る。
+
+### 手動更新
+
 ```powershell
+python -m unittest discover -s tools -p "test_*.py"
+python tools/update_releases.py --dry-run
 python tools/update_releases.py
 git diff data/releases.json
 ```
 
-- GitHub Releases API を問い合わせ、各リポジトリの最新 Stable と最新 Pre-release を保存する。
-- `GITHUB_TOKEN` は環境変数からのみ読む。サイトの HTML / JavaScript には絶対に置かない。
-- レート制限（HTTP 403 / 429）、タイムアウト、通信失敗時は既存の値を保持し、警告を表示する。スクリプトの終了コードは 1 になるが、データは壊れない。
-- 公開サイトは実行時に GitHub API を呼ばない。`data/releases.json` の読み込みに失敗しても、各製品の GitHub Releases へのリンクは残る。
+- `--dry-run` は書き込まずに生成結果を表示する。
+- 通常の実行は、全リポジトリの取得と検証に成功した場合だけ書き込む。1つでも失敗すると終了コード 1 で、既存ファイルを変更しない。
+- `checkedAt` はデータ内容を最後に更新した日（UTC）。変更がない実行では更新しない。
+- Actions の定期実行は混雑時に遅れることがある。
+
+W2IN 規格の版（1.0）は `data/releases.json` の製品 Release とは別に管理する。規格の制定・改訂は `w2in.html` と `docs/CONTENT-SOURCES.md` を更新し、製品 Release の自動更新の対象にしない。
 
 ## 製品の追加
 
-1. `tools/update_releases.py` の `REPOSITORIES` にリポジトリ名を追加する。
+1. `tools/update_releases.py` の `REPOSITORIES` にリポジトリ名を追加する。ポータルで公開する製品だけを追加し、未掲載製品を自動で加えない。
 2. `data/releases.json` を更新する（上記スクリプト）。
 3. 該当ページ（`clients.html`、`pads.html`、`w2in.html` など）に製品の節を追加する。既存の `.product` 行を雛形にする。
 4. `data-release="リポジトリ名"` の span を置く。JavaScript が無い場合に備え、GitHub Releases へのリンクをフォールバックとして中に入れる。

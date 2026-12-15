@@ -22,7 +22,17 @@
 4. ワークフローが `_site/` にサイトだけを集めて artifact を作り、Pages へデプロイする。`tools/`、`docs/`、`README.md` などは公開物に含まれない。
 5. 公開後、<https://kakuritu-p.github.io/W2IN-Family/> で確認する。
 
-必要な権限はワークフロー内の `pages: write` と `id-token: write` のみ。外部の有料サービスは使わない。
+必要な権限は Pages 用ワークフロー内の `pages: write` と `id-token: write` のみ。外部の有料サービスは使わない。
+
+## Release データの自動更新
+
+`.github/workflows/update-releases.yml` が1時間ごと（毎時17分）と手動実行で `data/releases.json` を更新する。
+
+- 変更があるときだけ `github-actions[bot]` 名義でコミットし、`pages.yml` を dispatch して再デプロイする。変更がなければコミットも再デプロイもしない。
+- 取得・検証に失敗した場合は既存データを保持し、ジョブを失敗させる。
+- 更新ワークフローは `contents: write`（コミット）と `actions: write`（Pages ワークフローの dispatch）を使う。製品リポジトリへの書き込みは行わない。
+
+詳細は [UPDATE-PRODUCTS.md](UPDATE-PRODUCTS.md)。
 
 ## 方法 B: ブランチからの配信
 
