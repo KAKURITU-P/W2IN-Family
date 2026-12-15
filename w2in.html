@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="ja" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="meta.title.w2in">W2IN - 公開Input規格と W2IN Box</title>
+  <meta name="description" content="W2IN は HTML/CSS/JavaScript で Input パッドを作るための公開パッケージ規格と制限付き Runtime です。" data-i18n-attr="content:meta.w2in">
+  <meta name="theme-color" content="#f4f7fa">
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/site.css">
+  <script>
+    (function () {
+      var root = document.documentElement;
+      root.classList.replace('no-js', 'js');
+      try {
+        var stored = localStorage.getItem('w2in.theme');
+        root.setAttribute('data-theme', stored || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
+      } catch (error) {
+        root.setAttribute('data-theme', 'light');
+      }
+    })();
+  </script>
+  <script src="assets/js/i18n.js" defer></script>
+  <script src="assets/js/site.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="skip.link">本文へスキップ</a>
+
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="index.html" aria-label="W2IN Family ホーム" data-i18n-attr="aria-label:brand.aria">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+          <rect x="2" y="3" width="12" height="26" rx="1.5" fill="currentColor"/>
+          <rect x="17" y="3" width="13" height="11" rx="1.5" fill="var(--mark-2)"/>
+          <rect x="17" y="18" width="13" height="11" rx="1.5" fill="none" stroke="var(--mark-3)" stroke-width="2"/>
+        </svg>
+        <span class="brand-name">W2IN <span>Family</span></span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="メニューを開く" data-i18n-attr="aria-label:nav.toggle">
+        <span class="nav-toggle-bars" aria-hidden="true"></span>
+        <span class="visually-hidden" data-i18n="nav.menu">メニュー</span>
+      </button>
+      <nav class="site-nav" id="site-nav" aria-label="主要ナビゲーション" data-i18n-attr="aria-label:nav.aria">
+        <ul>
+          <li><a href="index.html" data-i18n="nav.home">ホーム</a></li>
+          <li><a href="clients.html" data-i18n="nav.clients">RDPクライアント</a></li>
+          <li><a href="w2in.html" aria-current="page" data-i18n="nav.w2in">W2IN</a></li>
+          <li><a href="pads.html" data-i18n="nav.pads">Inputパッケージ</a></li>
+          <li><a href="downloads.html" data-i18n="nav.downloads">ダウンロード</a></li>
+          <li><a href="developers.html" data-i18n="nav.developers">開発者</a></li>
+          <li><a href="about.html" data-i18n="nav.about">概要</a></li>
+        </ul>
+      </nav>
+      <div class="header-tools">
+        <div class="lang-switch" role="group" aria-label="表示言語" data-i18n-attr="aria-label:lang.group">
+          <button type="button" data-lang="ja" aria-pressed="true" lang="ja">JA</button>
+          <button type="button" data-lang="en" aria-pressed="false" lang="en">EN</button>
+        </div>
+        <button class="icon-button" id="theme-toggle" type="button" aria-label="ライト／ダークテーマを切り替え" aria-pressed="false" data-i18n-attr="aria-label:theme.toggle">
+          <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="page-head">
+      <div class="shell">
+        <span class="kicker">W2IN / Spec + Runtime</span>
+        <h1>W2IN</h1>
+        <p class="lead" data-i18n="w2in.lead">HTML / CSS / JavaScript で Input パッドを作るための、公開パッケージ規格と制限付き Runtime。読み方は「ダブリューツイン」です。</p>
+        <div class="page-head-meta">
+          <span>W2IN 0.1</span>
+          <span>PROTOCOL 1</span>
+          <span class="tag tag-beta" data-i18n="release.beta">ベータ</span>
+          <span>APACHE-2.0 + WOSP</span>
+        </div>
+      </div>
+    </div>
+
+    <nav class="page-nav" aria-label="このページの内容" data-i18n-attr="aria-label:w2in.pageNavAria">
+      <div class="shell">
+        <ul>
+          <li><a href="#what" data-i18n="w2in.nav.what">W2INとは</a></li>
+          <li><a href="#architecture" data-i18n="w2in.nav.architecture">仕組み</a></li>
+          <li><a href="#security" data-i18n="w2in.nav.security">セキュリティ</a></li>
+          <li><a href="#box">W2IN Box</a></li>
+          <li><a href="#status" data-i18n="w2in.nav.status">現状</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <section class="section" id="what" aria-labelledby="what-title">
+      <div class="shell">
+        <div class="with-aside">
+          <div class="prose">
+            <span class="kicker" data-i18n="w2in.what.kicker">01 / 概要</span>
+            <h2 id="what-title" data-i18n="w2in.what.title">Input のための公開規格</h2>
+            <p data-i18n="w2in.what.p1">W2IN は Web WingRDP Input の略で、WingRDP 系リモートデスクトップ向けの Input パッドに使う、実装に依存しないパッケージ形式と制限付き Runtime を定めます。.w2in には HTML / CSS / JavaScript と manifest が入ります。</p>
+            <p data-i18n="w2in.what.p2">Runtime は生の RDP API やネイティブ API の代わりに、権限で区切られた小さな入力 API を公開します。公式 SDK は任意で、プロトコルに従えば独自の実装も可能です。</p>
+            <p data-i18n="w2in.what.p3">特定の OS、RDP クライアント、公式 SDK、中央ストアへの依存を必須としません。W2IN は W2IN Family への所属を利用条件にしない、独立した公開規格です。</p>
+
+            <blockquote data-i18n="w2in.what.quote">「接続面は厳格に、内部実装は自由に」</blockquote>
+            <p data-i18n="w2in.what.p4">manifest、プロトコル、権限、セッションは厳格に検証します。一方で、UI フレームワーク、SDK、パッケージの内部構造、ホストへのトランスポートは実装ごとに選べます。</p>
+          </div>
+
+          <aside class="aside-box" aria-labelledby="w2in-facts-title">
+            <h3 id="w2in-facts-title" data-i18n="w2in.facts.title">仕様の現在</h3>
+            <dl class="spec-list">
+              <div><dt data-i18n="w2in.facts.name">名称</dt><dd>W2IN（ダブリューツイン）</dd></div>
+              <div><dt data-i18n="w2in.facts.full">展開</dt><dd>Web WingRDP Input</dd></div>
+              <div><dt data-i18n="w2in.facts.spec">仕様</dt><dd>0.1（Beta / Provisional）</dd></div>
+              <div><dt data-i18n="w2in.facts.protocol">プロトコル</dt><dd>version 1</dd></div>
+              <div><dt data-i18n="w2in.facts.package">パッケージ</dt><dd>.w2in（ZIP）</dd></div>
+              <div><dt data-i18n="w2in.facts.license">ライセンス</dt><dd>Apache-2.0 / WOSP</dd></div>
+            </dl>
+            <ul class="link-list">
+              <li><a href="https://github.com/KAKURITU-P/W2In" data-i18n="w2in.links.repo">W2In リポジトリ</a></li>
+              <li><a href="https://github.com/KAKURITU-P/W2In/tree/main/docs" data-i18n="w2in.links.docs">仕様文書</a></li>
+              <li><a href="developers.html" data-i18n="w2in.links.dev">開発者向け情報</a></li>
+            </ul>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="architecture" aria-labelledby="architecture-title">
+      <div class="shell">
+        <div class="section-head">
+          <div>
+            <span class="kicker" data-i18n="w2in.arch.kicker">02 / 仕組み</span>
+            <h2 id="architecture-title" data-i18n="w2in.arch.title">パッケージから RDP まで</h2>
+          </div>
+          <p class="lead section-intro" data-i18n="w2in.arch.lead">W2IN が定めるのはパッケージ、セッション、Runtime までです。ホストへのトランスポートは規格の一部ではなく、ホストごとに異なります。</p>
+        </div>
+
+        <figure class="figure">
+          <ol class="flow">
+            <li><span class="flow-label" data-i18n="w2in.flow.package">パッケージ</span><span>.w2in</span></li>
+            <li><span class="flow-label" data-i18n="w2in.flow.runtime">Runtime</span><span>W2IN Box / SWingRDP</span></li>
+            <li><span class="flow-label" data-i18n="w2in.flow.transport">Transport</span><span data-i18n="w2in.flow.transportValue">アプリ内 / Legacy TCP</span></li>
+            <li><span class="flow-label" data-i18n="w2in.flow.host">Host</span><span>WingRDP Display / SWingRDP</span></li>
+            <li><span class="flow-label" data-i18n="w2in.flow.rdp">RDP</span><span data-i18n="w2in.flow.rdpValue">接続先サーバー</span></li>
+          </ol>
+          <figcaption data-i18n="w2in.arch.caption">W2IN の範囲はパッケージと Runtime の境界まで。RDP 資格情報はパッケージに渡されません。</figcaption>
+        </figure>
+
+        <div class="with-aside">
+          <div class="prose">
+            <h3 data-i18n="w2in.arch.layersTitle">4つの層</h3>
+            <dl class="spec-list">
+              <div><dt data-i18n="w2in.arch.layer1">パッケージ層</dt><dd data-i18n="w2in.arch.layer1.text">ZIP レイアウト、manifest、任意の整合性と署名、権限宣言。実装非依存。</dd></div>
+              <div><dt data-i18n="w2in.arch.layer2">セッション層</dt><dd data-i18n="w2in.arch.layer2.text">WebView と Runtime の間のメッセージ。プロトコル version 1。</dd></div>
+              <div><dt data-i18n="w2in.arch.layer3">Runtime層</dt><dd data-i18n="w2in.arch.layer3.text">権限、承認、押下台帳、リソース制限、管理 UI の強制。</dd></div>
+              <div><dt data-i18n="w2in.arch.layer4">トランスポート層</dt><dd data-i18n="w2in.arch.layer4.text">ホストへの入力経路。W2IN 仕様の一部ではありません。</dd></div>
+            </dl>
+            <p data-i18n="w2in.arch.p1">.w2in は拡張子以外に独自ヘッダを持たない ZIP です。最小構成は manifest.json と、manifest の entry が指す HTML だけです。整合性ハッシュと Ed25519 署名は任意ですが、署名付きパッケージには整合性が必須です。</p>
+            <p data-i18n="w2in.arch.p2">HTML は Runtime が管理する制限付き WebView で動きます。パッケージごとに origin を分け、CSP を適用し、ネットワークとネイティブ API を拒否します。file:// や任意の URL への遷移も許可しません。</p>
+          </div>
+
+          <aside class="aside-box" aria-labelledby="terms-title">
+            <h3 id="terms-title" data-i18n="w2in.terms.title">用語</h3>
+            <dl class="spec-list">
+              <div><dt data-i18n="w2in.terms.package">パッケージ</dt><dd data-i18n="w2in.terms.package.text">.w2in ファイル。manifest、HTML、任意の資産。</dd></div>
+              <div><dt data-i18n="w2in.terms.runtime">Runtime</dt><dd data-i18n="w2in.terms.runtime.text">パッケージを検証・実行するホスト。W2IN Box など。</dd></div>
+              <div><dt data-i18n="w2in.terms.host">Host</dt><dd data-i18n="w2in.terms.host.text">RDP を表示する側。WingRDP Display、SWingRDP。</dd></div>
+              <div><dt data-i18n="w2in.terms.session">セッション</dt><dd data-i18n="w2in.terms.session.text">1つのパッケージの実行状態。</dd></div>
+              <div><dt data-i18n="w2in.terms.approval">承認</dt><dd data-i18n="w2in.terms.approval.text">利用者が実行と権限付与を明示的に許可すること。</dd></div>
+              <div><dt data-i18n="w2in.terms.ledger">押下台帳</dt><dd data-i18n="w2in.terms.ledger.text">送った key / button の down を追跡し、必ず up に戻す状態。</dd></div>
+              <div><dt data-i18n="w2in.terms.effective">実効権限</dt><dd data-i18n="w2in.terms.effective.text">宣言 ∩ 承認 ∩ 実装。</dd></div>
+            </dl>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="security" aria-labelledby="security-title">
+      <div class="shell">
+        <div class="section-head">
+          <div>
+            <span class="kicker" data-i18n="w2in.sec.kicker">03 / セキュリティ</span>
+            <h2 id="security-title" data-i18n="w2in.sec.title">権限と限界</h2>
+          </div>
+          <p class="lead section-intro" data-i18n="w2in.sec.lead">W2IN は Beta であり、第三者監査済みでも、完全な保護を約束するものでもありません。できることと、まだできていないことを分けて説明します。</p>
+        </div>
+
+        <div class="with-aside">
+          <div class="prose">
+            <h3 data-i18n="w2in.sec.modelTitle">権限モデル</h3>
+            <p data-i18n="w2in.sec.model1">パッケージは既定で untrusted です。署名の有無は信頼の代わりになりません。権限は既定で拒否され、manifest の宣言、利用者の承認、Runtime の実装のすべてが揃ったものだけが有効になります。</p>
+            <p data-i18n="w2in.sec.model2">入力の送出には、ハンドシェイク済みで前面にある有効な実行セッションが必要です。パッケージに公開されるのは許可された入力と保存だけで、生の RDP、ファイル、ソケット、Android 入力、プロセス API は公開されません。</p>
+
+            <h3 data-i18n="w2in.sec.limitsTitle">現時点の限界</h3>
+            <ul>
+              <li data-i18n="w2in.sec.l1">仕様は 0.1 の暫定版で、実装から得た知見で改訂されます。互換性は保証されません。</li>
+              <li data-i18n="w2in.sec.l2">署名は「この manifest がこの鍵の持ち主に作られた」ことを示すだけで、発行者が誰かは保証しません。信頼の根（trust anchor）は未定義で、参照実装は TOFU の鍵指紋ピン留めのみです。</li>
+              <li data-i18n="w2in.sec.l3">Legacy TCP アダプタは認証も ack も持たず、IPv4 ループバック限定・1クライアントです。これは相互運用のためのアダプタで、W2IN の標準トランスポートではありません。</li>
+              <li data-i18n="w2in.sec.l4">実 RDP セッションへの最終注入は未検証です。Beta の証跡は WingRDP Display の入力ハンドラによる受信までです。</li>
+              <li data-i18n="w2in.sec.l5">アクセシビリティ監査と性能の定量評価は未実施です。WebView の実装差、パッケージ ID のグローバル一意性なども未解決です。</li>
+            </ul>
+
+            <div class="callout callout-warn">
+              <span class="callout-title" data-i18n="w2in.sec.calloutTitle">認証なしの経路</span>
+              <p data-i18n="w2in.sec.callout">Legacy TCP はループバックでも接続元を認証しません。同一端末の別アプリが接続できます。W2IN はこの制約を「untrusted 経路」として扱い、認証付きトランスポートは将来の別経路として設計します。</p>
+            </div>
+          </div>
+
+          <aside class="aside-box" aria-labelledby="perm-title">
+            <h3 id="perm-title" data-i18n="w2in.sec.permTitle">コア権限</h3>
+            <ul class="small" style="padding-left: 1.1em;">
+              <li><code>input.keyboard</code></li>
+              <li><code>input.pointer</code></li>
+              <li><code>input.scroll</code></li>
+              <li><code>input.text</code></li>
+              <li><code>storage.private</code></li>
+              <li><code>display.info</code></li>
+              <li><code>storage.document</code></li>
+              <li><code>feedback.haptic</code></li>
+              <li><code>clipboard.write</code></li>
+              <li><code>system.share</code></li>
+            </ul>
+            <p class="fine" data-i18n="w2in.sec.permNote">ホスト拡張: input.display-touch, session.disconnect。詳細は開発者向け情報へ。</p>
+            <ul class="link-list">
+              <li><a href="https://github.com/KAKURITU-P/W2In/blob/main/docs/03-spec.md" data-i18n="w2in.sec.specLink">仕様 03</a></li>
+              <li><a href="https://github.com/KAKURITU-P/W2In/blob/main/docs/10-limitations.md" data-i18n="w2in.sec.limitsLink">制限 10</a></li>
+            </ul>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="box" aria-labelledby="box-title">
+      <div class="shell">
+        <div class="product" style="border-top: 0;">
+          <img class="product-icon" src="assets/icons/w2in-box.png" alt="" width="46" height="46">
+          <div class="product-body">
+            <h2 class="product-title" id="box-title">W2IN Box</h2>
+            <p class="product-meta"><span>ANDROID</span><span data-i18n="w2in.box.meta">参照Runtime</span><span>W2IN 0.1</span></p>
+            <p data-i18n="w2in.box.summary">.w2in パッケージを実行する Android 向け参照 Runtime。WingRDP Display の外部 Input として動きます。</p>
+          </div>
+          <div class="product-side">
+            <span class="release-chip" data-release="W2In"><a href="https://github.com/KAKURITU-P/W2In/releases">GitHub Releases</a></span>
+            <a class="small-link" href="https://github.com/KAKURITU-P/W2In">github.com/KAKURITU-P/W2In</a>
+          </div>
+        </div>
+
+        <div class="with-aside" style="margin-top: 1.6rem;">
+          <div class="prose">
+            <p data-i18n="w2in.box.p1">W2IN Box は Android 向けの参照 Runtime です。RDP クライアントそのものではなく、.w2in の Input パッドを検証・承認・実行し、ホストへ入力を渡します。未改変の WingRDP Display へは既存 TCP アダプタ経由で送ります。</p>
+            <p data-i18n="w2in.box.p2">WingRDP Display を起動し、W2IN Box でパッケージを選び、権限を確認してからパッドを使います。VN / FX パッケージは「Import .w2in」で追加できます。</p>
+
+            <h3 data-i18n="w2in.box.usageTitle">使い方の流れ</h3>
+            <ol>
+              <li data-i18n="w2in.box.u1">WingRDP Display を起動する（ローカル入力リスナー 127.0.0.1:3390）。</li>
+              <li data-i18n="w2in.box.u2">W2IN Box を開き、パッケージの承認画面で権限を確認する。</li>
+              <li data-i18n="w2in.box.u3">.w2in をインポートする場合は「Import .w2in」を使う。</li>
+              <li data-i18n="w2in.box.u4">パッドを操作する。切断時は押下状態が解放される。</li>
+            </ol>
+
+            <div class="callout callout-note">
+              <span class="callout-title" data-i18n="w2in.box.verifiedTitle">検証済みと未検証</span>
+              <p data-i18n="w2in.box.verified">README の検証記録では、A142（Android 16 / API 36）と Sony G8341（LineageOS / Android 14 / API 34）で、未改変 WingRDP Display のログが入力受信まで確認されています。実 RDP セッションへの最終注入は未検証です。A142 は LG WING ではありません。</p>
+            </div>
+          </div>
+
+          <aside class="aside-box" aria-labelledby="box-aside-title">
+            <h3 id="box-aside-title" data-i18n="w2in.box.asideTitle">配布と前提</h3>
+            <dl class="spec-list">
+              <div><dt data-i18n="w2in.box.a1">配布物</dt><dd>W2IN-Box.apk</dd></div>
+              <div><dt data-i18n="w2in.box.a2">チャネル</dt><dd data-i18n="w2in.box.a2v">ベータ（Pre-release）</dd></div>
+              <div><dt data-i18n="w2in.box.a3">ホスト</dt><dd data-i18n="w2in.box.a3v">未改変 WingRDP Display</dd></div>
+              <div><dt data-i18n="w2in.box.a4">検証環境</dt><dd data-i18n="w2in.box.a4v">adb と API 28 以上の端末</dd></div>
+              <div><dt data-i18n="w2in.box.a5">ライセンス</dt><dd>Apache-2.0</dd></div>
+            </dl>
+            <ul class="link-list">
+              <li><a href="https://github.com/KAKURITU-P/W2In/releases" data-i18n="w2in.box.download">W2IN Box の Releases</a></li>
+              <li><a href="https://github.com/KAKURITU-P/W2In/blob/main/docs/17-input-developer-guide.md" data-i18n="w2in.box.devGuide">Input 開発者ガイド</a></li>
+            </ul>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="status" aria-labelledby="status-title">
+      <div class="shell">
+        <div class="section-head">
+          <div>
+            <span class="kicker" data-i18n="w2in.status.kicker">04 / 現状</span>
+            <h2 id="status-title" data-i18n="w2in.status.title">実装の状態</h2>
+          </div>
+          <p class="lead section-intro" data-i18n="w2in.status.lead">公開 README の Status と limitation に基づく要約です。「実装済み」は検証の完了や全端末での動作を意味しません。</p>
+        </div>
+
+        <div class="table-wrap" tabindex="0" role="region" aria-labelledby="status-caption">
+          <table>
+            <caption id="status-caption" data-i18n="w2in.status.caption">W2IN の実装状況（Beta）</caption>
+            <thead>
+              <tr><th scope="col" data-i18n="w2in.status.item">項目</th><th scope="col" data-i18n="w2in.status.state">状態</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row" data-i18n="w2in.status.spec">仕様</th><td data-i18n="w2in.status.spec.v">0.1 Beta。暫定で、改訂されます。</td></tr>
+              <tr><th scope="row" data-i18n="w2in.status.package">パッケージ形式・manifest・任意の整合性</th><td data-i18n="w2in.status.package.v">実装済み。決定的ビルド、任意の分離 Ed25519 署名。</td></tr>
+              <tr><th scope="row" data-i18n="w2in.status.core">Runtime Core</th><td data-i18n="w2in.status.core.v">実装済み（セッション、権限の積集合、台帳、制限、保存）。</td></tr>
+              <tr><th scope="row" data-i18n="w2in.status.sandbox">WebView サンドボックス</th><td data-i18n="w2in.status.sandbox.v">実装済み（パッケージ別 origin、CSP、ネットワーク拒否）。</td></tr>
+              <tr><th scope="row" data-i18n="w2in.status.box">W2IN Box APK</th><td data-i18n="w2in.status.box.v">ビルド済み・ベータ配布。</td></tr>
+              <tr><th scope="row" data-i18n="w2in.status.injection">実 RDP への最終注入</th><td data-i18n="w2in.status.injection.v">未検証。証跡は Display の入力ハンドラまで。</td></tr>
+              <tr><th scope="row" data-i18n="w2in.status.a11y">アクセシビリティ監査</th><td data-i18n="w2in.status.a11y.v">未実施。</td></tr>
+              <tr><th scope="row" data-i18n="w2in.status.perf">性能の定量評価</th><td data-i18n="w2in.status.perf.v">未実施。</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="button-row">
+          <a class="btn btn-primary" href="developers.html" data-i18n="w2in.status.devButton">Input を作る</a>
+          <a class="btn" href="pads.html" data-i18n="w2in.status.padsButton">公式 Input を見る</a>
+          <a class="btn" href="downloads.html" data-i18n="w2in.status.downloadButton">ダウンロード案内</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell footer-grid">
+      <div class="footer-about">
+        <a class="brand footer-brand" href="index.html">
+          <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+            <rect x="2" y="3" width="12" height="26" rx="1.5" fill="currentColor"/>
+            <rect x="17" y="3" width="13" height="11" rx="1.5" fill="var(--mark-2)"/>
+            <rect x="17" y="18" width="13" height="11" rx="1.5" fill="none" stroke="var(--mark-3)" stroke-width="2"/>
+          </svg>
+          <span class="brand-name">W2IN <span>Family</span></span>
+        </a>
+        <p data-i18n="footer.note">二画面RDPクライアント、公開Input規格 W2IN、Inputパッケージのポータル。</p>
+        <p class="footer-fine" data-i18n="footer.noTrack">このサイトは広告・アクセス解析・追跡スクリプトを使用していません。</p>
+      </div>
+      <nav class="footer-nav" aria-label="サイト内リンク" data-i18n-attr="aria-label:footer.navAria">
+        <h2 class="footer-heading" data-i18n="footer.site">サイト</h2>
+        <ul>
+          <li><a href="index.html" data-i18n="nav.home">ホーム</a></li>
+          <li><a href="clients.html" data-i18n="nav.clients">RDPクライアント</a></li>
+          <li><a href="w2in.html" data-i18n="nav.w2in">W2IN</a></li>
+          <li><a href="pads.html" data-i18n="nav.pads">Inputパッケージ</a></li>
+          <li><a href="downloads.html" data-i18n="nav.downloads">ダウンロード</a></li>
+          <li><a href="developers.html" data-i18n="nav.developers">開発者</a></li>
+          <li><a href="about.html" data-i18n="nav.about">概要</a></li>
+        </ul>
+      </nav>
+      <div class="footer-meta">
+        <h2 class="footer-heading" data-i18n="footer.project">プロジェクト</h2>
+        <ul>
+          <li><a href="https://github.com/KAKURITU-P/W2IN-Family">GitHub: W2IN-Family</a></li>
+          <li><a href="about.html#licenses" data-i18n="footer.licenses">ライセンスと帰属</a></li>
+          <li><a href="developers.html#portal" data-i18n="footer.portalDev">ポータルの更新</a></li>
+        </ul>
+        <p class="footer-fine">© <span data-current-year>2026</span> W2IN contributors · <a class="footer-egg" href="418.html" aria-label="HTTP 418: I'm a teapot" title="HTTP 418: I'm a teapot">418</a></p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

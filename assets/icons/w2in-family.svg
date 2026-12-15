@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="W2IN Family">
+  <rect x="2" y="3" width="12" height="26" rx="1.5" fill="#2e6fa0"/>
+  <rect x="17" y="3" width="13" height="11" rx="1.5" fill="#1d7e93"/>
+  <rect x="17" y="18" width="13" height="11" rx="1.5" fill="none" stroke="#805b78" stroke-width="2"/>
+</svg>

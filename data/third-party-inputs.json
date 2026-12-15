@@ -1,0 +1,13 @@
+{
+  "updated": "2026-12-15",
+  "policy": "Only third-party W2IN Inputs listed with the author's permission and a clear license are shown. No .w2in package files are redistributed by this portal.",
+  "schema": {
+    "name": "Display name of the Input",
+    "author": "Author or team name",
+    "url": "https:// link to the author's project page",
+    "version": "Published package version",
+    "license": "SPDX license identifier",
+    "description": { "ja": "Japanese description", "en": "English description" }
+  },
+  "items": []
+}

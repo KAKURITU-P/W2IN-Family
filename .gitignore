@@ -1,0 +1,5 @@
+build/
+_site/
+*.tmp
+Thumbs.db
+.DS_Store

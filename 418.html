@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="ja" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="meta.title.418">418 I'm a Teapot - W2IN Family</title>
+  <meta name="description" content="HTTP 418 のイースターエッグ。通常のサイト閲覧には影響しません。">
+  <meta name="theme-color" content="#f4f7fa">
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/site.css">
+  <script>
+    (function () {
+      var root = document.documentElement;
+      root.classList.replace('no-js', 'js');
+      try {
+        var stored = localStorage.getItem('w2in.theme');
+        root.setAttribute('data-theme', stored || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
+      } catch (error) {
+        root.setAttribute('data-theme', 'light');
+      }
+    })();
+  </script>
+  <script src="assets/js/i18n.js" defer></script>
+  <script src="assets/js/site.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="skip.link">本文へスキップ</a>
+
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="index.html" aria-label="W2IN Family ホーム" data-i18n-attr="aria-label:brand.aria">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+          <rect x="2" y="3" width="12" height="26" rx="1.5" fill="currentColor"/>
+          <rect x="17" y="3" width="13" height="11" rx="1.5" fill="var(--mark-2)"/>
+          <rect x="17" y="18" width="13" height="11" rx="1.5" fill="none" stroke="var(--mark-3)" stroke-width="2"/>
+        </svg>
+        <span class="brand-name">W2IN <span>Family</span></span>
+      </a>
+      <div class="header-tools" style="margin-left:auto;">
+        <div class="lang-switch" role="group" aria-label="表示言語" data-i18n-attr="aria-label:lang.group">
+          <button type="button" data-lang="ja" aria-pressed="true" lang="ja">JA</button>
+          <button type="button" data-lang="en" aria-pressed="false" lang="en">EN</button>
+        </div>
+        <button class="icon-button" id="theme-toggle" type="button" aria-label="ライト／ダークテーマを切り替え" aria-pressed="false" data-i18n-attr="aria-label:theme.toggle">
+          <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="page-head">
+      <div class="shell">
+        <span class="kicker" data-i18n="teapot.kicker">Easter Egg / HTTP 418</span>
+        <div class="teapot-hero">
+          <div>
+            <p class="teapot-code" aria-hidden="true">418</p>
+            <h1 data-i18n="teapot.title">私はティーポットです。</h1>
+            <p class="lead" data-i18n="teapot.lead">HTTP 418 のイースターエッグです。通常のサイト閲覧には影響しません。フッターの片隅の「418」からだけ到達できます。</p>
+          </div>
+          <figure class="teapot-figure">
+            <svg viewBox="0 0 320 220" role="img" aria-labelledby="teapot-svg-title teapot-svg-desc">
+              <title id="teapot-svg-title">HTTP 418 teapot</title>
+              <desc id="teapot-svg-desc">A line drawing of a teapot with steam.</desc>
+              <g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M70 108h150v42a50 50 0 0 1-50 50h-50a50 50 0 0 1-50-50z" fill="var(--surface-2)"/>
+                <path d="M70 122c-24-4-38 10-38 28s16 30 38 26"/>
+                <path d="M220 118c22-2 36-12 48-24l12 10c-16 20-33 33-60 38"/>
+                <path d="M105 88h80v16h-80z" fill="var(--surface)"/>
+                <path d="M135 88V78h20v10"/>
+                <path d="M145 68h0"/>
+                <circle cx="145" cy="70" r="8" fill="var(--surface)"/>
+                <path d="M100 200h90" />
+                <path d="M118 52c-6-8 6-12 0-22" stroke="var(--mark-2)"/>
+                <path d="M148 52c-6-8 6-12 0-22" stroke="var(--mark-2)"/>
+                <path d="M178 52c-6-8 6-12 0-22" stroke="var(--mark-2)"/>
+              </g>
+              <g font-family="monospace" font-size="13" fill="var(--mark-3)">
+                <text x="122" y="140">418</text>
+              </g>
+            </svg>
+            <figcaption data-i18n="teapot.figure">図: HTTP 418 のティーポット（線画）</figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+
+    <section class="section" aria-labelledby="teapot-about-title">
+      <div class="shell with-aside">
+        <div class="prose">
+          <h2 id="teapot-about-title" data-i18n="teapot.about.title">これは何か</h2>
+          <p data-i18n="teapot.about.p1">418 は「I'm a Teapot」として知られる HTTP ステータスコードです。1998年4月1日の RFC 2324（Hyper Text Coffee Pot Control Protocol、HTCPCP）に由来するジョーク仕様で、コーヒーポットの代わりにティーポットへコーヒーを淹れる要求を拒否するために使われました。</p>
+          <p data-i18n="teapot.about.p2">現在の HTTP 仕様（RFC 9110）では 418 は未使用（Unused）として残されています。このサイトでは遊びのページとしてのみ使い、通常のエラー処理やナビゲーションには関与しません。</p>
+          <pre><code>HTTP/1.1 418 I'm a Teapot</code></pre>
+          <div class="button-row">
+            <a class="btn btn-primary" href="index.html" data-i18n="teapot.back">ポータルへ戻る</a>
+            <a class="btn" href="downloads.html" data-i18n="teapot.downloads">ダウンロード</a>
+            <a class="btn" href="developers.html" data-i18n="teapot.developers">開発者向け情報</a>
+          </div>
+        </div>
+
+        <aside class="aside-box" aria-labelledby="teapot-facts-title">
+          <h3 id="teapot-facts-title" data-i18n="teapot.facts.title">仕様メモ</h3>
+          <dl class="spec-list">
+            <div><dt data-i18n="teapot.facts.status">ステータス</dt><dd>418 I'm a Teapot</dd></div>
+            <div><dt data-i18n="teapot.facts.origin">由来</dt><dd>RFC 2324 (HTCPCP), 1998</dd></div>
+            <div><dt data-i18n="teapot.facts.now">現在</dt><dd data-i18n="teapot.facts.nowValue">RFC 9110 では未使用（Unused）</dd></div>
+            <div><dt data-i18n="teapot.facts.here">このサイト</dt><dd data-i18n="teapot.facts.hereValue">イースターエッグ。通常の閲覧には影響なし。</dd></div>
+          </dl>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell">
+      <p class="fine" style="margin:0;">W2IN Family · <a href="https://github.com/KAKURITU-P/W2IN-Family">GitHub</a> · Apache-2.0 · <span aria-hidden="true">418</span></p>
+    </div>
+  </footer>
+</body>
+</html>

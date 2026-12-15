@@ -1,0 +1,46 @@
+# コンテンツの参照元一覧
+
+最終確認: 2026-12-15
+
+このサイトの記述は、以下の一次情報から作成した。数値・機能・制限は出典に書かれている範囲だけを掲載し、利用者数・評価・受賞などの実績は追加していない。
+
+## 製品とプロジェクト
+
+| 対象 | 主な出典 | 用途 |
+| --- | --- | --- |
+| WingRDP | `H:\AIcoder\WingRDP\README.md`、<https://github.com/KAKURITU-P/WingRDP>、GitHub Releases API（v1.4.2） | 対応端末、画面構成、機能、署名鍵の注意 |
+| SWingRDP | `H:\AIcoder\SWingRDP\README.md`、`docs/known-limitations.md`、<https://github.com/KAKURITU-P/SWingRDP>、Releases API（v1.0.0） | v1.0.0 の構成、対応端末、未検証事項、Legacy TCP |
+| W2IN 規格 | <https://github.com/KAKURITU-P/W2In> の `README.md`、`docs/03-spec.md`、`docs/05-package-format.md`、`docs/10-limitations.md`、`docs/17-input-developer-guide.md` | 名称、読み、設計思想、権限、セキュリティ、制限 |
+| W2IN のローカル参照 | `H:\AIcoder\SWingRDP\third-party\w2in`（上流 `2b0fed6` = v0.1.0-beta.9 のスナップショット） | SDK、スキーマ、参照実装の構成確認 |
+| W2IN Box | W2In リポジトリの `README.md`、Releases API（v0.1.0-beta.9） | 参照 Runtime、検証端末、Beta の位置付け |
+| W2In-Pads | <https://github.com/KAKURITU-P/W2In-Pads> の `README.md`、Releases API（v0.2.3） | VN / FX パッケージ、署名、忠実性、未確認事項 |
+| WingRDPad VN | <https://github.com/KAKURITU-P/WingRDPad-VN> の `README.md`、Releases API（V1.0.1） | 機能、操作方法、TCP 接続 |
+| WingRDPad FX | <https://github.com/KAKURITU-P/WingRDPad-FX> の `README.md`、Releases API（V1.0.1） | グリッド、プリセット、JSON |
+| WingRDPass | <https://github.com/KAKURITU-P/WingRDPass> の `README.md`、Releases API（v0.1.0） | 暫定 RFCOMM リレー、未実装機能 |
+
+## ライセンスと帰属
+
+| 対象 | 出典 |
+| --- | --- |
+| WingRDP | リポジトリの `LICENSE`（Apache-2.0） |
+| SWingRDP | リポジトリの `LICENSE`（Apache-2.0） |
+| W2In / W2IN Box | リポジトリの `LICENSE` と `WOSP.md`（Apache-2.0 + W2IN Open Specification Policy） |
+| W2In-Pads | リポジトリの `LICENSE`（Apache-2.0） |
+| WingRDPad VN / FX | 各リポジトリの `LICENSE`（Apache-2.0） |
+| WingRDPass | リポジトリの `LICENSE`（Apache-2.0） |
+| アイコン | 各製品リポジトリの launcher icon。詳細は `NOTICE.md` |
+
+## バージョン情報
+
+- `data/releases.json` は 2026-12-15 時点の GitHub Releases のキャッシュ。
+- 安定版は GitHub で `prerelease=false` の最新リリース、プレリリースは `prerelease=true` の最新リリース。
+- 正式な情報は各リポジトリの GitHub Releases を参照する。更新は `python tools/update_releases.py`。
+
+## 方針
+
+- 未検証の機能を動作保証済みとして扱わない。
+- W2IN のセキュリティを過大評価しない。
+- 旧 Input Runtime APK を現行 SWingRDP の機能として紹介しない。
+- 製品ごとのライセンスを一括りにしない。
+- 存在しない実績・企業情報・連絡先を生成しない。
+- 実際のアプリ画面ではない画像をスクリーンショットとして扱わない。

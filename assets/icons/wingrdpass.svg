@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" role="img" aria-label="WingRDPass">
+  <rect width="24" height="24" rx="4" fill="#4f46e5"/>
+  <path fill="#4f46e5" d="M4 5h16v3H4zM4 10h16v3H4zM4 15h16v3H4z"/>
+  <path fill="#fff" d="M7 6h10v1H7zM7 11h10v1H7zM7 16h10v1H7z"/>
+</svg>

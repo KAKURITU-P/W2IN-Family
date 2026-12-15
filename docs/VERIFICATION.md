@@ -1,0 +1,69 @@
+# 検証記録
+
+実施日: 2026-12-15
+
+環境: Windows / Google Chrome 159.0.8154.59（ヘッドレス、CDP）/ Python 3.11.9 / git 2.49.0
+
+## 1. リンク検査
+
+```text
+python tools/check_links.py
+checked 327 links in 9 HTML files: 0 errors, 0 warnings
+
+python tools/check_links.py --external
+checked 327 links in 11 HTML files: 0 errors, 0 warnings
+```
+
+- 外部検査は作業中の一時 HTML 2 件が残っている時点で実行したが、それらに外部リンクはないため、最終 9 ファイルと同じ 327 リンクが対象。
+- 内部リンクは `#fragment` の存在まで検査。
+- 外部リンクは 2026-12-15 時点で到達可能だった。GitHub の将来の変更で無効になる可能性はある。
+
+## 2. バイリンガル検査
+
+```text
+python tools/check_i18n.py
+checked 617 keys: 0 missing, 0 unused
+```
+
+日本語は HTML、英語は `i18n/en.json`。キーの不足と未使用を検査した。
+
+## 3. ブラウザ検査
+
+Chrome 159 で 9 HTML ページ（index, clients, w2in, pads, downloads, developers, about, 404, 418）を順に開いた。
+
+- コンソールエラー: 全ページ 0。
+- 壊れた画像: 0。
+- `data-release` の表示: clients / pads / downloads / w2in / home の該当箇所で GitHub Releases のタグに置換されることを確認（例: `v1.4.2 Stable`, `v0.1.0-beta.9 Pre-release`）。
+- `data-release-assets`: downloads で配布ファイル名を表示。
+- 言語切替（JA → EN）: `html lang="en"`、タイトル、ナビ、本文が英語になる。`clients.choose.a4` の内部リンクも英語版で保持される。
+- テーマ切替: `data-theme` が dark ↔ light になり、`localStorage` に保存される。背景色の切替も確認。
+- モバイルナビ（390×844 のエミュレーション）:
+  - 初期: `aria-expanded=false`、nav は `display:none`。
+  - 開く: `aria-expanded=true`、nav は高さ 369 px で表示。
+  - Escape: 閉じ、フォーカスはトグルへ戻る。
+  - 再び開く → 先頭リンクで `index.html` へ遷移。
+- 横スクロール（390×844、全9ページ）: `scrollWidth` が 390 と一致。`developers.html` は最初 617 px に広がった（長いコードブロックがグリッドのトラックを押し広げた）ため、グリッド子要素に `min-width: 0` を追加して修正し、再確認した。
+
+## 4. Lighthouse（Chromium）
+
+| ページ | Accessibility | Best Practices | SEO |
+| --- | --- | --- | --- |
+| `index.html` | 100 | 100 | 100 |
+| `w2in.html` | 100 | 100 | 100 |
+| `clients.html` | 100 | 100 | 100 |
+
+初回はフッターの「418」リンクのコントラスト比が 3.31:1 で減点された（Accessibility 96–97）。色を `--muted` に変更し、再計測で 100 になった。レイアウト修正後の最終 CSS でも `index.html` を再計測し、100 / 100 / 100 を確認。
+
+## 5. スクリーンショット
+
+`python tools/capture_screenshots.py` で 1440×900（PC、ライト / ダーク）、390×844（スマートフォン、ライト / ダーク）、1000×760（418）を撮影。詳細は [SCREENSHOTS.md](SCREENSHOTS.md)。
+
+## 6. 未検証
+
+- GitHub Pages への実デプロイ（未公開。ワークフローは構成のみ）。
+- Safari、Firefox、実 Android / iOS 端末、各社 WebView。
+- スクリーンリーダー（NVDA / TalkBack など）による実機読み上げ。
+- 印刷 / PDF。
+- 高コントラストモード、200% ズームなどの支援技術設定。
+- JavaScript 無効時の英語表示（仕様上は日本語のまま）。
+- 実 RDP サーバーへの接続や、各 Android 製品の動作。ポータルは upstream の公開資料を要約している。
