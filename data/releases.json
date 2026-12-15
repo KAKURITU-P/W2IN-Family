@@ -6,8 +6,8 @@
       "url": "https://github.com/KAKURITU-P/SWingRDP",
       "releases": "https://github.com/KAKURITU-P/SWingRDP/releases",
       "stable": {
-        "tag": "v1.1.5",
-        "name": "SWingRDP v1.1.5",
+        "tag": "v1.1.6",
+        "name": "SWingRDP v1.1.6",
         "publishedAt": "2026-12-15",
         "assets": [
           "SHA256SUMS.txt",

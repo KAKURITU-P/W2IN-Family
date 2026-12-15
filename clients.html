@@ -196,11 +196,12 @@
               <li data-i18n="clients.swingrdp.f3">Legacy TCPは既定で無効。有効にしたときだけIPv4ループバック 127.0.0.1:3390 で待ち受けます。</li>
               <li data-i18n="clients.swingrdp.f4">RDP解像度とInputの分割比率は独立。表示言語、テーマ、分割比率、ヒンジ回避を設定できます。</li>
               <li data-i18n="clients.swingrdp.f5">FreeRDPによる接続、TLS/NLA、証明書検証。接続先ごとの信頼例外はSHA-256の確認後。</li>
+              <li data-i18n="clients.swingrdp.f6">リモート音声のオン／オフと品質（標準／低帯域）。設定は接続・再接続時にFreeRDPへ渡されます。</li>
             </ul>
 
             <div class="callout callout-note">
               <span class="callout-title" data-i18n="clients.swingrdp.status.title">検証状況</span>
-              <p data-i18n="clients.swingrdp.status.text">公開資料では、実機UIの目視比較、縦横画面・Fold・分割比率変更・Activity再生成、認証済みRDPへの実入力配送、セッション継続、IME表示中のBack、全画面からの復帰などが未検証です。16 KiBページ端末、Bluetooth RFCOMM、ChromeOSも未検証です。</p>
+              <p data-i18n="clients.swingrdp.status.text">公開資料では、実機UIの目視比較、縦横画面・Fold・分割比率変更・Activity再生成、認証済みRDPへの実入力配送、セッション継続、IME表示中のBack、全画面からの復帰などが未検証です。16 KiBページ端末、Bluetooth RFCOMM、ChromeOSも未検証です。v1.1.6 では、実際の音声出力、実サーバーとの音声フォーマット交渉、音量・出力経路の変更、バックグラウンド再生も未検証です。</p>
             </div>
 
             <div class="callout callout-warn">
@@ -275,6 +276,11 @@
                 <th scope="row" data-i18n="clients.compare.standardInput">標準Input</th>
                 <td data-i18n="clients.compare.standardInput.wing">WingRDP Input（キーボード / タッチパッド）</td>
                 <td data-i18n="clients.compare.standardInput.swing">W2IN Input（.w2in）</td>
+              </tr>
+              <tr>
+                <th scope="row" data-i18n="clients.compare.audio">リモート音声</th>
+                <td data-i18n="clients.compare.audio.wing">オン／オフ、標準／低帯域</td>
+                <td data-i18n="clients.compare.audio.swing">オン／オフ、標準／低帯域</td>
               </tr>
               <tr>
                 <th scope="row" data-i18n="clients.compare.customInput">カスタムInput</th>
