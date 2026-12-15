@@ -22,8 +22,17 @@ python tools/capture_screenshots.py
 
 - 必要: Google Chrome（または Chromium）と Python パッケージ `websocket-client`。
 - `--chrome <path>` でブラウザの場所を指定できます。
+- `--base` でサイトのベース URL を変更できます（サブディレクトリ配信の確認など）。
 - 各ショットは新しい Chrome プロファイルで撮影し、終了後に削除します。
 - `?lang=ja|en` と `?theme=light|dark` を使うため、通常の利用設定には影響しません。
+
+## 可読性レビュー用セット
+
+```powershell
+python tools/capture_screenshots.py --group readability --base http://127.0.0.1:8000/W2IN-Family
+```
+
+`docs/screenshots/readability/` に、PC 1440×900、タブレット 1024×768 と 834×1112、スマートフォン 390×844 で主要ページ（トップ、W2IN、ダウンロード、開発者、404、418、クライアント比較）を撮影します。既定セットは `--group default`、両方は `--group all`。
 
 ## 確認したこと
 

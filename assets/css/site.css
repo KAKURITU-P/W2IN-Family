@@ -46,7 +46,7 @@
 
   /* metrics */
   --shell: 1120px;
-  --measure: 70ch;
+  --measure: 72ch;
   --radius: 2px;
   --header-h: 64px;
 }
@@ -208,12 +208,19 @@ code {
 pre {
   margin: 1.25rem 0;
   padding: 1rem 1.15rem;
+  max-width: 100%;
   overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
   border: 1px solid var(--line);
   border-left: 3px solid var(--accent);
   background: var(--surface);
   line-height: 1.6;
   tab-size: 2;
+  white-space: pre;
+  overflow-wrap: normal;
+  word-break: normal;
 }
 
 pre code {
@@ -316,8 +323,16 @@ blockquote {
 }
 
 .prose {
-  max-width: var(--measure);
+  max-width: none;
   min-width: 0;
+}
+
+/* Keep text lines comfortable, while tables, code and diagrams may use the
+   full column width. */
+.prose > :where(p, ul, ol, blockquote, h2, h3, h4, .lead, .fine, .button-row),
+.prose > dl:not(.spec-list),
+.prose .callout > :where(p, ul, ol) {
+  max-width: var(--measure);
 }
 
 .muted {
@@ -894,6 +909,8 @@ a.tag:hover {
 
 .table-wrap {
   overflow-x: auto;
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
   border: 1px solid var(--line);
   background: var(--surface);
 }
@@ -965,6 +982,14 @@ th.num {
   margin: 0.5rem 0 0;
   font-size: 0.78rem;
   color: var(--muted);
+}
+
+/* Wide data tables keep readable columns and scroll inside .table-wrap
+   instead of squeezing every cell on small screens. */
+@media (max-width: 700px) {
+  .table-wrap table.table-wide {
+    min-width: 42rem;
+  }
 }
 
 @media (max-width: 640px) {
@@ -1319,13 +1344,22 @@ th.num {
 
 .with-aside {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(14rem, 0.38fr);
-  gap: 1.5rem 3rem;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.5rem;
   align-items: start;
 }
 
 .with-aside > * {
   min-width: 0;
+}
+
+/* The side column only returns when the prose still gets a comfortable
+   measure. Below this width it stacks under the text instead. */
+@media (min-width: 1000px) {
+  .with-aside {
+    grid-template-columns: minmax(0, 1fr) minmax(13rem, 0.32fr);
+    gap: 1.5rem 2.5rem;
+  }
 }
 
 .aside-box {
@@ -1346,12 +1380,6 @@ th.num {
 
 .aside-box > :last-child {
   margin-bottom: 0;
-}
-
-@media (max-width: 820px) {
-  .with-aside {
-    grid-template-columns: 1fr;
-  }
 }
 
 /* ---------------------------------------------------------------------------

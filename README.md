@@ -21,6 +21,8 @@ W2IN Family の公式総合ポータルサイト。RDP クライアント、公�
 
 418 のイースターエッグ: [teapot-418.png](docs/screenshots/teapot-418.png)
 
+可読性レビュー用の追加スクリーンショット（PC / タブレット / スマートフォン）は [docs/screenshots/readability/](docs/screenshots/readability/) にあります。
+
 ## 構成
 
 ```
@@ -73,6 +75,7 @@ python tools/check_i18n.py               # 英語キーの不足・未使用
 | 英語キー | 617 keys、0 missing、0 unused |
 | Lighthouse（Chromium、index / w2in / clients） | Accessibility 100、Best Practices 100、SEO 100 |
 | ブラウザコンソール | 全9ページでエラーなし |
+| 可読性レイアウト | 全9ページで横スクロールなし。表・コードは内部スクロール |
 | GitHub Pages 公開 | 9ページ 200、404 / 418 / アセット / モバイル確認済み（2026-12-15） |
 
 詳細は [docs/VERIFICATION.md](docs/VERIFICATION.md)。

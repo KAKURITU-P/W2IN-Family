@@ -49,6 +49,25 @@ SHOTS = [
     {"file": "teapot-418.png", "page": "418.html", "lang": "ja", "theme": "light", "width": 1000, "height": 760, "mobile": False},
 ]
 
+# Layout checks for the readability pass: PC, tablet (portrait and landscape)
+# and phone widths on the main document pages.
+READABILITY_SHOTS = [
+    {"file": "readability/pc-1440-index.png", "page": "index.html", "lang": "ja", "theme": "light", "width": 1440, "height": 900, "mobile": False},
+    {"file": "readability/pc-1440-w2in.png", "page": "w2in.html", "lang": "ja", "theme": "light", "width": 1440, "height": 900, "mobile": False},
+    {"file": "readability/pc-1440-downloads.png", "page": "downloads.html", "lang": "ja", "theme": "light", "width": 1440, "height": 900, "mobile": False},
+    {"file": "readability/pc-1440-developers.png", "page": "developers.html", "lang": "ja", "theme": "light", "width": 1440, "height": 900, "mobile": False},
+    {"file": "readability/pc-1440-404.png", "page": "404.html", "lang": "ja", "theme": "light", "width": 1440, "height": 900, "mobile": False},
+    {"file": "readability/pc-1440-418.png", "page": "418.html", "lang": "ja", "theme": "light", "width": 1440, "height": 900, "mobile": False},
+    {"file": "readability/tablet-1024-w2in.png", "page": "w2in.html", "lang": "ja", "theme": "light", "width": 1024, "height": 768, "mobile": False},
+    {"file": "readability/tablet-834-w2in.png", "page": "w2in.html", "lang": "ja", "theme": "light", "width": 834, "height": 1112, "mobile": True},
+    {"file": "readability/tablet-834-clients.png", "page": "clients.html", "lang": "ja", "theme": "light", "width": 834, "height": 1112, "mobile": True},
+    {"file": "readability/tablet-834-developers.png", "page": "developers.html", "lang": "ja", "theme": "light", "width": 834, "height": 1112, "mobile": True},
+    {"file": "readability/mobile-390-index.png", "page": "index.html", "lang": "ja", "theme": "light", "width": 390, "height": 844, "mobile": True},
+    {"file": "readability/mobile-390-downloads.png", "page": "downloads.html", "lang": "ja", "theme": "light", "width": 390, "height": 844, "mobile": True},
+    {"file": "readability/mobile-390-404.png", "page": "404.html", "lang": "ja", "theme": "light", "width": 390, "height": 844, "mobile": True},
+    {"file": "readability/mobile-390-418.png", "page": "418.html", "lang": "ja", "theme": "light", "width": 390, "height": 844, "mobile": True},
+]
+
 
 def find_chrome(explicit: str | None) -> str:
     if explicit:
@@ -105,7 +124,7 @@ class CDP:
         self.ws.close()
 
 
-def capture(chrome: str, shot: dict) -> dict:
+def capture(chrome: str, shot: dict, base: str) -> dict:
     port = free_port()
     (ROOT / "build").mkdir(exist_ok=True)
     profile = Path(tempfile.mkdtemp(prefix="w2in-cdp-", dir=ROOT / "build"))
@@ -147,7 +166,7 @@ def capture(chrome: str, shot: dict) -> dict:
                 "mobile": shot["mobile"],
             },
         )
-        url = f"{BASE}/{shot['page']}?lang={shot['lang']}&theme={shot['theme']}"
+        url = f"{base.rstrip('/')}/{shot['page']}?lang={shot['lang']}&theme={shot['theme']}"
         cdp.send("Page.navigate", {"url": url})
 
         # Wait for the document, the theme override and the language switch.
@@ -183,7 +202,9 @@ def capture(chrome: str, shot: dict) -> dict:
 
         image = cdp.send("Page.captureScreenshot", {"format": "png", "fromSurface": True})
         OUT.mkdir(parents=True, exist_ok=True)
-        (OUT / shot["file"]).write_bytes(base64.b64decode(image["data"]))
+        target = OUT / shot["file"]
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_bytes(base64.b64decode(image["data"]))
         return {"file": shot["file"], **diagnostics}
     finally:
         if cdp:
@@ -199,9 +220,25 @@ def capture(chrome: str, shot: dict) -> dict:
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--chrome", help="path to Chrome or Chromium")
+    parser.add_argument(
+        "--group",
+        choices=("default", "readability", "all"),
+        default="default",
+        help="which screenshot set to capture",
+    )
+    parser.add_argument(
+        "--base",
+        default=BASE,
+        help="site base URL (default: http://127.0.0.1:8000)",
+    )
     args = parser.parse_args()
     chrome = find_chrome(args.chrome)
-    results = [capture(chrome, shot) for shot in SHOTS]
+    shots = {
+        "default": SHOTS,
+        "readability": READABILITY_SHOTS,
+        "all": SHOTS + READABILITY_SHOTS,
+    }[args.group]
+    results = [capture(chrome, shot, args.base) for shot in shots]
     print(json.dumps(results, ensure_ascii=False, indent=2))
     return 0
 

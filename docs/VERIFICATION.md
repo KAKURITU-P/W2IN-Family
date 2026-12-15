@@ -78,7 +78,30 @@ Chrome 159 で 9 HTML ページ（index, clients, w2in, pads, downloads, develop
 
 初回の deploy ジョブは、`github-pages` 環境のブランチポリシーが `feature/portal-site` のみを許可していたため失敗した。既定ブランチを `main` に変更し、環境に `main` のポリシーを追加して再実行し、成功した。
 
-## 7. 未検証
+## 7. 可読性レイアウトの再検証（2026-12-15）
+
+目的: 中程度の横幅で右サイド列に本文が圧迫される問題の解消。
+
+### 変更
+- `.with-aside`: 2カラムは 1000px 以上。999px 以下は1カラムにし、サイド列を本文の下へ移動。
+- 本文の行長: テキストは 72ch まで。表・コード・図はカラム幅をそのまま使う。
+- 広い表（`.table-wide`）: 700px 以下で最小幅 42rem。`.table-wrap` 内で横スクロール。
+- `pre`: `overflow-x: auto`、折り返しなし、`overscroll-behavior-x: contain`。
+
+### 計測（Chrome 159 ヘッドレス、390 / 768 / 834 / 900 / 1024 / 1440）
+- W2IN ページの本文幅: 1024px で 704px（2カラム）、900px で 860px、834px で 794px（1カラム）。
+- 全9ページでページ全体の横スクロールなし（`scrollWidth = innerWidth`）。
+- downloads の表（390px）: 表示領域 362px、内容 672px → 表内スクロール。
+- developers のコードブロック（834px）: 最長 1145px の内容を 790px の枠内でスクロール。ページは広がらない。
+
+### スクリーンショット
+`docs/screenshots/readability/` の14点（[SCREENSHOTS.md](SCREENSHOTS.md)）。
+
+### 未検証
+- Safari / Firefox での折り返しとスクロールバーの見え方。
+- 実機のタッチスクロール。
+
+## 8. 未検証
 
 - Safari、Firefox、実 Android / iOS 端末、各社 WebView。
 - スクリーンリーダー（NVDA / TalkBack など）による実機読み上げ。
