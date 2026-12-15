@@ -58,9 +58,28 @@ Chrome 159 で 9 HTML ページ（index, clients, w2in, pads, downloads, develop
 
 `python tools/capture_screenshots.py` で 1440×900（PC、ライト / ダーク）、390×844（スマートフォン、ライト / ダーク）、1000×760（418）を撮影。詳細は [SCREENSHOTS.md](SCREENSHOTS.md)。
 
-## 6. 未検証
+## 6. 公開後の検証（2026-12-15）
 
-- GitHub Pages への実デプロイ（未公開。ワークフローは構成のみ）。
+公開 URL: <https://kakuritu-p.github.io/W2IN-Family/>
+
+デプロイ: GitHub Actions `Deploy portal to GitHub Pages`、run `49463115866`（3回目の試行で成功）、公開コミット `2a2f511`。Pages の Source は GitHub Actions（`build_type=workflow`）。
+
+| 項目 | 結果 |
+| --- | --- |
+| 全9ページ | HTTP 200（index, clients, w2in, pads, downloads, developers, about, 404, 418） |
+| CSS / JS / 画像 / JSON | HTTP 200。内部リンク巡回 271 件、エラー 0 |
+| 404 | 存在しないパスで HTTP 404 + 独自 `404.html` |
+| 418 | HTTP 200、タイトル `418 I'm a Teapot`、h1「私はティーポットです。」 |
+| 日本語 / 英語 | EN 切替で `lang=en`、タイトル・本文が英語。JA に戻ることも確認 |
+| ライト / ダーク | テーマ切替と `aria-pressed` を確認 |
+| ダウンロード / Release リンク | 15 件すべて HTTP 200 |
+| モバイル（390×844） | 全9ページで `scrollWidth=390`（横スクロールなし）。メニュー開閉可 |
+| ブラウザコンソール | エラーなし |
+
+初回の deploy ジョブは、`github-pages` 環境のブランチポリシーが `feature/portal-site` のみを許可していたため失敗した。既定ブランチを `main` に変更し、環境に `main` のポリシーを追加して再実行し、成功した。
+
+## 7. 未検証
+
 - Safari、Firefox、実 Android / iOS 端末、各社 WebView。
 - スクリーンリーダー（NVDA / TalkBack など）による実機読み上げ。
 - 印刷 / PDF。

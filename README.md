@@ -3,11 +3,11 @@
 W2IN Family の公式総合ポータルサイト。RDP クライアント、公開 Input 規格 W2IN、Input パッケージ、ネイティブツールを、一般利用者と開発者の両方に向けて整理しています。
 
 - 制作: KAKURITU-P
-- 公開予定 URL: <https://kakuritu-p.github.io/W2IN-Family/>
-- 作業ブランチ: `feature/portal-site`
-- 状態: **初回レビュー完了（KAKURITU-P 承認済み）。公開作業中。**
+- 公開 URL: <https://kakuritu-p.github.io/W2IN-Family/>
+- 公開ブランチ: `main`
+- 状態: **公開済み（GitHub Pages / GitHub Actions）。**
 
-> このリポジトリはまだ GitHub Pages へ公開していません。デプロイ構成は用意済みですが、公開操作は行っていません。
+> GitHub Pages で公開中です。デプロイは `.github/workflows/pages.yml` が行います。
 
 ## スクリーンショット
 
@@ -73,6 +73,7 @@ python tools/check_i18n.py               # 英語キーの不足・未使用
 | 英語キー | 617 keys、0 missing、0 unused |
 | Lighthouse（Chromium、index / w2in / clients） | Accessibility 100、Best Practices 100、SEO 100 |
 | ブラウザコンソール | 全9ページでエラーなし |
+| GitHub Pages 公開 | 9ページ 200、404 / 418 / アセット / モバイル確認済み（2026-12-15） |
 
 詳細は [docs/VERIFICATION.md](docs/VERIFICATION.md)。
 
@@ -121,7 +122,6 @@ GitHub API から最新の安定版とプレリリースを取得し、`data/rel
 
 ## 未確認事項と今後の改善候補
 
-- GitHub Pages への実デプロイと、公開 URL での表示（未公開のため未検証）。
 - Safari、Firefox、実 Android / iOS 端末での表示。確認は Chromium（1440×900、390×844、1000×760）のみ。
 - スクリーンリーダー実機による読み上げ確認（Lighthouse の自動監査のみ）。
 - 英語表示は JavaScript が必要。JS 無効時は日本語のまま。
