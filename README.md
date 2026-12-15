@@ -5,7 +5,7 @@ W2IN Family の公式総合ポータルサイト。RDP クライアント、公�
 - 制作: KAKURITU-P
 - 公開予定 URL: <https://kakuritu-p.github.io/W2IN-Family/>
 - 作業ブランチ: `feature/portal-site`
-- 状態: **初回制作物。代表者レビュー待ち。未公開。**
+- 状態: **初回レビュー完了（KAKURITU-P 承認済み）。公開作業中。**
 
 > このリポジトリはまだ GitHub Pages へ公開していません。デプロイ構成は用意済みですが、公開操作は行っていません。
 

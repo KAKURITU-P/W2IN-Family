@@ -46,8 +46,8 @@ python -m http.server 8000
 - [ ] `python tools/check_links.py --external`
 - [ ] `python tools/check_i18n.py`
 - [ ] PC / スマートフォン、ライト / ダーク、日本語 / 英語の表示
-- [ ] 代表者によるレビュー（`docs/REVIEW.md`）
-- [ ] 明示的な承認があるまで push / 公開しない
+- [x] KAKURITU-P によるレビュー（`docs/REVIEW.md`）
+- [x] KAKURITU-P の明示的な公開承認
 
 ## 未設定のもの
 
