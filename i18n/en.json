@@ -147,7 +147,6 @@
   "clients.swingrdp.status.text": "Published project notes list several items as unverified: on-device visual comparison of the UI; portrait, landscape, Fold, split-ratio changes and Activity recreation; input delivery to an authenticated RDP session; session continuity; Back while the IME is open; and returning from full screen. 16 KiB page devices, Bluetooth RFCOMM and ChromeOS are also unverified.",
   "clients.swingrdp.tcp.title": "Legacy TCP has no authentication",
   "clients.swingrdp.tcp.text": "Even on loopback, the peer is not authenticated, so other apps on the same device can connect while it is enabled. Turn it on only while needed.",
-  "clients.swingrdp.preLabel": "Latest pre-release:",
   "clients.swingrdp.device": "General Android (arm64-v8a)",
   "clients.swingrdp.screens": "Logical dual screen (in-device split)",
   "clients.swingrdp.dist": "Single APK (SWingRDP.apk)",

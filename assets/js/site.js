@@ -106,6 +106,79 @@
     return entry.stable && entry.stable === release ? 'stable' : 'prerelease';
   }
 
+  function assetUrl(entry, release, name) {
+    return entry.releases + '/download/' + encodeURIComponent(release.tag) + '/' + encodeURIComponent(name);
+  }
+
+  function releaseFileGroup(entry, release, channel) {
+    var group = doc.createElement('div');
+    group.className = 'release-files-group';
+
+    var head = doc.createElement('p');
+    head.className = 'release-files-head';
+    var tag = doc.createElement('a');
+    tag.className = 'tag ' + (channel === 'stable' ? 'tag-stable' : 'tag-pre');
+    tag.href = entry.releases + '/tag/' + encodeURIComponent(release.tag);
+    tag.textContent = release.tag;
+    var label = doc.createElement('span');
+    label.className = 'release-channel';
+    label.textContent = channelLabel(channel);
+    head.appendChild(tag);
+    head.appendChild(label);
+    if (release.publishedAt) {
+      var date = doc.createElement('span');
+      date.className = 'release-date';
+      date.textContent = release.publishedAt;
+      head.appendChild(date);
+    }
+    group.appendChild(head);
+
+    var buttons = doc.createElement('div');
+    buttons.className = 'release-files-buttons';
+    (release.assets || []).forEach(function (name) {
+      var primary = /\.(apk|w2in)$/i.test(name);
+      var link = doc.createElement('a');
+      link.className = 'btn btn-download' + (primary ? '' : ' btn-download-aux');
+      link.href = assetUrl(entry, release, name);
+      link.textContent = name;
+      if (primary) {
+        var mark = doc.createElement('span');
+        mark.setAttribute('aria-hidden', 'true');
+        mark.textContent = ' ↓';
+        link.appendChild(mark);
+      }
+      buttons.appendChild(link);
+    });
+    group.appendChild(buttons);
+    return group;
+  }
+
+  function renderReleaseFiles() {
+    if (!releases) return;
+
+    doc.querySelectorAll('[data-release-files]').forEach(function (el) {
+      var repo = el.getAttribute('data-release-files');
+      var entry = releases.repositories && releases.repositories[repo];
+      if (!entry) return;
+      var requested = el.getAttribute('data-channel') || 'default';
+      var groups = [];
+      if (requested === 'all') {
+        if (entry.stable) groups.push(['stable', entry.stable]);
+        if (entry.prerelease) groups.push(['prerelease', entry.prerelease]);
+      } else if (requested === 'prerelease') {
+        if (entry.prerelease) groups.push(['prerelease', entry.prerelease]);
+      } else {
+        var release = entry.stable || entry.prerelease;
+        if (release) groups.push([releaseChannel(entry, release), release]);
+      }
+      if (!groups.length) return;
+      el.replaceChildren();
+      groups.forEach(function (pair) {
+        el.appendChild(releaseFileGroup(entry, pair[1], pair[0]));
+      });
+    });
+  }
+
   function renderReleases() {
     if (!releases) return;
 
@@ -162,6 +235,8 @@
       el.textContent = text;
       el.setAttribute('datetime', value);
     });
+
+    renderReleaseFiles();
   }
 
   fetch(new URL('data/releases.json', doc.baseURI), { credentials: 'same-origin' })

@@ -904,6 +904,69 @@ a.tag:hover {
 }
 
 /* --------------------------------------------------------------------------
+   Direct release downloads
+   -------------------------------------------------------------------------- */
+
+.release-files {
+  display: grid;
+  gap: 0.55rem;
+  margin-top: 0.9rem;
+}
+
+.release-files-group {
+  padding: 0.65rem 0.75rem;
+  border: 1px solid var(--line);
+  background: var(--surface);
+}
+
+.release-files-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.3rem 0.55rem;
+  margin: 0 0 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+.release-files-head .tag {
+  font-size: 0.6rem;
+}
+
+.release-date {
+  margin-left: auto;
+  font-size: 0.62rem;
+  color: var(--muted);
+}
+
+.release-files-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.btn-download {
+  padding: 0.25rem 0.5rem;
+  border-color: var(--accent);
+  color: var(--accent-ink);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+}
+
+.btn-download:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-contrast);
+}
+
+.btn-download-aux {
+  border-color: var(--line-strong);
+  color: var(--muted);
+}
+
+/* --------------------------------------------------------------------------
    Tables
    -------------------------------------------------------------------------- */
 
