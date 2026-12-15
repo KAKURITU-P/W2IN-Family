@@ -70,7 +70,6 @@
   <main id="main">
     <div class="page-head home-head">
       <div class="shell">
-        <span class="kicker" data-i18n="home.kicker">W2IN Family / 公式ポータル</span>
         <h1>W2IN Family</h1>
         <p class="lead" data-i18n="home.lead">LG WINGの物理二画面から、一般Android端末の論理二画面まで。RDPクライアント、公開Input規格、Inputパッケージをまとめたポータルです。</p>
         <div class="home-status">
@@ -85,7 +84,7 @@
       <div class="shell">
         <div class="section-head">
           <div>
-            <span class="kicker" data-i18n="home.choose.kicker">01 / RDPクライアント</span>
+            <span class="kicker" data-i18n="home.choose.kicker">RDPクライアント</span>
             <h2 id="choose-title" data-i18n="home.choose.title">どちらから始めるか</h2>
           </div>
           <p class="lead section-intro" data-i18n="home.choose.lead">お持ちの端末と画面構成で選べます。どちらもFreeRDPを使う独立した姉妹プロジェクトで、優劣はありません。</p>
@@ -93,8 +92,14 @@
 
         <div class="chooser">
           <article class="chooser-item">
-            <span class="eyebrow">LG WING</span>
-            <h3>WingRDP</h3>
+            <div class="chooser-top">
+              <img class="chooser-icon" src="assets/icons/wingrdp-display.png" alt="" width="40" height="40">
+              <div class="chooser-title">
+                <span class="eyebrow">LG WING</span>
+                <h3>WingRDP</h3>
+              </div>
+              <span class="release-chip" data-release="WingRDP"><a href="https://github.com/KAKURITU-P/WingRDP/releases">GitHub Releases</a></span>
+            </div>
             <p data-i18n="home.choose.wingrdp.text">スイベル状態のサブディスプレイをキーボードとタッチパッドに。Display APKとInput APKの2つをインストールします。</p>
             <ul class="link-list">
               <li><a class="local-link" href="clients.html#wingrdp" data-i18n="home.choose.details">詳しく見る</a></li>
@@ -102,8 +107,14 @@
             </ul>
           </article>
           <article class="chooser-item">
-            <span class="eyebrow">GENERAL ANDROID</span>
-            <h3>SWingRDP</h3>
+            <div class="chooser-top">
+              <img class="chooser-icon" src="assets/icons/swingrdp.png" alt="" width="40" height="40">
+              <div class="chooser-title">
+                <span class="eyebrow">GENERAL ANDROID</span>
+                <h3>SWingRDP</h3>
+              </div>
+              <span class="release-chip" data-release="SWingRDP"><a href="https://github.com/KAKURITU-P/SWingRDP/releases">GitHub Releases</a></span>
+            </div>
             <p data-i18n="home.choose.swingrdp.text">Android 13以降・ARM64。W2IN Runtimeを統合した単一APKで、端末内をDisplayとInputに分けます。</p>
             <ul class="link-list">
               <li><a class="local-link" href="clients.html#swingrdp" data-i18n="home.choose.details">詳しく見る</a></li>
@@ -119,7 +130,7 @@
       <div class="shell">
         <div class="section-head">
           <div>
-            <span class="kicker" data-i18n="home.index.kicker">02 / 構成</span>
+            <span class="kicker" data-i18n="home.index.kicker">構成</span>
             <h2 id="index-title" data-i18n="home.index.title">W2IN Family の製品とプロジェクト</h2>
           </div>
           <p class="lead section-intro" data-i18n="home.index.lead">クライアント、規格、Runtime、Inputパッケージ、ネイティブツールは別々のリポジトリで管理されています。バージョンは各GitHub Releasesを参照してください。</p>
@@ -189,7 +200,7 @@
       <div class="shell">
         <div class="section-head">
           <div>
-            <span class="kicker" data-i18n="home.tree.kicker">03 / 関係</span>
+            <span class="kicker" data-i18n="home.tree.kicker">関係</span>
             <h2 id="relations-title" data-i18n="home.tree.title">プロジェクト間の関係</h2>
           </div>
           <p class="lead section-intro" data-i18n="home.tree.lead">開発主体、Family、規格、実装、Inputは別の層です。W2IN規格を使うためにW2IN Familyへの所属は必要ありません。</p>
@@ -252,7 +263,7 @@
       <div class="shell">
         <div class="section-head">
           <div>
-            <span class="kicker" data-i18n="home.next.kicker">04 / 次に読む</span>
+            <span class="kicker" data-i18n="home.next.kicker">次に読む</span>
             <h2 id="next-title" data-i18n="home.next.title">目的別の入口</h2>
           </div>
         </div>
