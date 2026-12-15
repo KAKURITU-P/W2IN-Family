@@ -122,6 +122,8 @@
 
             <blockquote data-i18n="w2in.what.quote">「接続面は厳格に、内部実装は自由に」</blockquote>
             <p data-i18n="w2in.what.p4">manifest、プロトコル、権限、セッションは厳格に検証します。一方で、UI フレームワーク、SDK、パッケージの内部構造、ホストへのトランスポートは実装ごとに選べます。</p>
+            <p data-i18n="w2in.what.versions">W2IN 規格の版（1.0 RC2）と、W2IN Box・Input・SDK・各製品の版は独立しています。製品が安定版でも、規格の正式制定を意味しません。</p>
+            <p data-i18n="w2in.what.independent">公式 Runtime を使わずに、独自の Input、Runtime、SDK、制作ツールを開発・配布できます。W2IN は特定の実装を必須にしません。</p>
             <p data-i18n="w2in.what.wiki">規格の解説、Input の開発、Runtime の実装は、公式 Wiki に技術文書としてまとまっています。</p>
           </div>
 
@@ -130,16 +132,19 @@
             <dl class="spec-list">
               <div><dt data-i18n="w2in.facts.name">名称</dt><dd>W2IN（ダブリューツイン）</dd></div>
               <div><dt data-i18n="w2in.facts.full">展開</dt><dd>Web WingRDP Input</dd></div>
-              <div><dt data-i18n="w2in.facts.spec">仕様</dt><dd>1.0 RC2（パッケージ形式 0.1）</dd></div>
+              <div><dt data-i18n="w2in.facts.spec">仕様</dt><dd data-i18n="w2in.facts.spec.v">1.0 RC2（パッケージ形式 0.1）</dd></div>
+              <div><dt data-i18n="w2in.facts.axes">製品版</dt><dd data-i18n="w2in.facts.axes.v">規格版と独立（Runtime / Input / SDK / 製品）</dd></div>
               <div><dt data-i18n="w2in.facts.protocol">プロトコル</dt><dd>version 1</dd></div>
               <div><dt data-i18n="w2in.facts.package">パッケージ</dt><dd>.w2in（ZIP）</dd></div>
               <div><dt data-i18n="w2in.facts.license">ライセンス</dt><dd>Apache-2.0 / WOSP（Draft）</dd></div>
             </dl>
             <ul class="link-list">
               <li><a href="https://github.com/KAKURITU-P/W2In" data-i18n="w2in.links.repo">W2In リポジトリ</a></li>
-              <li><a href="https://github.com/KAKURITU-P/W2In/tree/main/docs" data-i18n="w2in.links.docs">仕様文書</a></li>
+              <li><a href="https://github.com/KAKURITU-P/W2In/tree/main/spec" data-i18n="w2in.links.spec">規格原本（spec/）</a></li>
               <li><a href="https://github.com/KAKURITU-P/W2In/wiki" data-i18n="w2in.links.wiki">公式 Wiki（日本語）</a></li>
               <li><a href="https://github.com/KAKURITU-P/W2In/wiki/Home-EN" data-i18n="w2in.links.wikiEn">公式 Wiki（英語）</a></li>
+              <li><a href="https://github.com/KAKURITU-P/W2In/tree/main/sdk" data-i18n="w2in.links.sdk">SDK</a></li>
+              <li><a href="https://github.com/KAKURITU-P/W2In/tree/main/schemas" data-i18n="w2in.links.schemas">JSON Schema</a></li>
               <li><a href="developers.html" data-i18n="w2in.links.dev">開発者向け情報</a></li>
             </ul>
           </aside>
@@ -218,7 +223,7 @@
               <li data-i18n="w2in.sec.l1">仕様は 1.0 RC2 のリリース候補で、最終版に向けて改訂されます。パッケージ形式は 0.1、プロトコルは 1 で、互換性は保証されません。</li>
               <li data-i18n="w2in.sec.l2">署名は「この manifest がこの鍵の持ち主に作られた」ことを示すだけで、発行者が誰かは保証しません。信頼の根（trust anchor）は未定義で、参照実装は TOFU の鍵指紋ピン留めのみです。</li>
               <li data-i18n="w2in.sec.l3">Legacy TCP アダプタは認証も ack も持たず、IPv4 ループバック限定・1クライアントです。これは相互運用のためのアダプタで、W2IN の標準トランスポートではありません。</li>
-              <li data-i18n="w2in.sec.l4">実 RDP セッションへの最終注入は未検証です。証跡は WingRDP Display の入力ハンドラによる受信までです。</li>
+              <li data-i18n="w2in.sec.l4">実 RDP セッションへの最終注入は、代表による実機検証で確認済みです。完全適合や全端末での動作を意味しません。</li>
               <li data-i18n="w2in.sec.l5">アクセシビリティ監査と性能の定量評価は未実施です。WebView の実装差、パッケージ ID のグローバル一意性なども未解決です。</li>
             </ul>
 
@@ -244,7 +249,7 @@
             </ul>
             <p class="fine" data-i18n="w2in.sec.permNote">ホスト拡張: input.display-touch, session.disconnect。詳細は開発者向け情報へ。</p>
             <ul class="link-list">
-              <li><a href="https://github.com/KAKURITU-P/W2In/blob/main/docs/03-spec.md" data-i18n="w2in.sec.specLink">仕様 03</a></li>
+              <li><a href="https://github.com/KAKURITU-P/W2In/blob/main/spec/01-overview.md" data-i18n="w2in.sec.specLink">規格原本</a></li>
               <li><a href="https://github.com/KAKURITU-P/W2In/blob/main/docs/10-limitations.md" data-i18n="w2in.sec.limitsLink">制限 10</a></li>
             </ul>
           </aside>
@@ -297,7 +302,7 @@
 
             <div class="callout callout-note">
               <span class="callout-title" data-i18n="w2in.box.verifiedTitle">検証済みと未検証</span>
-              <p data-i18n="w2in.box.verified">README の検証記録では、A142（Android 16 / API 36）と Sony G8341（LineageOS / Android 14 / API 34）で、未改変 WingRDP Display のログが入力受信まで確認されています。実 RDP セッションへの最終注入は未検証です。A142 は LG WING ではありません。</p>
+              <p data-i18n="w2in.box.verified">上流 README の検証記録では、A142（Android 16 / API 36）と Sony G8341（LineageOS / Android 14 / API 34）で、未改変 WingRDP Display のログが入力受信まで確認されています。代表による実機検証では、RDP セッションへの最終入力注入まで確認済みです。A142 は LG WING ではありません。</p>
             </div>
           </div>
 
@@ -343,7 +348,7 @@
               <tr><th scope="row" data-i18n="w2in.status.core">Runtime Core</th><td data-i18n="w2in.status.core.v">実装済み（セッション、権限の積集合、台帳、制限、保存）。</td></tr>
               <tr><th scope="row" data-i18n="w2in.status.sandbox">WebView サンドボックス</th><td data-i18n="w2in.status.sandbox.v">実装済み（パッケージ別 origin、CSP、ネットワーク拒否）。</td></tr>
               <tr><th scope="row" data-i18n="w2in.status.box">W2IN Box APK</th><td data-i18n="w2in.status.box.v">v1.0.0 を配布。完全適合は未宣言。</td></tr>
-              <tr><th scope="row" data-i18n="w2in.status.injection">実 RDP への最終注入</th><td data-i18n="w2in.status.injection.v">未検証。証跡は Display の入力ハンドラまで。</td></tr>
+              <tr><th scope="row" data-i18n="w2in.status.injection">実 RDP への最終注入</th><td data-i18n="w2in.status.injection.v">代表の実機検証で確認済み。完全適合・全端末での動作を意味しません。</td></tr>
               <tr><th scope="row" data-i18n="w2in.status.a11y">アクセシビリティ監査</th><td data-i18n="w2in.status.a11y.v">未実施。</td></tr>
               <tr><th scope="row" data-i18n="w2in.status.perf">性能の定量評価</th><td data-i18n="w2in.status.perf.v">未実施。</td></tr>
             </tbody>
