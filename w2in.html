@@ -262,6 +262,13 @@
               <li data-i18n="w2in.box.u4">パッドを操作する。切断時は押下状態が解放される。</li>
             </ol>
 
+            <p class="fine" data-i18n="w2in.box.deviceCheck">同じ Release には検証用パッケージ device-check.w2in も含まれます（テスト用で、Input ではありません）。配布ファイルから取得できます。</p>
+
+            <div class="callout callout-note">
+              <span class="callout-title" data-i18n="w2in.box.rcTitle">リリース候補（RC.1）</span>
+              <p data-i18n="w2in.box.rcText">W2IN Box v1.0.0-rc.1 は製品のリリース候補です。W2IN 規格 1.0 RC2 を参照しますが、規格 1.0 の正式採用や WOSP 採用、Stable 昇格を意味しません。完全適合も宣言しておらず、Stable でもありません。</p>
+            </div>
+
             <div class="callout callout-note">
               <span class="callout-title" data-i18n="w2in.box.verifiedTitle">検証済みと未検証</span>
               <p data-i18n="w2in.box.verified">README の検証記録では、A142（Android 16 / API 36）と Sony G8341（LineageOS / Android 14 / API 34）で、未改変 WingRDP Display のログが入力受信まで確認されています。実 RDP セッションへの最終注入は未検証です。A142 は LG WING ではありません。</p>
@@ -272,7 +279,8 @@
             <h3 id="box-aside-title" data-i18n="w2in.box.asideTitle">配布と前提</h3>
             <dl class="spec-list">
               <div><dt data-i18n="w2in.box.a1">配布物</dt><dd>W2IN-Box.apk</dd></div>
-              <div><dt data-i18n="w2in.box.a2">チャネル</dt><dd data-i18n="w2in.box.a2v">ベータ（Pre-release）</dd></div>
+              <div><dt data-i18n="w2in.box.a6">検証用</dt><dd>device-check.w2in</dd></div>
+              <div><dt data-i18n="w2in.box.a2">チャネル</dt><dd data-i18n="w2in.box.a2v">リリース候補（RC.1 / Pre-release）</dd></div>
               <div><dt data-i18n="w2in.box.a3">ホスト</dt><dd data-i18n="w2in.box.a3v">未改変 WingRDP Display</dd></div>
               <div><dt data-i18n="w2in.box.a4">検証環境</dt><dd data-i18n="w2in.box.a4v">adb と API 28 以上の端末</dd></div>
               <div><dt data-i18n="w2in.box.a5">ライセンス</dt><dd>Apache-2.0</dd></div>
@@ -308,7 +316,7 @@
               <tr><th scope="row" data-i18n="w2in.status.package">パッケージ形式・manifest・任意の整合性</th><td data-i18n="w2in.status.package.v">実装済み。決定的ビルド、任意の分離 Ed25519 署名。</td></tr>
               <tr><th scope="row" data-i18n="w2in.status.core">Runtime Core</th><td data-i18n="w2in.status.core.v">実装済み（セッション、権限の積集合、台帳、制限、保存）。</td></tr>
               <tr><th scope="row" data-i18n="w2in.status.sandbox">WebView サンドボックス</th><td data-i18n="w2in.status.sandbox.v">実装済み（パッケージ別 origin、CSP、ネットワーク拒否）。</td></tr>
-              <tr><th scope="row" data-i18n="w2in.status.box">W2IN Box APK</th><td data-i18n="w2in.status.box.v">ビルド済み・ベータ配布。</td></tr>
+              <tr><th scope="row" data-i18n="w2in.status.box">W2IN Box APK（RC.1）</th><td data-i18n="w2in.status.box.v">v1.0.0-rc.1 を配布。完全適合・Stable は未宣言。</td></tr>
               <tr><th scope="row" data-i18n="w2in.status.injection">実 RDP への最終注入</th><td data-i18n="w2in.status.injection.v">未検証。証跡は Display の入力ハンドラまで。</td></tr>
               <tr><th scope="row" data-i18n="w2in.status.a11y">アクセシビリティ監査</th><td data-i18n="w2in.status.a11y.v">未実施。</td></tr>
               <tr><th scope="row" data-i18n="w2in.status.perf">性能の定量評価</th><td data-i18n="w2in.status.perf.v">未実施。</td></tr>
