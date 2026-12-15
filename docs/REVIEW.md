@@ -8,7 +8,7 @@
 
 - [ ] WingRDP: LG WING 専用、Display + Input の 2 APK、v1.5.4。
 - [ ] SWingRDP: 一般 Android 13+ / ARM64、単一 APK、W2IN Runtime 統合、v1.1.6。
-- [ ] W2IN: 0.1 Beta、protocol 1、HTML/CSS/JS、権限モデル。
+- [ ] W2IN: 1.0（2026-12-15 制定）、protocol 1、package format 0.1、HTML/CSS/JS、権限モデル。
 - [ ] W2IN Box: Android 参照 Runtime、v1.0.0、WingRDP Display の TCP 経路を使う。
 - [ ] W2In-Pads: VN / FX、v1.0.0 正式版（VN / FX パッケージ 1.0.0）。
 - [ ] WingRDPad VN / FX: V1.0.1。W2IN 版の登場で廃止扱いしない。

@@ -91,7 +91,7 @@
         <div class="page-head-meta">
           <span>W2IN 1.0</span>
           <span>PROTOCOL 1</span>
-          <span class="tag tag-beta" data-i18n="release.rc">RC2</span>
+          <span class="tag tag-accent" data-i18n="release.adopted">制定済み</span>
           <span>APACHE-2.0 + WOSP (DRAFT)</span>
         </div>
       </div>
@@ -122,7 +122,7 @@
 
             <blockquote data-i18n="w2in.what.quote">「接続面は厳格に、内部実装は自由に」</blockquote>
             <p data-i18n="w2in.what.p4">manifest、プロトコル、権限、セッションは厳格に検証します。一方で、UI フレームワーク、SDK、パッケージの内部構造、ホストへのトランスポートは実装ごとに選べます。</p>
-            <p data-i18n="w2in.what.versions">W2IN 規格の版（1.0 RC2）と、W2IN Box・Input・SDK・各製品の版は独立しています。製品が安定版でも、規格の正式制定を意味しません。</p>
+            <p data-i18n="w2in.what.versions">W2IN 規格の版（1.0）と、W2IN Box・Input・SDK・各製品の版は独立しています。規格は 2026-12-15 に制定されましたが、製品の安定版は完全適合を意味しません。</p>
             <p data-i18n="w2in.what.independent">公式 Runtime を使わずに、独自の Input、Runtime、SDK、制作ツールを開発・配布できます。W2IN は特定の実装を必須にしません。</p>
             <p data-i18n="w2in.what.wiki">規格の解説、Input の開発、Runtime の実装は、公式 Wiki に技術文書としてまとまっています。</p>
           </div>
@@ -132,7 +132,8 @@
             <dl class="spec-list">
               <div><dt data-i18n="w2in.facts.name">名称</dt><dd>W2IN（ダブリューツイン）</dd></div>
               <div><dt data-i18n="w2in.facts.full">展開</dt><dd>Web WingRDP Input</dd></div>
-              <div><dt data-i18n="w2in.facts.spec">仕様</dt><dd data-i18n="w2in.facts.spec.v">1.0 RC2（パッケージ形式 0.1）</dd></div>
+              <div><dt data-i18n="w2in.facts.spec">仕様</dt><dd data-i18n="w2in.facts.spec.v">1.0（パッケージ形式 0.1）</dd></div>
+              <div><dt data-i18n="w2in.facts.adopted">制定</dt><dd>2026-12-15</dd></div>
               <div><dt data-i18n="w2in.facts.axes">製品版</dt><dd data-i18n="w2in.facts.axes.v">規格版と独立（Runtime / Input / SDK / 製品）</dd></div>
               <div><dt data-i18n="w2in.facts.protocol">プロトコル</dt><dd>version 1</dd></div>
               <div><dt data-i18n="w2in.facts.package">パッケージ</dt><dd>.w2in（ZIP）</dd></div>
@@ -209,7 +210,7 @@
             <span class="kicker" data-i18n="w2in.sec.kicker">セキュリティ</span>
             <h2 id="security-title" data-i18n="w2in.sec.title">権限と限界</h2>
           </div>
-          <p class="lead section-intro" data-i18n="w2in.sec.lead">W2IN は RC2 であり、第三者監査済みでも、完全な保護を約束するものでもありません。できることと、まだできていないことを分けて説明します。</p>
+          <p class="lead section-intro" data-i18n="w2in.sec.lead">W2IN 1.0 は制定済みですが、第三者監査済みでも、完全な保護を約束するものでもありません。できることと、まだできていないことを分けて説明します。</p>
         </div>
 
         <div class="with-aside">
@@ -220,7 +221,7 @@
 
             <h3 data-i18n="w2in.sec.limitsTitle">現時点の限界</h3>
             <ul>
-              <li data-i18n="w2in.sec.l1">仕様は 1.0 RC2 のリリース候補で、最終版に向けて改訂されます。パッケージ形式は 0.1、プロトコルは 1 で、互換性は保証されません。</li>
+              <li data-i18n="w2in.sec.l1">仕様は 1.0（2026-12-15 制定）。パッケージ形式は 0.1、プロトコルは 1 です。制定は完全適合や全実装の互換性を保証しません。</li>
               <li data-i18n="w2in.sec.l2">署名は「この manifest がこの鍵の持ち主に作られた」ことを示すだけで、発行者が誰かは保証しません。信頼の根（trust anchor）は未定義で、参照実装は TOFU の鍵指紋ピン留めのみです。</li>
               <li data-i18n="w2in.sec.l3">Legacy TCP アダプタは認証も ack も持たず、IPv4 ループバック限定・1クライアントです。これは相互運用のためのアダプタで、W2IN の標準トランスポートではありません。</li>
               <li data-i18n="w2in.sec.l4">実 RDP セッションへの最終注入は、代表による実機検証で確認済みです。完全適合や全端末での動作を意味しません。</li>
@@ -289,7 +290,7 @@
 
             <div class="callout callout-note">
               <span class="callout-title" data-i18n="w2in.box.releaseTitle">v1.0.0 製品版</span>
-              <p data-i18n="w2in.box.releaseText">W2IN Box v1.0.0 は製品の安定版です。W2IN 規格 1.0 は RC2 で公開レビュー中であり、正式採用ではありません。製品リリースは「W2IN 1.0 のリリース」ではなく、完全適合を宣言するものでもありません。</p>
+              <p data-i18n="w2in.box.releaseText">W2IN Box v1.0.0 は製品の安定版です。W2IN 規格 1.0 は 2026-12-15 に制定されました。製品リリースは「W2IN 1.0 のリリース」ではなく、完全適合を宣言するものでもありません。</p>
             </div>
 
             <div class="callout callout-warn">
@@ -338,12 +339,12 @@
 
         <div class="table-wrap" tabindex="0" role="region" aria-labelledby="status-caption">
           <table>
-            <caption id="status-caption" data-i18n="w2in.status.caption">W2IN の実装状況（1.0 RC2）</caption>
+            <caption id="status-caption" data-i18n="w2in.status.caption">W2IN の実装状況（1.0）</caption>
             <thead>
               <tr><th scope="col" data-i18n="w2in.status.item">項目</th><th scope="col" data-i18n="w2in.status.state">状態</th></tr>
             </thead>
             <tbody>
-              <tr><th scope="row" data-i18n="w2in.status.spec">仕様</th><td data-i18n="w2in.status.spec.v">1.0 RC2。リリース候補で、最終版に向けて改訂中です。</td></tr>
+              <tr><th scope="row" data-i18n="w2in.status.spec">仕様</th><td data-i18n="w2in.status.spec.v">1.0（2026-12-15 制定）。パッケージ形式 0.1、プロトコル 1。</td></tr>
               <tr><th scope="row" data-i18n="w2in.status.package">パッケージ形式・manifest・任意の整合性</th><td data-i18n="w2in.status.package.v">実装済み。決定的ビルド、任意の分離 Ed25519 署名。</td></tr>
               <tr><th scope="row" data-i18n="w2in.status.core">Runtime Core</th><td data-i18n="w2in.status.core.v">実装済み（セッション、権限の積集合、台帳、制限、保存）。</td></tr>
               <tr><th scope="row" data-i18n="w2in.status.sandbox">WebView サンドボックス</th><td data-i18n="w2in.status.sandbox.v">実装済み（パッケージ別 origin、CSP、ネットワーク拒否）。</td></tr>
