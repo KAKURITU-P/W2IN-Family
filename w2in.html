@@ -74,7 +74,7 @@
           <span>W2IN 1.0</span>
           <span>PROTOCOL 1</span>
           <span class="tag tag-beta" data-i18n="release.rc">RC2</span>
-          <span>APACHE-2.0 + WOSP</span>
+          <span>APACHE-2.0 + WOSP (DRAFT)</span>
         </div>
       </div>
     </div>
@@ -115,7 +115,7 @@
               <div><dt data-i18n="w2in.facts.spec">仕様</dt><dd>1.0 RC2（パッケージ形式 0.1）</dd></div>
               <div><dt data-i18n="w2in.facts.protocol">プロトコル</dt><dd>version 1</dd></div>
               <div><dt data-i18n="w2in.facts.package">パッケージ</dt><dd>.w2in（ZIP）</dd></div>
-              <div><dt data-i18n="w2in.facts.license">ライセンス</dt><dd>Apache-2.0 / WOSP</dd></div>
+              <div><dt data-i18n="w2in.facts.license">ライセンス</dt><dd>Apache-2.0 / WOSP（Draft）</dd></div>
             </dl>
             <ul class="link-list">
               <li><a href="https://github.com/KAKURITU-P/W2In" data-i18n="w2in.links.repo">W2In リポジトリ</a></li>
@@ -265,8 +265,16 @@
             <p class="fine" data-i18n="w2in.box.deviceCheck">同じ Release には検証用パッケージ device-check.w2in も含まれます（テスト用で、Input ではありません）。配布ファイルから取得できます。</p>
 
             <div class="callout callout-note">
-              <span class="callout-title" data-i18n="w2in.box.rcTitle">リリース候補（RC.1）</span>
-              <p data-i18n="w2in.box.rcText">W2IN Box v1.0.0-rc.1 は製品のリリース候補です。W2IN 規格 1.0 RC2 を参照しますが、規格 1.0 の正式採用や WOSP 採用、Stable 昇格を意味しません。完全適合も宣言しておらず、Stable でもありません。</p>
+              <span class="callout-title" data-i18n="w2in.box.releaseTitle">v1.0.0 製品版</span>
+              <p data-i18n="w2in.box.releaseText">W2IN Box v1.0.0 は製品の安定版です。W2IN 規格 1.0 は RC2 で公開レビュー中であり、正式採用ではありません。製品リリースは「W2IN 1.0 のリリース」ではなく、完全適合を宣言するものでもありません。</p>
+            </div>
+
+            <div class="callout callout-warn">
+              <span class="callout-title" data-i18n="w2in.box.knownTitle">既知の問題</span>
+              <p data-i18n="w2in.box.knownText">五段フリックと Android の戻るジェスチャーが競合し、Input 管理メニューが開くことがあります。v1.0.0 では未修正で、修正時期は未定です。</p>
+              <ul class="link-list">
+                <li><a href="https://github.com/KAKURITU-P/W2In/blob/main/docs/32-back-navigation-research-backlog.md" data-i18n="w2in.box.knownLink">Back ナビゲーションの調査記録</a></li>
+              </ul>
             </div>
 
             <div class="callout callout-note">
@@ -280,7 +288,7 @@
             <dl class="spec-list">
               <div><dt data-i18n="w2in.box.a1">配布物</dt><dd>W2IN-Box.apk</dd></div>
               <div><dt data-i18n="w2in.box.a6">検証用</dt><dd>device-check.w2in</dd></div>
-              <div><dt data-i18n="w2in.box.a2">チャネル</dt><dd data-i18n="w2in.box.a2v">リリース候補（RC.1 / Pre-release）</dd></div>
+              <div><dt data-i18n="w2in.box.a2">チャネル</dt><dd data-i18n="w2in.box.a2v">安定版（v1.0.0）</dd></div>
               <div><dt data-i18n="w2in.box.a3">ホスト</dt><dd data-i18n="w2in.box.a3v">未改変 WingRDP Display</dd></div>
               <div><dt data-i18n="w2in.box.a4">検証環境</dt><dd data-i18n="w2in.box.a4v">adb と API 28 以上の端末</dd></div>
               <div><dt data-i18n="w2in.box.a5">ライセンス</dt><dd>Apache-2.0</dd></div>
@@ -316,7 +324,7 @@
               <tr><th scope="row" data-i18n="w2in.status.package">パッケージ形式・manifest・任意の整合性</th><td data-i18n="w2in.status.package.v">実装済み。決定的ビルド、任意の分離 Ed25519 署名。</td></tr>
               <tr><th scope="row" data-i18n="w2in.status.core">Runtime Core</th><td data-i18n="w2in.status.core.v">実装済み（セッション、権限の積集合、台帳、制限、保存）。</td></tr>
               <tr><th scope="row" data-i18n="w2in.status.sandbox">WebView サンドボックス</th><td data-i18n="w2in.status.sandbox.v">実装済み（パッケージ別 origin、CSP、ネットワーク拒否）。</td></tr>
-              <tr><th scope="row" data-i18n="w2in.status.box">W2IN Box APK（RC.1）</th><td data-i18n="w2in.status.box.v">v1.0.0-rc.1 を配布。完全適合・Stable は未宣言。</td></tr>
+              <tr><th scope="row" data-i18n="w2in.status.box">W2IN Box APK</th><td data-i18n="w2in.status.box.v">v1.0.0 を配布。完全適合は未宣言。</td></tr>
               <tr><th scope="row" data-i18n="w2in.status.injection">実 RDP への最終注入</th><td data-i18n="w2in.status.injection.v">未検証。証跡は Display の入力ハンドラまで。</td></tr>
               <tr><th scope="row" data-i18n="w2in.status.a11y">アクセシビリティ監査</th><td data-i18n="w2in.status.a11y.v">未実施。</td></tr>
               <tr><th scope="row" data-i18n="w2in.status.perf">性能の定量評価</th><td data-i18n="w2in.status.perf.v">未実施。</td></tr>
