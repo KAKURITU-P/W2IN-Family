@@ -141,7 +141,12 @@
   document.addEventListener('click', function (event) {
     var button = event.target.closest('[data-lang]');
     if (!button) return;
-    setLang(button.getAttribute('data-lang'), true);
+    var selected = button.getAttribute('data-lang');
+    // Clicking the active language toggles to the other available language.
+    if (selected === current) {
+      selected = current === 'ja' ? 'en' : 'ja';
+    }
+    setLang(selected, true);
   });
 
   window.SiteI18n = {
