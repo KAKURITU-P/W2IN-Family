@@ -63,6 +63,21 @@ def summarize(release: dict) -> dict:
     }
 
 
+def version_key(tag: str) -> tuple:
+    """Sort simple release tags such as v1.1.5 or V1.0.1 without extra deps."""
+    value = tag.strip().lstrip("vV")
+    main, _, pre = value.partition("-")
+    numbers = []
+    for part in main.split("."):
+        try:
+            numbers.append(int(part))
+        except ValueError:
+            numbers.append(0)
+    while len(numbers) < 3:
+        numbers.append(0)
+    return (tuple(numbers), 0 if pre else 1, pre)
+
+
 def rate_limit_hint(error: urllib.error.HTTPError) -> str:
     reset = error.headers.get("X-RateLimit-Reset") if error.headers else None
     if reset and reset.isdigit():
@@ -103,6 +118,9 @@ def main() -> int:
         published = [release for release in releases if not release.get("draft")]
         stable = next((release for release in published if not release.get("prerelease")), None)
         prerelease = next((release for release in published if release.get("prerelease")), None)
+        if stable and prerelease and version_key(prerelease["tag_name"]) <= version_key(stable["tag_name"]):
+            print(f"{repo}: pre-release {prerelease['tag_name']} is not newer than stable {stable['tag_name']}; keeping stable only")
+            prerelease = None
 
         repositories[repo] = {
             "url": f"https://github.com/{OWNER}/{repo}",

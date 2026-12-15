@@ -2,37 +2,19 @@
   "checkedAt": "2026-12-15",
   "source": "GitHub Releases",
   "repositories": {
-    "WingRDP": {
-      "url": "https://github.com/KAKURITU-P/WingRDP",
-      "releases": "https://github.com/KAKURITU-P/WingRDP/releases",
-      "stable": {
-        "tag": "v1.4.2",
-        "name": "WingRDP v1.4.2",
-        "publishedAt": "2026-12-09",
-        "assets": ["WingRDP-Display.apk", "WingRDP-Input.apk"]
-      },
-      "prerelease": {
-        "tag": "v1.4.0-pre4",
-        "name": "WingRDP v1.4.0-pre4",
-        "publishedAt": "2026-12-09",
-        "assets": ["WingRDP-Display.apk", "WingRDP-Input.apk"]
-      }
-    },
     "SWingRDP": {
       "url": "https://github.com/KAKURITU-P/SWingRDP",
       "releases": "https://github.com/KAKURITU-P/SWingRDP/releases",
       "stable": {
-        "tag": "v1.0.0",
-        "name": "SWingRDP v1.0.0",
+        "tag": "v1.1.5",
+        "name": "SWingRDP v1.1.5",
         "publishedAt": "2026-12-15",
-        "assets": ["SHA256SUMS.txt", "SWingRDP.apk"]
+        "assets": [
+          "SHA256SUMS.txt",
+          "SWingRDP.apk"
+        ]
       },
-      "prerelease": {
-        "tag": "v1.1.1",
-        "name": "SWingRDP v1.1.1",
-        "publishedAt": "2026-12-15",
-        "assets": ["SHA256SUMS.txt", "SWingRDP.apk"]
-      }
+      "prerelease": null
     },
     "W2In": {
       "url": "https://github.com/KAKURITU-P/W2In",
@@ -42,7 +24,10 @@
         "tag": "v0.1.0-beta.9",
         "name": "W2IN Box v0.1.0-beta.9",
         "publishedAt": "2026-12-14",
-        "assets": ["SHA256SUMS.txt", "W2IN-Box.apk"]
+        "assets": [
+          "SHA256SUMS.txt",
+          "W2IN-Box.apk"
+        ]
       }
     },
     "W2In-Pads": {
@@ -52,29 +37,35 @@
         "tag": "v1.0.0",
         "name": "W2In-Pads v1.0.0",
         "publishedAt": "2026-12-15",
-        "assets": ["FX.w2in", "SHA256SUMS.txt", "VN.w2in"]
+        "assets": [
+          "FX.w2in",
+          "SHA256SUMS.txt",
+          "VN.w2in"
+        ]
       },
-      "prerelease": {
-        "tag": "v0.2.3",
-        "name": "W2In-Pads v0.2.3",
-        "publishedAt": "2026-12-14",
-        "assets": ["FX.w2in", "SHA256SUMS.txt", "VN.w2in"]
-      }
+      "prerelease": null
     },
-    "WingRDPad-VN": {
-      "url": "https://github.com/KAKURITU-P/WingRDPad-VN",
-      "releases": "https://github.com/KAKURITU-P/WingRDPad-VN/releases",
+    "WingRDP": {
+      "url": "https://github.com/KAKURITU-P/WingRDP",
+      "releases": "https://github.com/KAKURITU-P/WingRDP/releases",
       "stable": {
-        "tag": "V1.0.1",
-        "name": "WingRDPad VN V1.0.1",
-        "publishedAt": "2026-12-08",
-        "assets": ["WingRDPad-VN.apk"]
+        "tag": "v1.4.2",
+        "name": "WingRDP v1.4.2",
+        "publishedAt": "2026-12-09",
+        "assets": [
+          "WingRDP-Display.apk",
+          "WingRDP-Input.apk"
+        ]
       },
       "prerelease": {
-        "tag": "V0.0.1",
-        "name": "WingRDPad VN v0.0.1",
-        "publishedAt": "2026-12-08",
-        "assets": ["WingRDPad-VN.apk"]
+        "tag": "v1.5.4",
+        "name": "WingRDP v1.5.4",
+        "publishedAt": "2026-12-15",
+        "assets": [
+          "SHA256SUMS.txt",
+          "WingRDP-Display.apk",
+          "WingRDP-Input.apk"
+        ]
       }
     },
     "WingRDPad-FX": {
@@ -84,7 +75,22 @@
         "tag": "V1.0.1",
         "name": "WingRDPad FX V1.0.1",
         "publishedAt": "2026-12-09",
-        "assets": ["WingRDPad-FX.apk"]
+        "assets": [
+          "WingRDPad-FX.apk"
+        ]
+      },
+      "prerelease": null
+    },
+    "WingRDPad-VN": {
+      "url": "https://github.com/KAKURITU-P/WingRDPad-VN",
+      "releases": "https://github.com/KAKURITU-P/WingRDPad-VN/releases",
+      "stable": {
+        "tag": "V1.0.1",
+        "name": "WingRDPad VN V1.0.1",
+        "publishedAt": "2026-12-08",
+        "assets": [
+          "WingRDPad-VN.apk"
+        ]
       },
       "prerelease": null
     },
@@ -96,7 +102,9 @@
         "tag": "v0.1.0",
         "name": "WingRDPass V0.1.0",
         "publishedAt": "2026-12-09",
-        "assets": ["WingRDPass-v0.1.0.apk"]
+        "assets": [
+          "WingRDPass-v0.1.0.apk"
+        ]
       }
     }
   }
