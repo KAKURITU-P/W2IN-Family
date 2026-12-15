@@ -45,7 +45,7 @@
     "Menlo", monospace;
 
   /* metrics */
-  --shell: 1120px;
+  --shell: clamp(1120px, 88vw, 1760px);
   --measure: 72ch;
   --radius: 2px;
   --header-h: 64px;
@@ -1036,6 +1036,30 @@ th.num {
   }
 }
 
+/* The side column is narrower than the main prose: give the value column
+   the room it needs so short product names do not break mid-word. */
+@media (min-width: 561px) {
+  .aside-box .spec-list div {
+    grid-template-columns: minmax(5.5rem, 0.32fr) minmax(0, 1fr);
+    gap: 0.3rem 0.75rem;
+  }
+}
+
+/* Keep product names, file names, versions and license names from breaking
+   inside a word. Wrapping at spaces and hyphens still works. */
+.product-title,
+.license-name,
+.credit-name,
+.release-chip,
+.tag,
+.spec-list dt,
+.spec-list dd,
+.mono,
+code {
+  overflow-wrap: normal;
+  word-break: normal;
+}
+
 .credit-list {
   margin: 0 0 1.6rem;
   padding: 0;
@@ -1399,7 +1423,7 @@ th.num {
    measure. Below this width it stacks under the text instead. */
 @media (min-width: 1000px) {
   .with-aside {
-    grid-template-columns: minmax(0, 1fr) minmax(13rem, 0.32fr);
+    grid-template-columns: minmax(0, 1fr) minmax(15rem, 0.34fr);
     gap: 1.5rem 2.5rem;
   }
 }
