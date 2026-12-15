@@ -196,43 +196,54 @@
         </div>
 
         <figure class="figure">
-          <div class="family-tree">
-            <ul class="tree tree-root">
-              <li>
-                <span class="tree-node"><strong>KAKURITU-P</strong> <span class="tree-branch-label" data-i18n="home.tree.developer">開発主体</span></span>
-                <ul class="tree">
-                  <li>
-                    <span class="tree-node"><strong>W2IN Family</strong> <span class="tree-branch-label" data-i18n="home.tree.family">製品・プロジェクトの総称</span></span>
-                    <ul class="tree">
-                      <li>
-                        <span class="tree-node"><strong data-i18n="home.tree.clients">RDPクライアント</strong></span>
-                        <ul class="tree">
-                          <li><span class="tree-node">WingRDP <span class="tree-branch-label">LG WING</span></span></li>
-                          <li><span class="tree-node">SWingRDP <span class="tree-branch-label">Android</span></span></li>
-                        </ul>
-                      </li>
-                      <li>
-                        <span class="tree-node"><strong>W2IN</strong> <span class="tree-branch-label" data-i18n="home.tree.spec">公開規格</span></span>
-                        <ul class="tree">
-                          <li><span class="tree-node">W2IN Box <span class="tree-branch-label" data-i18n="home.tree.reference">Android参照Runtime</span></span></li>
-                          <li><span class="tree-node">SWingRDP <span class="tree-branch-label" data-i18n="home.tree.integrated">Runtime統合</span></span></li>
-                        </ul>
-                      </li>
-                      <li>
-                        <span class="tree-node"><strong data-i18n="home.tree.inputs">Input</strong></span>
-                        <ul class="tree">
-                          <li><span class="tree-node">W2In-Pads <span class="tree-branch-label">VN / FX</span></span></li>
-                          <li><span class="tree-node">WingRDPad VN / FX <span class="tree-branch-label" data-i18n="home.tree.native">ネイティブ</span></span></li>
-                          <li><span class="tree-node">WingRDPass <span class="tree-branch-label">TCP / RFCOMM</span></span></li>
-                        </ul>
-                      </li>
-                    </ul>
-                  </li>
-                </ul>
-              </li>
-            </ul>
+          <div class="relation-map">
+            <div class="relation-developer">
+              <span class="relation-role" data-i18n="home.tree.developer">開発主体</span>
+              <strong>KAKURITU-P</strong>
+            </div>
+
+            <div class="relation-family">
+              <div class="relation-family-head">
+                <strong>W2IN Family</strong>
+                <span class="relation-family-note" data-i18n="home.tree.family">製品・プロジェクトの総称</span>
+              </div>
+
+              <div class="relation-groups">
+                <section class="relation-group relation-group-clients" aria-labelledby="relation-clients">
+                  <h3 id="relation-clients" data-i18n="home.tree.clients">RDPクライアント</h3>
+                  <ul>
+                    <li><span class="relation-name">WingRDP</span><span class="relation-tag">LG WING</span></li>
+                    <li><span class="relation-name">SWingRDP</span><span class="relation-tag">Android</span><span class="relation-tag" data-i18n="home.tree.integrated">Runtime統合</span></li>
+                  </ul>
+                  <p class="relation-note" data-i18n="home.tree.sisters">姉妹プロジェクト</p>
+                </section>
+
+                <section class="relation-group relation-group-spec" aria-labelledby="relation-spec">
+                  <h3 id="relation-spec" data-i18n="home.tree.groupSpec">規格・Runtime</h3>
+                  <ul>
+                    <li><span class="relation-name">W2IN</span><span class="relation-tag" data-i18n="home.tree.spec">公開規格</span></li>
+                    <li><span class="relation-name">W2IN Box</span><span class="relation-tag" data-i18n="home.tree.reference">Android参照Runtime</span></li>
+                  </ul>
+                  <p class="relation-note" data-i18n="home.tree.referenceImpl">W2INの参照実装</p>
+                </section>
+
+                <section class="relation-group relation-group-inputs" aria-labelledby="relation-inputs">
+                  <h3 id="relation-inputs" data-i18n="home.tree.inputs">Input</h3>
+                  <ul>
+                    <li><span class="relation-name">W2In-Pads</span><span class="relation-tag">VN / FX</span></li>
+                    <li><span class="relation-name">WingRDPad VN / FX</span><span class="relation-tag" data-i18n="home.tree.native">ネイティブ</span></li>
+                    <li><span class="relation-name">WingRDPass</span><span class="relation-tag">TCP / RFCOMM</span></li>
+                  </ul>
+                </section>
+              </div>
+            </div>
+
+            <div class="relation-principle">
+              <span class="relation-principle-label">W2IN</span>
+              <p data-i18n="home.tree.independent">W2IN は公開規格です。特定の OS・RDP クライアント・公式 SDK・中央ストアへの依存を必須とせず、W2IN Family への所属も利用条件ではありません。</p>
+            </div>
           </div>
-          <figcaption data-i18n="home.tree.caption">WingRDPとSWingRDPは上下関係ではなく、技術資産を相互に還元する姉妹プロジェクトです。W2INは特定のクライアントやストアに依存しない公開規格です。</figcaption>
+          <figcaption data-i18n="home.tree.caption">WingRDPとSWingRDPは上下関係ではなく、技術資産を相互に還元する姉妹プロジェクトです。</figcaption>
         </figure>
       </div>
     </section>
