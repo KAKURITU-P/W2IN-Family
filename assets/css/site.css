@@ -49,6 +49,8 @@
   --measure: 72ch;
   --radius: 2px;
   --header-h: 64px;
+  --control-h: 2rem;
+  --control-border: 1px;
 }
 
 [data-theme="dark"] {
@@ -476,24 +478,30 @@ blockquote {
 
 .lang-switch {
   display: inline-flex;
-  border: 1px solid var(--line-strong);
+  height: var(--control-h);
+  border: var(--control-border) solid var(--line-strong);
   background: var(--surface);
 }
 
 .lang-switch button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   min-width: 2.1rem;
-  padding: 0.16rem 0.4rem;
+  height: 100%;
+  padding: 0 0.5rem;
   border: 0;
   background: transparent;
   color: var(--muted);
   font-family: var(--font-mono);
   font-size: 0.7rem;
   letter-spacing: 0.04em;
+  line-height: 1;
   cursor: pointer;
 }
 
 .lang-switch button + button {
-  border-left: 1px solid var(--line);
+  border-left: var(--control-border) solid var(--line);
 }
 
 .lang-switch button[aria-pressed="true"] {
@@ -504,10 +512,10 @@ blockquote {
 .icon-button {
   display: inline-grid;
   place-items: center;
-  width: 2rem;
-  height: 2rem;
+  width: var(--control-h);
+  height: var(--control-h);
   padding: 0;
-  border: 1px solid var(--line-strong);
+  border: var(--control-border) solid var(--line-strong);
   background: var(--surface);
   color: var(--text);
   cursor: pointer;
@@ -537,9 +545,13 @@ blockquote {
 
 .nav-toggle {
   display: none;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--control-h);
+  height: var(--control-h);
   margin-left: auto;
-  padding: 0.4rem;
-  border: 1px solid var(--line-strong);
+  padding: 0 0.5rem;
+  border: var(--control-border) solid var(--line-strong);
   background: var(--surface);
   color: var(--text);
   cursor: pointer;
@@ -571,7 +583,7 @@ blockquote {
 
 @media (max-width: 920px) {
   .js .nav-toggle {
-    display: block;
+    display: inline-flex;
   }
 
   .js .site-nav {
