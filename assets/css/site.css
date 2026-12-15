@@ -703,6 +703,10 @@ main {
   }
 }
 
+.section-head > :only-child {
+  grid-column: 1 / -1;
+}
+
 .page-nav {
   padding: 0.8rem 0;
   border-top: 1px solid var(--line);
@@ -1520,14 +1524,47 @@ code {
   margin-bottom: 0.35rem;
 }
 
+.chooser-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem 0.8rem;
+  margin-bottom: 0.65rem;
+}
+
+.chooser-icon {
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+}
+
+.chooser-title {
+  min-width: 0;
+}
+
+.chooser-title h3 {
+  margin: 0;
+}
+
+.chooser-title .eyebrow {
+  display: block;
+  margin-bottom: 0.1rem;
+}
+
+.chooser-top .release-chip {
+  margin-left: auto;
+}
+
+@media (max-width: 480px) {
+  .chooser-top .release-chip {
+    margin-left: 0;
+    flex-basis: 100%;
+  }
+}
+
 .chooser-item p {
   margin-bottom: 0.8rem;
   font-size: 0.9rem;
-}
-
-.chooser-item .eyebrow {
-  display: block;
-  margin-bottom: 0.4rem;
 }
 
 @media (max-width: 680px) {
