@@ -6,6 +6,24 @@
   <title data-i18n="meta.title.pads">Inputパッケージ - W2IN Family</title>
   <meta name="description" content="W2IN公式VN / FXパッケージ、WingRDPad VN / FX、WingRDPass、第三者Inputの掲載方針。" data-i18n-attr="content:meta.pads">
   <meta name="theme-color" content="#f4f7fa">
+  <!-- Open Graph / Twitter Card -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="W2IN Family">
+  <meta property="og:title" content="Inputパッケージ - W2IN Family">
+  <meta property="og:description" content="W2IN公式VN / FXパッケージ、WingRDPad VN / FX、WingRDPass、第三者Inputの掲載方針。">
+  <meta property="og:url" content="https://kakuritu-p.github.io/W2IN-Family/pads.html">
+  <meta property="og:image" content="https://kakuritu-p.github.io/W2IN-Family/assets/img/ogp.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="W2IN Family - 二画面RDPと公開Input規格のポータル">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Inputパッケージ - W2IN Family">
+  <meta name="twitter:description" content="W2IN公式VN / FXパッケージ、WingRDPad VN / FX、WingRDPass、第三者Inputの掲載方針。">
+  <meta name="twitter:image" content="https://kakuritu-p.github.io/W2IN-Family/assets/img/ogp.png">
+  <meta name="twitter:image:alt" content="W2IN Family - 二画面RDPと公開Input規格のポータル">
   <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/css/site.css">
   <script>
@@ -84,7 +102,7 @@
           <li><a href="#w2in-pads">W2In-Pads</a></li>
           <li><a href="#native" data-i18n="pads.nav.native">ネイティブInput</a></li>
           <li><a href="#wingrdpass">WingRDPass</a></li>
-          <li><a href="#third-party" data-i18n="pads.nav.thirdParty">第三者Input</a></li>
+          <li><a href="#third-party" data-i18n="pads.nav.thirdParty">コミュニティ Input</a></li>
         </ul>
       </div>
     </nav>
@@ -243,22 +261,20 @@
       <div class="shell">
         <div class="section-head">
           <div>
-            <span class="kicker" data-i18n="pads.third.kicker">Third-party Inputs</span>
-            <h2 id="third-party-title" data-i18n="pads.third.title">第三者 Input</h2>
+            <span class="kicker" data-i18n="pads.third.kicker">Community</span>
+            <h2 id="third-party-title" data-i18n="pads.third.title">コミュニティ Input（Community Inputs）</h2>
           </div>
-          <p class="lead section-intro" data-i18n="pads.third.lead">将来、第三者が制作した W2IN Input を紹介できる構成です。無断転載・再配布はせず、掲載許可とライセンスを確認できたものだけを掲載します。</p>
+          <p class="lead section-intro" data-i18n="pads.third.lead">W2IN コミュニティが制作した Input を紹介します。ポータルは .w2in ファイルを配布せず、作者の公開ページへリンクします。</p>
         </div>
 
         <div class="prose">
-          <p data-i18n="pads.third.p1">一覧は data/third-party-inputs.json から読み込みます。ポータルは .w2in ファイル自体を再配布せず、作者の公開ページへのリンクだけを掲載します。掲載条件とデータ形式はリポジトリの docs/UPDATE-PRODUCTS.md に記録しています。</p>
           <div class="empty-state" id="third-party-empty">
-            <p data-i18n="pads.third.empty">現在、掲載中の第三者 Input はありません。掲載は作者の許可とライセンスの確認後に行います。</p>
+            <p data-i18n="pads.third.empty">現在、掲載中のコミュニティ Input はありません。掲載は作者の許可とライセンスの確認後に追加します。</p>
           </div>
-          <ul class="third-party-list" id="third-party-list" aria-label="第三者Input一覧" data-i18n-attr="aria-label:pads.third.listAria"></ul>
-          <p class="fine" data-i18n="pads.third.contact">掲載希望は、本リポジトリの GitHub Issue でご連絡ください。作者本人の許可、ライセンス、公開URLを確認します。</p>
+          <ul class="third-party-list" id="third-party-list" aria-label="コミュニティ Input 一覧" data-i18n-attr="aria-label:pads.third.listAria"></ul>
+          <p class="fine" data-i18n="pads.third.contact">Input を公開している開発者で掲載を希望する方は、GitHub Issue でご連絡ください。Input の名前、作者名、公開ページ、ライセンスが分かる情報をお知らせください。</p>
           <ul class="link-list">
             <li><a href="https://github.com/KAKURITU-P/W2IN-Family/issues" data-i18n="pads.third.issues">W2IN-Family の Issues</a></li>
-            <li><a href="https://github.com/KAKURITU-P/W2In" data-i18n="pads.third.w2inRepo">W2IN リポジトリ</a></li>
           </ul>
         </div>
       </div>

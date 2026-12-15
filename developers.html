@@ -6,6 +6,24 @@
   <title data-i18n="meta.title.dev">開発者向け情報 - W2IN Family</title>
   <meta name="description" content="W2IN Input のパッケージ構成、SDK、権限、ホスト連携、開発資料、ポータルの更新手順。" data-i18n-attr="content:meta.dev">
   <meta name="theme-color" content="#f4f7fa">
+  <!-- Open Graph / Twitter Card -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="W2IN Family">
+  <meta property="og:title" content="開発者向け情報 - W2IN Family">
+  <meta property="og:description" content="W2IN Input のパッケージ構成、SDK、権限、ホスト連携、開発資料、ポータルの更新手順。">
+  <meta property="og:url" content="https://kakuritu-p.github.io/W2IN-Family/developers.html">
+  <meta property="og:image" content="https://kakuritu-p.github.io/W2IN-Family/assets/img/ogp.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="W2IN Family - 二画面RDPと公開Input規格のポータル">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="開発者向け情報 - W2IN Family">
+  <meta name="twitter:description" content="W2IN Input のパッケージ構成、SDK、権限、ホスト連携、開発資料、ポータルの更新手順。">
+  <meta name="twitter:image" content="https://kakuritu-p.github.io/W2IN-Family/assets/img/ogp.png">
+  <meta name="twitter:image:alt" content="W2IN Family - 二画面RDPと公開Input規格のポータル">
   <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/css/site.css">
   <script>
@@ -333,48 +351,16 @@ INVALID_ARGUMENT</code></pre>
             <span class="kicker" data-i18n="dev.portal.kicker">This portal</span>
             <h2 id="portal-title" data-i18n="dev.portal.title">ポータルの更新</h2>
           </div>
-          <p class="lead section-intro" data-i18n="dev.portal.lead">このサイトは静的HTML/CSS/JSで、ビルドを必須にしません。製品情報の更新はデータファイルとHTMLの編集で行います。</p>
+          <p class="lead section-intro" data-i18n="dev.portal.lead">このポータルはオープンソースで、更新手順はリポジトリ内のドキュメントで管理しています。</p>
         </div>
 
-        <div class="with-aside">
-          <div class="prose">
-            <h3 data-i18n="dev.portal.releasesTitle">バージョン情報の更新</h3>
-            <p data-i18n="dev.portal.releasesText">GitHub Releases API を問い合わせ、data/releases.json を更新するスクリプトを用意しています。トークンは環境変数からのみ読み、サイトには含めません。</p>
-            <pre><code>python tools/update_releases.py</code></pre>
-            <p class="fine" data-i18n="dev.portal.releasesNote">レート制限・通信失敗・取得失敗時は既存のデータを保持し、警告を出します。公開サイトは実行時に GitHub API を呼びません。</p>
-
-            <h3 data-i18n="dev.portal.addTitle">製品を追加する</h3>
-            <ol>
-              <li data-i18n="dev.portal.add1">data/releases.json にリポジトリを追加する（更新スクリプトの対象一覧にも追加）。</li>
-              <li data-i18n="dev.portal.add2">該当ページの製品行と、ダウンロード表の行を追加する。</li>
-              <li data-i18n="dev.portal.add3">data-i18n キーを付け、i18n/en.json に英語を追加する。</li>
-              <li data-i18n="dev.portal.add4">リンク検査と翻訳キー検査を実行する。</li>
-            </ol>
-
-            <h3 data-i18n="dev.portal.checksTitle">検査とプレビュー</h3>
-            <pre><code>python -m http.server 8000
-python tools/check_links.py
-python tools/check_i18n.py</code></pre>
-            <p class="fine" data-i18n="dev.portal.checksNote">ローカルで i18n の JSON を読み込むため、file:// ではなく HTTP で表示してください。外部リンクも検査する場合は check_links.py --external を使います。</p>
-
-            <h3 data-i18n="dev.portal.thirdTitle">第三者 Input の掲載</h3>
-            <p data-i18n="dev.portal.thirdText">data/third-party-inputs.json の items に、作者の許可とライセンスが確認できたものだけを追加します。.w2in ファイルは再配布せず、HTTPS の公開ページへのリンクだけを載せます。形式は data/third-party-inputs.json の schema と docs/UPDATE-PRODUCTS.md に記録しています。</p>
-          </div>
-
-          <aside class="aside-box" aria-labelledby="portal-files-title">
-            <h3 id="portal-files-title" data-i18n="dev.portal.filesTitle">主なファイル</h3>
-            <dl class="spec-list">
-              <div><dt><code>data/releases.json</code></dt><dd data-i18n="dev.portal.file1">製品バージョンのキャッシュ。</dd></div>
-              <div><dt><code>i18n/en.json</code></dt><dd data-i18n="dev.portal.file2">英語コンテンツ。日本語は HTML 内。</dd></div>
-              <div><dt><code>assets/css/site.css</code></dt><dd data-i18n="dev.portal.file3">デザインシステム。</dd></div>
-              <div><dt><code>assets/js/</code></dt><dd data-i18n="dev.portal.file4">i18n と小さな表示処理。</dd></div>
-              <div><dt><code>tools/</code></dt><dd data-i18n="dev.portal.file5">更新と検査のスクリプト。</dd></div>
-              <div><dt><code>docs/</code></dt><dd data-i18n="dev.portal.file6">制作記録、更新手順、参照元一覧。</dd></div>
-            </dl>
-            <ul class="link-list">
-              <li><a href="https://github.com/KAKURITU-P/W2IN-Family" data-i18n="dev.portal.repoLink">W2IN-Family リポジトリ</a></li>
-            </ul>
-          </aside>
+        <div class="prose">
+          <p data-i18n="dev.portal.p1">製品情報の更新手順、データ形式、コミュニティ Input の掲載方針は、リポジトリのドキュメントにまとめています。このページでは個別のファイル名や運用手順は扱いません。</p>
+          <p data-i18n="dev.portal.p2">掲載の追加や修正を希望する場合は、リポジトリの Issue または Pull Request を利用してください。</p>
+          <ul class="link-list">
+            <li><a href="https://github.com/KAKURITU-P/W2IN-Family" data-i18n="dev.portal.repoLink">W2IN-Family リポジトリ</a></li>
+            <li><a href="https://github.com/KAKURITU-P/W2IN-Family/issues" data-i18n="dev.portal.issuesLink">Issues</a></li>
+          </ul>
         </div>
       </div>
     </section>
