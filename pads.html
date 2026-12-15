@@ -107,7 +107,7 @@
         <div class="with-aside" style="margin-top: 1.6rem;">
           <div class="prose">
             <p data-i18n="pads.w2inPads.p1">WingRDPad-VN / FX の外観・操作体系・入力挙動を忠実に再現することを目的としています。W2IN の Runtime Core、Box、トランスポート、セキュリティ基盤はこのリポジトリに含まれません。</p>
-            <p data-i18n="pads.w2inPads.p2">パッケージ ID は dev.w2in.vn と dev.w2in.fx。v0.2.3 から dev.w2in.pads で署名され、秘密鍵はリポジトリ外で管理されています。公式 Input も第三者 Input と同じ公開仕様を使い、Runtime の特権は持ちません。</p>
+            <p data-i18n="pads.w2inPads.p2">パッケージ ID は dev.w2in.vn と dev.w2in.fx。v0.2.3 以降 dev.w2in.pads で署名され、v1.0.0 でも ID と署名者は変わっていません。秘密鍵はリポジトリ外で管理されています。公式 Input も第三者 Input と同じ公開仕様を使い、Runtime の特権は持ちません。</p>
 
             <ul>
               <li><strong>VN</strong> - <span data-i18n="pads.w2inPads.vn">ノベルゲーム向け。Forward / ESC / Auto / Backlog、マウス画面、550 ms 長押しの Save / Load、プリセット、JSON 入出力。</span></li>
@@ -119,9 +119,9 @@
               <p data-i18n="pads.w2inPads.fidelity">本家ソースと UI XML から要件を抽出し、メイン画面を本家キャプチャと比較しています（VN 暗色 95.5%、FX 98.7%）。LG WING 実機や本家 APK の実行環境がないため、全画面、実機 SAF、触覚、RDP 最終注入は未確認です。完全互換は主張していません。</p>
             </div>
 
-            <div class="callout callout-warn">
-              <span class="callout-title" data-i18n="pads.w2inPads.versionTitle">バージョンの位置付け</span>
-              <p data-i18n="pads.w2inPads.versionNote">本サイト作成時点の README は v0.2.3 を未公開としていますが、GitHub Releases には Pre-release として存在します。最新の位置付けは上流の案内を確認してください。アイコン表示には W2IN Box beta.8 以降が必要です（beta.7 でもパッケージ自体は実行可能）。</p>
+            <div class="callout callout-note">
+              <span class="callout-title" data-i18n="pads.w2inPads.versionTitle">v1.0.0 正式版</span>
+              <p data-i18n="pads.w2inPads.versionNote">v1.0.0 は初の正式版です。VN / FX パッケージは 1.0.0 で、パッケージ ID と署名者（dev.w2in.pads）は従来から変わっていません。v0.2.1〜v0.2.3 の Release は変更されていません。アイコン表示には W2IN Box beta.8 以降が必要です（beta.7 でもパッケージ自体は実行可能）。</p>
             </div>
           </div>
 
@@ -129,7 +129,8 @@
             <h3 id="pads-aside-title" data-i18n="pads.w2inPads.asideTitle">パッケージ情報</h3>
             <dl class="spec-list">
               <div><dt data-i18n="pads.w2inPads.id">ID</dt><dd><code>dev.w2in.vn</code><br><code>dev.w2in.fx</code></dd></div>
-              <div><dt data-i18n="pads.w2inPads.signer">署名者</dt><dd><code>dev.w2in.pads</code>（v0.2.3〜）</dd></div>
+              <div><dt data-i18n="pads.w2inPads.signer">署名者</dt><dd><code>dev.w2in.pads</code><span data-i18n="pads.w2inPads.signerSince">（v0.2.3 以降）</span></dd></div>
+              <div><dt data-i18n="pads.w2inPads.files">配布ファイル</dt><dd><span class="mono small" data-release-assets="W2In-Pads">GitHub Releases</span></dd></div>
               <div><dt data-i18n="pads.w2inPads.ref">W2IN参照</dt><dd>v0.1.0-beta.9 / protocol 1</dd></div>
               <div><dt data-i18n="pads.w2inPads.license">ライセンス</dt><dd>Apache-2.0</dd></div>
             </dl>

@@ -48,7 +48,12 @@
     "W2In-Pads": {
       "url": "https://github.com/KAKURITU-P/W2In-Pads",
       "releases": "https://github.com/KAKURITU-P/W2In-Pads/releases",
-      "stable": null,
+      "stable": {
+        "tag": "v1.0.0",
+        "name": "W2In-Pads v1.0.0",
+        "publishedAt": "2026-12-15",
+        "assets": ["FX.w2in", "SHA256SUMS.txt", "VN.w2in"]
+      },
       "prerelease": {
         "tag": "v0.2.3",
         "name": "W2In-Pads v0.2.3",

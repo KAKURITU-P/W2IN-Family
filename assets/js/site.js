@@ -129,7 +129,14 @@
       if (!entry) return;
       var release = entry.stable || entry.prerelease;
       if (!release || !release.assets || release.assets.length === 0) return;
-      el.textContent = release.assets.join(' · ');
+      el.replaceChildren();
+      release.assets.forEach(function (name, index) {
+        if (index) el.appendChild(doc.createTextNode(' · '));
+        var link = doc.createElement('a');
+        link.href = entry.releases + '/download/' + encodeURIComponent(release.tag) + '/' + encodeURIComponent(name);
+        link.textContent = name;
+        el.appendChild(link);
+      });
     });
 
     doc.querySelectorAll('[data-release-checked]').forEach(function (el) {
