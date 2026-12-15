@@ -28,9 +28,9 @@
         "assets": ["SHA256SUMS.txt", "SWingRDP.apk"]
       },
       "prerelease": {
-        "tag": "v1.0.0-beta.1",
-        "name": "SWingRDP v1.0.0-beta.1",
-        "publishedAt": "2026-12-14",
+        "tag": "v1.1.1",
+        "name": "SWingRDP v1.1.1",
+        "publishedAt": "2026-12-15",
         "assets": ["SHA256SUMS.txt", "SWingRDP.apk"]
       }
     },

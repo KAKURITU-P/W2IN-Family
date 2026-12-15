@@ -97,6 +97,15 @@
       : t('release.prerelease', 'プレリリース', 'Pre-release');
   }
 
+  function selectRelease(entry, el) {
+    if (el.getAttribute('data-channel') === 'prerelease' && entry.prerelease) return entry.prerelease;
+    return entry.stable || entry.prerelease;
+  }
+
+  function releaseChannel(entry, release) {
+    return entry.stable && entry.stable === release ? 'stable' : 'prerelease';
+  }
+
   function renderReleases() {
     if (!releases) return;
 
@@ -104,12 +113,12 @@
       var repo = el.getAttribute('data-release');
       var entry = releases.repositories && releases.repositories[repo];
       if (!entry) return;
-      var release = entry.stable || entry.prerelease;
+      var release = selectRelease(entry, el);
       if (!release) {
         el.textContent = '—';
         return;
       }
-      var channel = entry.stable ? 'stable' : 'prerelease';
+      var channel = releaseChannel(entry, release);
 
       var tag = doc.createElement('a');
       tag.className = 'tag ' + (channel === 'stable' ? 'tag-stable' : 'tag-pre');
@@ -127,7 +136,7 @@
       var repo = el.getAttribute('data-release-assets');
       var entry = releases.repositories && releases.repositories[repo];
       if (!entry) return;
-      var release = entry.stable || entry.prerelease;
+      var release = selectRelease(entry, el);
       if (!release || !release.assets || release.assets.length === 0) return;
       el.replaceChildren();
       release.assets.forEach(function (name, index) {
