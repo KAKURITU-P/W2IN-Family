@@ -12,9 +12,9 @@
       "url": "https://github.com/KAKURITU-P/SWingRDP",
       "releases": "https://github.com/KAKURITU-P/SWingRDP/releases",
       "stable": {
-        "tag": "v1.1.7",
-        "name": "SWingRDP v1.1.7",
-        "publishedAt": "2026-12-15",
+        "tag": "v1.2.0",
+        "name": "SWingRDP v1.2.0",
+        "publishedAt": "2026-12-16",
         "assets": [
           "SHA256SUMS.txt",
           "SWingRDP.apk"
@@ -26,11 +26,10 @@
       "url": "https://github.com/KAKURITU-P/W2In",
       "releases": "https://github.com/KAKURITU-P/W2In/releases",
       "stable": {
-        "tag": "v1.0.0",
-        "name": "W2IN Box v1.0.0",
-        "publishedAt": "2026-12-15",
+        "tag": "v1.1.0",
+        "name": "W2IN Box v1.1.0",
+        "publishedAt": "2026-12-16",
         "assets": [
-          "device-check.w2in",
           "SHA256SUMS.txt",
           "W2IN-Box.apk"
         ]
