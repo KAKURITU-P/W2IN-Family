@@ -10,7 +10,8 @@
 - [ ] SWingRDP: 一般 Android 13+ / ARM64、単一 APK、W2IN Runtime 統合、v1.1.7。
 - [ ] W2IN: 1.0（2026-12-15 制定）、protocol 1、package format 0.1、HTML/CSS/JS、権限モデル。
 - [ ] W2IN Box: Android 参照 Runtime、v1.0.0、WingRDP Display の TCP 経路を使う。
-- [ ] W2In-Pads: VN / FX、v1.0.0 正式版（VN / FX パッケージ 1.0.0）。
+- [ ] W2In-Pads: VN / FX、v1.0.1 正式版（パッケージの版は Release を参照）。
+- [ ] EasyW2IN: W2IN 向け Web 制作ツール。正式 Release は未定で、RDP クライアント / W2IN Runtime ではない。
 - [ ] WingRDPad VN / FX: V1.0.1。W2IN 版の登場で廃止扱いしない。
 - [ ] WingRDPass: v0.1.0、暫定 RFCOMM リレー、Bluetooth HID は未実装。
 - [ ] 「未検証」と upstream が記録している事項を、動作保証のように書いていない。

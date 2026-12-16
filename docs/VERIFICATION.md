@@ -111,7 +111,20 @@ Chrome 159 で 9 HTML ページ（index, clients, w2in, pads, downloads, develop
 - レスポンシブ: 390 / 834 / 1440 px の clients / downloads / index / w2in / pads で横スクロールなし。
 - GitHub Actions の定期実行と変更時のコミット・Pages dispatch は、ワークフロー定義とユニットテストで確認。実運用の実行結果は公開後に確認する。
 
-## 9. 未検証
+## 9. EasyW2IN 掲載準備（2026-12-16）
+
+作業ブランチ `feature/easyw2in-listing`。本番（`main` / GitHub Pages）への反映はまだ行っていない。
+
+- 一次情報: <https://github.com/KAKURITU-P/EasyW2IN>（README、LICENSE: Apache-2.0）、<https://easyw2in.kakuritux99a.f5.si/>（HTTP 200、title `EasyW2IN`）。
+- Release: GitHub Releases API で Release なし（`/releases/latest` は 404）。バージョン・ダウンロードリンクは表示せず、`data/releases.json` は `stable: null` / `prerelease: null`。
+- 掲載: index の製品一覧と関係図、pads のページ内ナビと EasyW2IN 節、developers の開発資料、about のライセンス一覧。
+- アイコン・製品スクリーンショット: 公式素材が未整備のため未掲載。`docs/screenshots/easyw2in/` にはポータル画面の検証画像だけを置く。
+- 検査: `check_links` 360 / 0 errors、`check_i18n` 662 / 0 missing / 0 unused、`update_releases` 17 tests OK。
+- ブラウザ: JA / EN、ライト / ダーク。EasyW2IN の Web リンクと GitHub リンク、Release 未定表示、既存製品の表示、コンソールエラー 0。
+- レスポンシブ: 390 / 834 / 1440 px で index / pads / developers / about / downloads に横スクロールなし。
+- 未検証: GitHub Pages への本番反映（代表者の承認待ち）。EasyW2IN の実 Runtime 検証は製品側でも未完了。
+
+## 10. 未検証
 
 - Safari、Firefox、実 Android / iOS 端末、各社 WebView。
 - スクリーンリーダー（NVDA / TalkBack など）による実機読み上げ。

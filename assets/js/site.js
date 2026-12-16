@@ -187,10 +187,7 @@
       var entry = releases.repositories && releases.repositories[repo];
       if (!entry) return;
       var release = selectRelease(entry, el);
-      if (!release) {
-        el.textContent = '—';
-        return;
-      }
+      if (!release) return;
       var channel = releaseChannel(entry, release);
 
       var tag = doc.createElement('a');

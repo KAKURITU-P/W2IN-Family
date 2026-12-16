@@ -89,7 +89,7 @@
     <div class="page-head home-head">
       <div class="shell">
         <h1>W2IN Family</h1>
-        <p class="lead" data-i18n="home.lead">LG WINGの物理二画面から、一般Android端末の論理二画面まで。RDPクライアント、公開Input規格、Inputパッケージをまとめたポータルです。</p>
+        <p class="lead" data-i18n="home.lead">LG WINGの物理二画面から、一般Android端末の論理二画面まで。RDPクライアント、公開Input規格、Inputパッケージ、制作ツールをまとめたポータルです。</p>
         <div class="home-status">
           <span><span class="dot" aria-hidden="true"></span><span data-i18n="home.status.w2in">W2IN 1.0 / 制定済み</span></span>
           <span data-i18n="home.status.oss">オープンソース</span>
@@ -151,7 +151,7 @@
             <span class="kicker" data-i18n="home.index.kicker">構成</span>
             <h2 id="index-title" data-i18n="home.index.title">W2IN Family の製品とプロジェクト</h2>
           </div>
-          <p class="lead section-intro" data-i18n="home.index.lead">クライアント、規格、Runtime、Inputパッケージ、ネイティブツールは別々のリポジトリで管理されています。バージョンは各GitHub Releasesを参照してください。</p>
+          <p class="lead section-intro" data-i18n="home.index.lead">クライアント、規格、Runtime、Inputパッケージ、制作ツール、ネイティブツールは別々のリポジトリで管理されています。バージョンは各GitHub Releasesを参照してください。</p>
         </div>
 
         <div class="table-wrap" tabindex="0" role="region" aria-labelledby="index-caption">
@@ -197,6 +197,12 @@
                 <td><span class="tag tag-stable" data-i18n="release.stable">安定版</span></td>
               </tr>
               <tr>
+                <th scope="row"><a href="pads.html#easyw2in">EasyW2IN</a></th>
+                <td data-i18n="home.index.easy.role">W2IN Input制作ツール</td>
+                <td data-i18n="home.index.easy.platform">Web</td>
+                <td><span class="tag tag-neutral" data-i18n="release.web">Web公開中</span></td>
+              </tr>
+              <tr>
                 <th scope="row"><a href="pads.html#native">WingRDPad VN / FX</a></th>
                 <td data-i18n="home.index.native.role">ネイティブInputアプリ</td>
                 <td>LG WING</td>
@@ -221,7 +227,7 @@
             <span class="kicker" data-i18n="home.tree.kicker">関係</span>
             <h2 id="relations-title" data-i18n="home.tree.title">プロジェクト間の関係</h2>
           </div>
-          <p class="lead section-intro" data-i18n="home.tree.lead">開発主体、Family、規格、実装、Inputは別の層です。W2IN規格を使うためにW2IN Familyへの所属は必要ありません。</p>
+          <p class="lead section-intro" data-i18n="home.tree.lead">開発主体、Family、規格、実装、Input、制作ツールは別の層です。W2IN規格を使うためにW2IN Familyへの所属は必要ありません。</p>
         </div>
 
         <figure class="figure">
@@ -263,6 +269,14 @@
                     <li><span class="relation-name">WingRDPad VN / FX</span><span class="relation-tag" data-i18n="home.tree.native">ネイティブ</span></li>
                     <li><span class="relation-name">WingRDPass</span><span class="relation-tag">TCP / RFCOMM</span></li>
                   </ul>
+                </section>
+
+                <section class="relation-group relation-group-tools" aria-labelledby="relation-tools">
+                  <h3 id="relation-tools" data-i18n="home.tree.tools">制作ツール</h3>
+                  <ul>
+                    <li><span class="relation-name">EasyW2IN</span><span class="relation-tag" data-i18n="home.tree.editor">ビジュアルエディタ</span></li>
+                  </ul>
+                  <p class="relation-note" data-i18n="home.tree.toolsNote">.w2in を生成。Runtime ではありません。</p>
                 </section>
               </div>
             </div>

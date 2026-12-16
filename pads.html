@@ -3,14 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title data-i18n="meta.title.pads">Inputパッケージ - W2IN Family</title>
-  <meta name="description" content="W2IN公式VN / FXパッケージ、WingRDPad VN / FX、WingRDPass、第三者Inputの掲載方針。" data-i18n-attr="content:meta.pads">
+  <title data-i18n="meta.title.pads">Inputパッケージと制作ツール - W2IN Family</title>
+  <meta name="description" content="W2IN公式VN / FXパッケージ、制作ツール EasyW2IN、WingRDPad VN / FX、WingRDPass、第三者Inputの掲載方針。" data-i18n-attr="content:meta.pads">
   <meta name="theme-color" content="#f4f7fa">
   <!-- Open Graph / Twitter Card -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="W2IN Family">
-  <meta property="og:title" content="Inputパッケージ - W2IN Family">
-  <meta property="og:description" content="W2IN公式VN / FXパッケージ、WingRDPad VN / FX、WingRDPass、第三者Inputの掲載方針。">
+  <meta property="og:title" content="Inputパッケージと制作ツール - W2IN Family">
+  <meta property="og:description" content="W2IN公式VN / FXパッケージ、制作ツール EasyW2IN、WingRDPad VN / FX、WingRDPass、第三者Inputの掲載方針。">
   <meta property="og:url" content="https://kakuritu-p.github.io/W2IN-Family/pads.html">
   <meta property="og:image" content="https://kakuritu-p.github.io/W2IN-Family/assets/img/ogp.png">
   <meta property="og:image:type" content="image/png">
@@ -20,8 +20,8 @@
   <meta property="og:locale" content="ja_JP">
   <meta property="og:locale:alternate" content="en_US">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Inputパッケージ - W2IN Family">
-  <meta name="twitter:description" content="W2IN公式VN / FXパッケージ、WingRDPad VN / FX、WingRDPass、第三者Inputの掲載方針。">
+  <meta name="twitter:title" content="Inputパッケージと制作ツール - W2IN Family">
+  <meta name="twitter:description" content="W2IN公式VN / FXパッケージ、制作ツール EasyW2IN、WingRDPad VN / FX、WingRDPass、第三者Inputの掲載方針。">
   <meta name="twitter:image" content="https://kakuritu-p.github.io/W2IN-Family/assets/img/ogp.png">
   <meta name="twitter:image:alt" content="W2IN Family - 二画面RDPと公開Input規格のポータル">
   <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
@@ -86,8 +86,8 @@
     <div class="page-head">
       <div class="shell">
         <span class="kicker" data-i18n="pads.kicker">Input Pads / Packages</span>
-        <h1 data-i18n="pads.title">Input パッケージとネイティブ Input</h1>
-        <p class="lead" data-i18n="pads.lead">W2IN の .w2in パッケージと、LG WING 向けのネイティブ Input アプリ。どちらも WingRDP の入力面を拡張しますが、実装も配布も別です。</p>
+        <h1 data-i18n="pads.title">Input パッケージ・制作ツール・ネイティブ Input</h1>
+        <p class="lead" data-i18n="pads.lead">W2IN の .w2in パッケージ、ビジュアル制作ツール EasyW2IN、LG WING 向けのネイティブ Input アプリ。どれも WingRDP の入力面を拡張しますが、実装も配布も別です。</p>
         <div class="page-head-meta">
           <span>W2IN PACKAGES</span>
           <span>NATIVE ANDROID</span>
@@ -100,6 +100,7 @@
       <div class="shell">
         <ul>
           <li><a href="#w2in-pads">W2In-Pads</a></li>
+          <li><a href="#easyw2in">EasyW2IN</a></li>
           <li><a href="#native" data-i18n="pads.nav.native">ネイティブInput</a></li>
           <li><a href="#wingrdpass">WingRDPass</a></li>
           <li><a href="#third-party" data-i18n="pads.nav.thirdParty">コミュニティ Input</a></li>
@@ -125,7 +126,7 @@
         <div class="with-aside" style="margin-top: 1.6rem;">
           <div class="prose">
             <p data-i18n="pads.w2inPads.p1">WingRDPad-VN / FX の外観・操作体系・入力挙動を忠実に再現することを目的としています。W2IN の Runtime Core、Box、トランスポート、セキュリティ基盤はこのリポジトリに含まれません。</p>
-            <p data-i18n="pads.w2inPads.p2">パッケージ ID は dev.w2in.vn と dev.w2in.fx。v0.2.3 以降 dev.w2in.pads で署名され、v1.0.0 でも ID と署名者は変わっていません。秘密鍵はリポジトリ外で管理されています。公式 Input も第三者 Input と同じ公開仕様を使い、Runtime の特権は持ちません。</p>
+            <p data-i18n="pads.w2inPads.p2">パッケージ ID は dev.w2in.vn と dev.w2in.fx。v0.2.3 以降 dev.w2in.pads で署名され、v1.0.1 でも ID と署名者は変わっていません。秘密鍵はリポジトリ外で管理されています。公式 Input も第三者 Input と同じ公開仕様を使い、Runtime の特権は持ちません。</p>
 
             <ul>
               <li><strong>VN</strong> - <span data-i18n="pads.w2inPads.vn">ノベルゲーム向け。Forward / ESC / Auto / Backlog、マウス画面、550 ms 長押しの Save / Load、プリセット、JSON 入出力。</span></li>
@@ -138,8 +139,8 @@
             </div>
 
             <div class="callout callout-note">
-              <span class="callout-title" data-i18n="pads.w2inPads.versionTitle">v1.0.0 正式版</span>
-              <p data-i18n="pads.w2inPads.versionNote">v1.0.0 は初の正式版です。VN / FX パッケージは 1.0.0 で、パッケージ ID と署名者（dev.w2in.pads）は従来から変わっていません。v0.2.1〜v0.2.3 の Release は変更されていません。アイコン表示には W2IN Box beta.8 以降が必要です（beta.7 でもパッケージ自体は実行可能）。</p>
+              <span class="callout-title" data-i18n="pads.w2inPads.versionTitle">v1.0.1 保守リリース</span>
+              <p data-i18n="pads.w2inPads.versionNote">v1.0.1 は v1.0.0 の保守リリースです。UI の全面刷新、機能追加、入力モデルの再設計はなく、パッケージ ID・署名者（dev.w2in.pads）・署名鍵・保存データ形式は v1.0.0 から変わっていません。アイコン表示には W2IN Box beta.8 以降が必要です（beta.7 でもパッケージ自体は実行可能）。</p>
             </div>
           </div>
 
@@ -149,12 +150,55 @@
               <div><dt data-i18n="pads.w2inPads.id">ID</dt><dd><code>dev.w2in.vn</code><br><code>dev.w2in.fx</code></dd></div>
               <div><dt data-i18n="pads.w2inPads.signer">署名者</dt><dd><code>dev.w2in.pads</code><span data-i18n="pads.w2inPads.signerSince">（v0.2.3 以降）</span></dd></div>
               <div><dt data-i18n="pads.w2inPads.files">配布ファイル</dt><dd><span class="mono small" data-release-assets="W2In-Pads">GitHub Releases</span></dd></div>
-              <div><dt data-i18n="pads.w2inPads.ref">W2IN参照</dt><dd>v0.1.0-beta.9 / protocol 1</dd></div>
+              <div><dt data-i18n="pads.w2inPads.ref">W2IN参照</dt><dd>W2IN 1.0 / protocol 1</dd></div>
               <div><dt data-i18n="pads.w2inPads.license">ライセンス</dt><dd>Apache-2.0</dd></div>
             </dl>
             <ul class="link-list">
               <li><a href="https://github.com/KAKURITU-P/W2In-Pads/releases" data-i18n="pads.w2inPads.releases">Releases</a></li>
               <li><a href="https://github.com/KAKURITU-P/W2In-Pads" data-i18n="clients.repository">リポジトリ</a></li>
+              <li><a href="w2in.html" data-i18n="pads.w2inPads.specLink">W2IN規格</a></li>
+            </ul>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="easyw2in" aria-labelledby="easyw2in-title">
+      <div class="shell">
+        <div class="product product-no-icon" style="border-top: 0;">
+          <div class="product-body">
+            <h2 class="product-title" id="easyw2in-title">EasyW2IN</h2>
+            <p class="product-meta"><span>WEB</span><span data-i18n="pads.easy.meta">W2IN制作ツール</span><span data-i18n="pads.easy.meta2">Release未定</span></p>
+            <p data-i18n="pads.easy.summary">W2IN向けビジュアルInput制作ツール。RDPクライアントでもW2IN Runtimeでもありません。</p>
+          </div>
+          <div class="product-side">
+            <span class="release-chip" data-release="EasyW2IN"><span class="tag tag-neutral" data-i18n="pads.easy.noRelease">Release 未定</span></span>
+            <a class="small-link" href="https://github.com/KAKURITU-P/EasyW2IN">github.com/KAKURITU-P/EasyW2IN</a>
+          </div>
+        </div>
+
+        <div class="with-aside" style="margin-top: 1.6rem;">
+          <div class="prose">
+            <p data-i18n="pads.easy.p1">ブラウザで使うWebアプリです。W2IN Input をビジュアルに組み立て、.w2in を生成します。生成した .w2in は EasyW2IN なしで、対応する W2IN Runtime 上から実行できる設計です。</p>
+            <p data-i18n="pads.easy.p2">RDP クライアントや W2IN Runtime そのものではなく、Input を制作するツールです。Web アプリの公開と GitHub Release は独立して扱います。</p>
+
+            <div class="callout callout-note">
+              <span class="callout-title" data-i18n="pads.easy.statusTitle">公開状況</span>
+              <p data-i18n="pads.easy.status">Web アプリは公開中です。正式 Release と実 Runtime での検証は未完了で、確認できるまでバージョンやダウンロードリンクを表示しません。</p>
+            </div>
+          </div>
+
+          <aside class="aside-box" aria-labelledby="easy-aside-title">
+            <h3 id="easy-aside-title" data-i18n="pads.easy.asideTitle">ツール情報</h3>
+            <dl class="spec-list">
+              <div><dt data-i18n="pads.easy.web">Webアプリ</dt><dd><a href="https://easyw2in.kakuritux99a.f5.si/">easyw2in.kakuritux99a.f5.si</a></dd></div>
+              <div><dt data-i18n="pads.easy.developer">開発者</dt><dd>KAKURITU-P</dd></div>
+              <div><dt data-i18n="pads.easy.license">ライセンス</dt><dd>Apache-2.0</dd></div>
+              <div><dt data-i18n="pads.easy.statusLabel">状態</dt><dd data-i18n="pads.easy.statusValue">Web公開中・Release未定</dd></div>
+            </dl>
+            <ul class="link-list">
+              <li><a href="https://easyw2in.kakuritux99a.f5.si/" data-i18n="pads.easy.open">Webアプリを開く</a></li>
+              <li><a href="https://github.com/KAKURITU-P/EasyW2IN" data-i18n="clients.repository">リポジトリ</a></li>
               <li><a href="w2in.html" data-i18n="pads.w2inPads.specLink">W2IN規格</a></li>
             </ul>
           </aside>

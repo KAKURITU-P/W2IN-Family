@@ -260,10 +260,32 @@ class UpdateReleasesTests(unittest.TestCase):
             "repositories": dict(sorted(empty_repositories().items())),
         }
         updater.validate_result(data)
-        data["repositories"]["EasyW2IN"] = data["repositories"]["WingRDP"]
+        data["repositories"]["UnlistedProduct"] = data["repositories"]["WingRDP"]
 
         with self.assertRaises(ValueError):
             updater.validate_result(data)
+        with self.assertRaises(ValueError):
+            updater.validate_result(data, require_all=False)
+
+    def test_missing_repository_is_filled(self) -> None:
+        repositories = empty_repositories()
+        del repositories["EasyW2IN"]
+        data = {
+            "checkedAt": "2026-12-01",
+            "source": "GitHub Releases",
+            "repositories": dict(sorted(repositories.items())),
+        }
+        updater.validate_result(data, require_all=False)
+        self.data_file.write_text(
+            json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+        )
+
+        code, _, _ = self.run_main({}, {})
+
+        self.assertEqual(code, 0)
+        result = json.loads(self.data_file.read_text(encoding="utf-8"))
+        self.assertIn("EasyW2IN", result["repositories"])
+        self.assertIsNone(result["repositories"]["EasyW2IN"]["stable"])
 
     def test_version_key_orders_prerelease_before_stable(self) -> None:
         self.assertLess(updater.version_key("v1.0.0-rc.1"), updater.version_key("v1.0.0"))

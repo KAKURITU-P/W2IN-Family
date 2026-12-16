@@ -30,12 +30,13 @@ API_ROOT = "https://api.github.com"
 OWNER = "KAKURITU-P"
 
 # Only products published on the portal. Do not add unlisted products
-# (for example EasyW2IN) automatically.
+# automatically.
 REPOSITORIES = (
     "WingRDP",
     "SWingRDP",
     "W2In",
     "W2In-Pads",
+    "EasyW2IN",
     "WingRDPad-VN",
     "WingRDPad-FX",
     "WingRDPass",
@@ -208,7 +209,7 @@ def validate_release(release: dict) -> None:
         raise ValueError(f"{release['tag']}: assets are not sorted")
 
 
-def validate_result(result: dict) -> None:
+def validate_result(result: dict, *, require_all: bool = True) -> None:
     """Reject malformed generated data before it replaces the published file."""
     if not isinstance(result, dict):
         raise ValueError("result is not an object")
@@ -224,12 +225,15 @@ def validate_result(result: dict) -> None:
     repositories = result["repositories"]
     if not isinstance(repositories, dict):
         raise ValueError("repositories is not an object")
-    if set(repositories) != set(REPOSITORIES):
-        raise ValueError("repositories do not match the published product list")
-    if list(repositories) != sorted(REPOSITORIES):
+    if require_all:
+        if set(repositories) != set(REPOSITORIES):
+            raise ValueError("repositories do not match the published product list")
+    elif not set(repositories) <= set(REPOSITORIES):
+        raise ValueError("repositories contain an unlisted product")
+    if list(repositories) != sorted(repositories):
         raise ValueError("repositories are not sorted")
 
-    for repo in REPOSITORIES:
+    for repo in repositories:
         entry = repositories[repo]
         if not isinstance(entry, dict):
             raise ValueError(f"{repo}: entry is not an object")
@@ -253,7 +257,7 @@ def load_existing() -> dict | None:
         return None
     try:
         data = json.loads(DATA_FILE.read_text(encoding="utf-8"))
-        validate_result(data)
+        validate_result(data, require_all=False)
     except (OSError, ValueError) as error:
         raise ValueError(f"{DATA_FILE}: {error}") from error
     return data

@@ -69,6 +69,16 @@ READABILITY_SHOTS = [
 ]
 
 
+EASYW2IN_SHOTS = [
+    {"file": "easyw2in/index-products-desktop-ja.png", "page": "index.html", "lang": "ja", "theme": "light", "width": 1440, "height": 900, "mobile": False, "hash": "index-title"},
+    {"file": "easyw2in/index-relations-desktop-ja.png", "page": "index.html", "lang": "ja", "theme": "light", "width": 1440, "height": 900, "mobile": False, "hash": "relations-title"},
+    {"file": "easyw2in/index-products-mobile-ja.png", "page": "index.html", "lang": "ja", "theme": "light", "width": 390, "height": 844, "mobile": True, "hash": "index-title"},
+    {"file": "easyw2in/pads-desktop-ja.png", "page": "pads.html", "lang": "ja", "theme": "light", "width": 1440, "height": 900, "mobile": False, "hash": "easyw2in"},
+    {"file": "easyw2in/pads-desktop-en-dark.png", "page": "pads.html", "lang": "en", "theme": "dark", "width": 1440, "height": 900, "mobile": False, "hash": "easyw2in"},
+    {"file": "easyw2in/pads-mobile-ja.png", "page": "pads.html", "lang": "ja", "theme": "light", "width": 390, "height": 844, "mobile": True, "hash": "easyw2in"},
+]
+
+
 def find_chrome(explicit: str | None) -> str:
     if explicit:
         return explicit
@@ -167,6 +177,8 @@ def capture(chrome: str, shot: dict, base: str) -> dict:
             },
         )
         url = f"{base.rstrip('/')}/{shot['page']}?lang={shot['lang']}&theme={shot['theme']}"
+        if shot.get("hash"):
+            url += f"#{shot['hash']}"
         cdp.send("Page.navigate", {"url": url})
 
         # Wait for the document, the theme override and the language switch.
@@ -222,7 +234,7 @@ def main() -> int:
     parser.add_argument("--chrome", help="path to Chrome or Chromium")
     parser.add_argument(
         "--group",
-        choices=("default", "readability", "all"),
+        choices=("default", "readability", "easyw2in", "all"),
         default="default",
         help="which screenshot set to capture",
     )
@@ -236,7 +248,8 @@ def main() -> int:
     shots = {
         "default": SHOTS,
         "readability": READABILITY_SHOTS,
-        "all": SHOTS + READABILITY_SHOTS,
+        "easyw2in": EASYW2IN_SHOTS,
+        "all": SHOTS + READABILITY_SHOTS + EASYW2IN_SHOTS,
     }[args.group]
     results = [capture(chrome, shot, args.base) for shot in shots]
     print(json.dumps(results, ensure_ascii=False, indent=2))
