@@ -21,6 +21,8 @@ license does not relicense the products they represent.
 | `assets/icons/wingrdpad-vn.png` | [WingRDPad-VN](https://github.com/KAKURITU-P/WingRDPad-VN) launcher icon | unmodified |
 | `assets/icons/wingrdpad-fx.png` | [WingRDPad-FX](https://github.com/KAKURITU-P/WingRDPad-FX) launcher icon | unmodified |
 | `assets/icons/wingrdpass.svg` | [WingRDPass](https://github.com/KAKURITU-P/WingRDPass) vector launcher icon | adapted from Android vector drawable to SVG |
+| `assets/icons/easyw2in.svg` | [EasyW2IN](https://github.com/KAKURITU-P/EasyW2IN) favicon | unmodified |
+| `assets/img/easyw2in-ogp.png` | [EasyW2IN](https://github.com/KAKURITU-P/EasyW2IN) OGP image | unmodified |
 
 The W2IN Family mark (`assets/icons/w2in-family.svg`) and favicon
 (`assets/icons/favicon.svg`) were created for this portal.
@@ -29,7 +31,7 @@ The W2IN Family mark (`assets/icons/w2in-family.svg`) and favicon
 
 - Fonts: system fonts only. No web fonts are bundled or fetched.
 - Diagrams and the 418 teapot: original SVG/CSS made for this site.
-- No photographs, generated images or screenshots of the Android apps are used.
+- No photographs or screenshots of the Android apps are used. The EasyW2IN OGP image is the project's own published asset.
 
 ## License scope
 

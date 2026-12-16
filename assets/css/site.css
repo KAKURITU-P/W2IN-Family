@@ -816,10 +816,6 @@ a.tag:hover {
   border-bottom: 1px solid var(--line);
 }
 
-.product-no-icon {
-  grid-template-columns: minmax(0, 1fr) auto;
-}
-
 .product-icon {
   grid-row: 1 / span 3;
   width: 46px;

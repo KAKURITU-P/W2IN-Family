@@ -22,7 +22,7 @@
 
 - 1時間間隔（毎時17分、cron `17 * * * *`）と `workflow_dispatch` に対応する。
 - 対象は `tools/update_releases.py` の `REPOSITORIES` に固定した8リポジトリだけ。ポータルで公開していない製品を自動で追加しない。
-- EasyW2IN は Web アプリのみを公開しており、正式 Release は未定。Release が存在しない間はバージョンやダウンロードリンクを表示しない。
+- EasyW2IN は Web アプリとして公開中で、GitHub Release はまだない。Release が存在しない間はバージョンやダウンロードリンクを表示しない。
 - Stable は GitHub の `/releases/latest`（Latest 指定）を尊重し、Pre-release は draft を除いた最新の公開版から選ぶ。
 - タグ、名称、公開日、公開済みアセット名を保存する。
 - API エラー、通信障害、レート制限（HTTP 403 / 429）では `data/releases.json` を一切書き換えず、前回の正常データを保持してジョブを失敗させる。

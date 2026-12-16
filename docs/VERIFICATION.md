@@ -116,10 +116,10 @@ Chrome 159 で 9 HTML ページ（index, clients, w2in, pads, downloads, develop
 作業ブランチ `feature/easyw2in-listing`。本番（`main` / GitHub Pages）への反映はまだ行っていない。
 
 - 一次情報: <https://github.com/KAKURITU-P/EasyW2IN>（README、LICENSE: Apache-2.0）、<https://easyw2in.kakuritux99a.f5.si/>（HTTP 200、title `EasyW2IN`）。
-- Release: GitHub Releases API で Release なし（`/releases/latest` は 404）。バージョン・ダウンロードリンクは表示せず、`data/releases.json` は `stable: null` / `prerelease: null`。
+- Release: GitHub Releases API で Release なし（`/releases/latest` は 404）。バージョン・ダウンロードリンクは表示せず、`data/releases.json` は `stable: null` / `prerelease: null`。Web アプリは公開中として扱う。
 - 掲載: index の製品一覧と関係図、pads のページ内ナビと EasyW2IN 節、developers の開発資料、about のライセンス一覧。
-- アイコン・製品スクリーンショット: 公式素材が未整備のため未掲載。`docs/screenshots/easyw2in/` にはポータル画面の検証画像だけを置く。
-- 検査: `check_links` 360 / 0 errors、`check_i18n` 662 / 0 missing / 0 unused、`update_releases` 17 tests OK。
+- 公式素材: EasyW2IN の favicon を製品アイコン、1200×630 の OGP 画像を節内の公式イメージとして使用（どちらも原本を変更せず Apache-2.0 の帰属を `NOTICE.md` に記載）。製品スクリーンショットは未掲載。`docs/screenshots/easyw2in/` にはポータル画面の検証画像だけを置く。
+- 検査: `check_links` 363 / 0 errors、`check_i18n` 663 / 0 missing / 0 unused、`update_releases` 17 tests OK。
 - ブラウザ: JA / EN、ライト / ダーク。EasyW2IN の Web リンクと GitHub リンク、Release 未定表示、既存製品の表示、コンソールエラー 0。
 - レスポンシブ: 390 / 834 / 1440 px で index / pads / developers / about / downloads に横スクロールなし。
 - 未検証: GitHub Pages への本番反映（代表者の承認待ち）。EasyW2IN の実 Runtime 検証は製品側でも未完了。
