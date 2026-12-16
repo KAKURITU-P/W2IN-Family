@@ -73,7 +73,7 @@ python -m unittest discover -s tools -p "test_*.py"  # Release 更新のテス�
 | --- | --- |
 | 内部リンク | 374 links / 9 HTML files、0 errors、0 warnings（2026-12-16） |
 | 外部リンク | 0 errors、0 warnings |
-| 英語キー | 691 keys、0 missing、0 unused（2026-12-16） |
+| 英語キー | 692 keys、0 missing、0 unused（2026-12-17） |
 | Lighthouse（Chromium、index / w2in / clients） | Accessibility 100、Best Practices 100、SEO 100 |
 | ブラウザコンソール | 全9ページでエラーなし |
 | 可読性レイアウト | 全9ページで横スクロールなし。表・コードは内部スクロール |

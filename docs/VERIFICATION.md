@@ -172,7 +172,16 @@ Chrome 159 で 9 HTML ページ（index, clients, w2in, pads, downloads, develop
 - ブラウザ: JA / EN、ライト / ダークで表示確認。コンソールエラー 0
 - 検証画像: `docs/screenshots/418-souvenir/`（desktop JA / EN dark、mobile JA）
 
-## 13. 未検証
+## 13. 謝辞への BC-KONGO 追加（2026-12-17）
+
+- `w2in.html#credits` の Special Thanks に BC-KONGO を追加した。既存の2名の掲載内容は変更していない。
+- 記載: Input の実用試験を通じた W2IN Box / SWingRDP のパッケージ情報表示改善への貢献、開発チームへの紅茶の差し入れ。
+- 418 Teapot の製品名・418ページへのリンクは謝辞に含めていない。
+- 日英切替、ライト / ダーク、390 / 834 / 1440px（9ページ × 108ケース）で横スクロールなし。
+- Lighthouse `w2in.html`: Accessibility 100、Best Practices 100、SEO 100。
+- リンク 374 / 0 errors、翻訳キー 692 / 0 missing / 0 unused、`update_releases` 17 tests OK。
+
+## 14. 未検証
 
 - Safari、Firefox、実 Android / iOS 端末、各社 WebView。
 - スクリーンリーダー（NVDA / TalkBack など）による実機読み上げ。

@@ -357,6 +357,7 @@
   "w2in.credits.specialThanks": "Special Thanks",
   "w2in.credits.kakurituRole": "Conception, specification and reference implementation of W2IN",
   "w2in.credits.aoneRole": "Third-party W2IN Input development and practical verification",
+  "w2in.credits.bcKongoRole": "Contributions to improvements in package information presentation in W2IN Box and SWingRDP through practical Input testing, as well as providing tea to the development team.",
 
   "pads.kicker": "Input Pads / Packages",
   "pads.title": "Input packages, authoring tools and native Inputs",
