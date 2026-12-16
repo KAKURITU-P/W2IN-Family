@@ -141,7 +141,20 @@ Chrome 159 で 9 HTML ページ（index, clients, w2in, pads, downloads, develop
 - 公開物: 29ファイル。`wingrdpass.xml` は公開物から分離。内部パス・秘密情報なし。
 - Actions: 権限は変更なし。checkout v4.4.0、setup-python v5.6.0、configure-pages v5.0.0、upload-pages-artifact v3.0.1、deploy-pages v4.0.5 を完全 SHA で固定。
 
-## 11. 未検証
+## 11. 開発者ページの EasyW2IN 導線（2026-12-16）
+
+作業ブランチ `feature/dev-easyw2in-entry`。本番反映は代表者の承認待ち。
+
+- `developers.html` の上部に「Input の作り方」を追加し、EasyW2IN のビジュアル制作と、HTML / CSS / JavaScript によるコード制作を並列に表示した。
+- ページ内ナビ、EasyW2IN の Web アプリ、`pads.html#easyw2in`、W2IN 規格、SDK、開発資料へのリンクを追加した。
+- EasyW2IN が必須の開発環境ではないこと、公式 SDK の利用も必須ではないことを明記した。
+- 検査: `check_links` 372 / 0 errors、`check_i18n` 680 / 0 missing / 0 unused、`update_releases` 17 tests OK。
+- Lighthouse `developers.html`: Accessibility 100、Best Practices 100、SEO 100。
+- レスポンシブ: 9ページ × 日英 × 明暗 × 390 / 834 / 1440px = 108ケース、横スクロール 0。
+- ブラウザ: JA / EN、ライト / ダークで表示確認。コンソールエラー 0。
+- 検証画像: `docs/screenshots/dev-easyw2in/`（desktop JA / EN dark、mobile JA）。
+
+## 12. 未検証
 
 - Safari、Firefox、実 Android / iOS 端末、各社 WebView。
 - スクリーンリーダー（NVDA / TalkBack など）による実機読み上げ。

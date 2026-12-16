@@ -99,6 +99,7 @@
     <nav class="page-nav" aria-label="このページの内容" data-i18n-attr="aria-label:dev.pageNavAria">
       <div class="shell">
         <ul>
+          <li><a href="#ways" data-i18n="dev.nav.ways">作り方</a></li>
           <li><a href="#input" data-i18n="dev.nav.input">Inputを作る</a></li>
           <li><a href="#permissions" data-i18n="dev.nav.permissions">権限とエラー</a></li>
           <li><a href="#host" data-i18n="dev.nav.host">ホスト連携</a></li>
@@ -107,6 +108,64 @@
         </ul>
       </div>
     </nav>
+
+    <section class="section section-tight" id="ways" aria-labelledby="ways-title">
+      <div class="shell">
+        <div class="section-head">
+          <div>
+            <span class="kicker" data-i18n="dev.ways.kicker">制作方法</span>
+            <h2 id="ways-title" data-i18n="dev.ways.title">Input の作り方</h2>
+          </div>
+          <p class="lead section-intro" data-i18n="dev.ways.lead">ビジュアル制作とコードによる制作は、同じ W2IN パッケージ形式を使う異なる方法です。どちらももう一方の前提にはなりません。</p>
+        </div>
+
+        <div class="chooser">
+          <article class="chooser-item">
+            <div class="chooser-top">
+              <img class="chooser-icon" src="assets/icons/easyw2in.svg" alt="" width="40" height="40">
+              <div class="chooser-title">
+                <span class="eyebrow">WEB</span>
+                <h3>EasyW2IN</h3>
+              </div>
+            </div>
+            <p data-i18n="dev.ways.visual.text">ブラウザ上でレイアウトを編集し、Chains で入力処理を定義して .w2in を生成します。</p>
+            <ul>
+              <li data-i18n="dev.ways.visual.l1">ブラウザ上でのレイアウト編集</li>
+              <li data-i18n="dev.ways.visual.l2">Chains による入力処理の定義</li>
+              <li data-i18n="dev.ways.visual.l3">.w2in パッケージの生成</li>
+            </ul>
+            <ul class="link-list">
+              <li><a href="https://easyw2in.kakuritux99a.f5.si/" data-i18n="dev.ways.visual.web">Webアプリ</a></li>
+              <li><a href="pads.html#easyw2in" data-i18n="dev.ways.visual.details">EasyW2IN の詳細</a></li>
+            </ul>
+          </article>
+
+          <article class="chooser-item">
+            <div class="chooser-top">
+              <span class="chooser-icon product-icon-tile" aria-hidden="true">&lt;/&gt;</span>
+              <div class="chooser-title">
+                <span class="eyebrow">HTML / CSS / JS</span>
+                <h3 data-i18n="dev.ways.code.title">コードによる制作</h3>
+              </div>
+            </div>
+            <p data-i18n="dev.ways.code.text">HTML / CSS / JavaScript で直接実装し、同じ .w2in パッケージ形式でまとめます。</p>
+            <ul>
+              <li data-i18n="dev.ways.code.l1">HTML / CSS / JavaScript による直接実装</li>
+              <li data-i18n="dev.ways.code.l2">W2IN 規格、SDK、既存の開発資料</li>
+              <li data-i18n="dev.ways.code.l3">.w2in パッケージの作成</li>
+            </ul>
+            <ul class="link-list">
+              <li><a href="#input" data-i18n="dev.ways.code.guide">このページの実装ガイド</a></li>
+              <li><a href="https://github.com/KAKURITU-P/W2In/tree/main/spec" data-i18n="dev.ways.code.spec">W2IN 規格</a></li>
+              <li><a href="https://github.com/KAKURITU-P/W2In/tree/main/sdk" data-i18n="dev.ways.code.sdk">SDK</a></li>
+              <li><a href="#references" data-i18n="dev.ways.code.refs">開発資料</a></li>
+            </ul>
+          </article>
+        </div>
+
+        <p class="table-note" data-i18n="dev.ways.note">EasyW2IN は必須の開発環境ではありません。公式 SDK の利用も必須ではありません。</p>
+      </div>
+    </section>
 
     <section class="section" id="input" aria-labelledby="input-title">
       <div class="shell">
