@@ -19,6 +19,7 @@
   var current = DEFAULT_LANG;
   var dictionary = null;
   var originals = new Map();
+  var originalsHtml = new Map();
   var originalAttrs = new Map();
 
   function readStoredLang() {
@@ -51,22 +52,27 @@
     return fallback !== undefined ? fallback : '';
   }
 
-  function original(el) {
-    if (!originals.has(el)) originals.set(el, el.innerHTML);
+  function originalText(el) {
+    if (!originals.has(el)) originals.set(el, el.textContent);
     return originals.get(el);
+  }
+
+  function originalHtml(el) {
+    if (!originalsHtml.has(el)) originalsHtml.set(el, el.innerHTML);
+    return originalsHtml.get(el);
   }
 
   function applyText() {
     document.querySelectorAll('[data-i18n]').forEach(function (el) {
-      var source = original(el);
+      var source = originalText(el);
       var value = current === DEFAULT_LANG ? null : t(el.getAttribute('data-i18n'));
-      el.innerHTML = value || source;
+      el.textContent = value || source;
     });
   }
 
   function applyHtml() {
     document.querySelectorAll('[data-i18n-html]').forEach(function (el) {
-      var source = original(el);
+      var source = originalHtml(el);
       var value = current === DEFAULT_LANG ? null : t(el.getAttribute('data-i18n-html'));
       el.innerHTML = value || source;
     });

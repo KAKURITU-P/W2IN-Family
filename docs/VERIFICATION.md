@@ -124,7 +124,24 @@ Chrome 159 で 9 HTML ページ（index, clients, w2in, pads, downloads, develop
 - レスポンシブ: 390 / 834 / 1440 px で index / pads / developers / about / downloads に横スクロールなし。
 - 未検証: GitHub Pages への本番反映（代表者の承認待ち）。EasyW2IN の実 Runtime 検証は製品側でも未完了。
 
-## 10. 未検証
+## 10. 監査指摘の修正（2026-12-16）
+
+作業ブランチ `audit/fixes-2026-12-16`。main への反映は代表者の承認待ち。
+
+修正: A1、A3、A4、B1、B2、B3、B4、B5、B6、B7、B8、B9、B10、B11、B12、B13、B15、B16。A2（静的 OGP は日本語のまま）と B14（英語 kicker）は指示どおり変更していない。
+
+- レスポンシブ: 9ページ × 日英 × 明暗 × 390 / 834 / 1440px = 108ケース、横スクロール 0。
+- コンソール: 英語9ページでエラー 0、警告 0。
+- Lighthouse: pads の Accessibility 97 → 100（target-size 解消）。index / clients / w2in / downloads は 100 / 100 / 100。
+- リンク: 364件、0 errors。英語キー: 660件、0 missing、0 unused。
+- 言語切替: JA → EN → JA で 129 個の平文要素が一致して復元。`data-i18n-html` のリンクも維持。
+- Release 更新: 17 tests OK。無効トークンで exit 1・`data/releases.json` の SHA-256 不変。通常実行は `no changes`。
+- 通信: about / 404 / 418 は `releases.json` と `third-party-inputs.json` を取得しない。index は `releases.json` のみ。pads は両方。
+- 保存: localStorage の `w2in.lang` / `w2in.theme` のみ。Cookie / sessionStorage / IndexedDB なし。
+- 公開物: 29ファイル。`wingrdpass.xml` は公開物から分離。内部パス・秘密情報なし。
+- Actions: 権限は変更なし。checkout v4.4.0、setup-python v5.6.0、configure-pages v5.0.0、upload-pages-artifact v3.0.1、deploy-pages v4.0.5 を完全 SHA で固定。
+
+## 11. 未検証
 
 - Safari、Firefox、実 Android / iOS 端末、各社 WebView。
 - スクリーンリーダー（NVDA / TalkBack など）による実機読み上げ。

@@ -130,7 +130,7 @@
           <aside class="aside-box" aria-labelledby="w2in-facts-title">
             <h3 id="w2in-facts-title" data-i18n="w2in.facts.title">仕様の現在</h3>
             <dl class="spec-list">
-              <div><dt data-i18n="w2in.facts.name">名称</dt><dd>W2IN（ダブリューツイン）</dd></div>
+              <div><dt data-i18n="w2in.facts.name">名称</dt><dd data-i18n="w2in.facts.name.v">W2IN（ダブリューツイン）</dd></div>
               <div><dt data-i18n="w2in.facts.full">展開</dt><dd>Web WingRDP Input</dd></div>
               <div><dt data-i18n="w2in.facts.spec">仕様</dt><dd data-i18n="w2in.facts.spec.v">1.0（パッケージ形式 0.1）</dd></div>
               <div><dt data-i18n="w2in.facts.adopted">制定</dt><dd>2026-12-15</dd></div>
@@ -210,7 +210,7 @@
             <span class="kicker" data-i18n="w2in.sec.kicker">セキュリティ</span>
             <h2 id="security-title" data-i18n="w2in.sec.title">権限と限界</h2>
           </div>
-          <p class="lead section-intro" data-i18n="w2in.sec.lead">W2IN 1.0 は制定済みですが、第三者監査済みでも、完全な保護を約束するものでもありません。できることと、まだできていないことを分けて説明します。</p>
+          <p class="lead section-intro" data-i18n="w2in.sec.lead">W2IN 1.0 は制定済みですが、第三者監査済みではなく、完全な保護を約束するものでもありません。できることと、まだできていないことを分けて説明します。</p>
         </div>
 
         <div class="with-aside">
@@ -224,7 +224,7 @@
               <li data-i18n="w2in.sec.l1">仕様は 1.0（2026-12-15 制定）。パッケージ形式は 0.1、プロトコルは 1 です。制定は完全適合や全実装の互換性を保証しません。</li>
               <li data-i18n="w2in.sec.l2">署名は「この manifest がこの鍵の持ち主に作られた」ことを示すだけで、発行者が誰かは保証しません。信頼の根（trust anchor）は未定義で、参照実装は TOFU の鍵指紋ピン留めのみです。</li>
               <li data-i18n="w2in.sec.l3">Legacy TCP アダプタは認証も ack も持たず、IPv4 ループバック限定・1クライアントです。これは相互運用のためのアダプタで、W2IN の標準トランスポートではありません。</li>
-              <li data-i18n="w2in.sec.l4">実 RDP セッションへの最終注入は、代表による実機検証で確認済みです。完全適合や全端末での動作を意味しません。</li>
+              <li data-i18n="w2in.sec.l4">実 RDP セッションへの最終注入は、実機確認の記録があります（端末・入力種別の詳細は記録されていません）。完全適合や全端末での動作を意味しません。</li>
               <li data-i18n="w2in.sec.l5">アクセシビリティ監査と性能の定量評価は未実施です。WebView の実装差、パッケージ ID のグローバル一意性なども未解決です。</li>
             </ul>
 
@@ -303,7 +303,7 @@
 
             <div class="callout callout-note">
               <span class="callout-title" data-i18n="w2in.box.verifiedTitle">検証済みと未検証</span>
-              <p data-i18n="w2in.box.verified">上流 README の検証記録では、A142（Android 16 / API 36）と Sony G8341（LineageOS / Android 14 / API 34）で、未改変 WingRDP Display のログが入力受信まで確認されています。代表による実機検証では、RDP セッションへの最終入力注入まで確認済みです。A142 は LG WING ではありません。</p>
+              <p data-i18n="w2in.box.verified">上流 README の検証記録では、A142（Android 16 / API 36）と Sony G8341（LineageOS / Android 14 / API 34）で、未改変 WingRDP Display のログが入力受信まで確認されています。RDP セッションへの最終入力注入についても実機確認の記録がありますが、端末・入力種別の詳細は記録されていません。A142 は LG WING ではありません。</p>
             </div>
           </div>
 
@@ -349,7 +349,7 @@
               <tr><th scope="row" data-i18n="w2in.status.core">Runtime Core</th><td data-i18n="w2in.status.core.v">実装済み（セッション、権限の積集合、台帳、制限、保存）。</td></tr>
               <tr><th scope="row" data-i18n="w2in.status.sandbox">WebView サンドボックス</th><td data-i18n="w2in.status.sandbox.v">実装済み（パッケージ別 origin、CSP、ネットワーク拒否）。</td></tr>
               <tr><th scope="row" data-i18n="w2in.status.box">W2IN Box APK</th><td data-i18n="w2in.status.box.v">v1.0.0 を配布。完全適合は未宣言。</td></tr>
-              <tr><th scope="row" data-i18n="w2in.status.injection">実 RDP への最終注入</th><td data-i18n="w2in.status.injection.v">代表の実機検証で確認済み。完全適合・全端末での動作を意味しません。</td></tr>
+              <tr><th scope="row" data-i18n="w2in.status.injection">実 RDP への最終注入</th><td data-i18n="w2in.status.injection.v">実機確認の記録あり（端末・入力種別の詳細は未記録）。完全適合・全端末での動作を意味しません。</td></tr>
               <tr><th scope="row" data-i18n="w2in.status.a11y">アクセシビリティ監査</th><td data-i18n="w2in.status.a11y.v">未実施。</td></tr>
               <tr><th scope="row" data-i18n="w2in.status.perf">性能の定量評価</th><td data-i18n="w2in.status.perf.v">未実施。</td></tr>
             </tbody>

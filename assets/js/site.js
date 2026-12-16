@@ -236,20 +236,22 @@
     renderReleaseFiles();
   }
 
-  fetch(new URL('data/releases.json', doc.baseURI), { credentials: 'same-origin' })
-    .then(function (response) {
-      if (!response.ok) throw new Error('HTTP ' + response.status);
-      return response.json();
-    })
-    .then(function (json) {
-      releases = json;
-      renderReleases();
-      onLangChange(renderReleases);
-    })
-    .catch(function (error) {
-      /* Static fallbacks and GitHub Releases links remain usable. */
-      if (window.console && console.warn) console.warn('releases: using static fallbacks.', error);
-    });
+  if (doc.querySelector('[data-release], [data-release-files], [data-release-assets], [data-release-checked]')) {
+    fetch(new URL('data/releases.json', doc.baseURI), { credentials: 'same-origin' })
+      .then(function (response) {
+        if (!response.ok) throw new Error('HTTP ' + response.status);
+        return response.json();
+      })
+      .then(function (json) {
+        releases = json;
+        renderReleases();
+        onLangChange(renderReleases);
+      })
+      .catch(function (error) {
+        /* Static fallbacks and GitHub Releases links remain usable. */
+        if (window.console && console.warn) console.warn('releases: using static fallbacks.', error);
+      });
+  }
 
   /* ------------------------------------------------------- third-party inputs */
 
@@ -311,20 +313,22 @@
     });
   }
 
-  fetch(new URL('data/third-party-inputs.json', doc.baseURI), { credentials: 'same-origin' })
-    .then(function (response) {
-      if (!response.ok) throw new Error('HTTP ' + response.status);
-      return response.json();
-    })
-    .then(function (json) {
-      thirdParty = json;
-      renderThirdParty();
-      onLangChange(renderThirdParty);
-    })
-    .catch(function (error) {
-      /* The documented empty state stays visible. */
-      if (window.console && console.warn) console.warn('third-party inputs: using empty state.', error);
-    });
+  if (doc.getElementById('third-party-list')) {
+    fetch(new URL('data/third-party-inputs.json', doc.baseURI), { credentials: 'same-origin' })
+      .then(function (response) {
+        if (!response.ok) throw new Error('HTTP ' + response.status);
+        return response.json();
+      })
+      .then(function (json) {
+        thirdParty = json;
+        renderThirdParty();
+        onLangChange(renderThirdParty);
+      })
+      .catch(function (error) {
+        /* The documented empty state stays visible. */
+        if (window.console && console.warn) console.warn('third-party inputs: using empty state.', error);
+      });
+  }
 
   /* ---------------------------------------------------------------- footer */
 

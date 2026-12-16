@@ -164,13 +164,13 @@
             <p data-i18n="dev.input.sdkNote">SDK は Runtime が /__w2in/sdk.js として配信します。SDK は任意で、メッセージプロトコルに従えば独自クライアントでも構いません。TypeScript 定義は sdk/w2in-sdk.d.ts にあります。</p>
 
             <h3 data-i18n="dev.input.buildTitle">ビルドと署名</h3>
-            <pre><code># 開発鍵を作る（秘密鍵はコミットしない）
+            <pre><code># create a development key (never commit the private key)
 .\gradlew.bat :tools:run --args="keygen tools/keys com.example.myinput"
 
-# 整合性を再計算して署名
+# recompute integrity and sign
 .\gradlew.bat :tools:run --args="build packages/minimal dist/minimal.w2in --key tools/keys/dev.w2in.reference.private --key-id dev.w2in.reference"
 
-# 検査
+# inspect
 .\gradlew.bat :tools:run --args="inspect dist/minimal.w2in"</code></pre>
             <div class="callout callout-warn">
               <span class="callout-title" data-i18n="dev.input.keyTitle">鍵の扱い</span>
@@ -219,7 +219,7 @@
             </tbody>
           </table>
         </div>
-        <p class="table-note" data-i18n="dev.perm.tableNote">required / optional を宣言でき、理由（reason）は推奨です。未知の権限は拒否されます。完全な一覧は仕様 03 を参照してください。</p>
+        <p class="table-note" data-i18n="dev.perm.tableNote">required / optional を宣言でき、理由（reason）は推奨です。未知の権限は拒否されます。完全な一覧は仕様 04（権限）を参照してください。</p>
 
         <div class="with-aside" style="margin-top: 2rem;">
           <div class="prose">
@@ -250,8 +250,8 @@ INVALID_ARGUMENT</code></pre>
           <aside class="aside-box" aria-labelledby="error-links-title">
             <h3 id="error-links-title" data-i18n="dev.perm.moreTitle">さらに詳しく</h3>
             <ul class="link-list">
-              <li><a href="https://github.com/KAKURITU-P/W2In/blob/main/docs/04-protocol.md" data-i18n="dev.perm.protocolLink">プロトコル 04</a></li>
-              <li><a href="https://github.com/KAKURITU-P/W2In/blob/main/docs/06-auth-permissions.md" data-i18n="dev.perm.authLink">認証と権限 06</a></li>
+              <li><a href="https://github.com/KAKURITU-P/W2In/blob/main/spec/02-protocol.md" data-i18n="dev.perm.protocolLink">プロトコル 02</a></li>
+              <li><a href="https://github.com/KAKURITU-P/W2In/blob/main/spec/04-identity-permissions.md" data-i18n="dev.perm.authLink">識別と権限 04</a></li>
               <li><a href="https://github.com/KAKURITU-P/W2In/blob/main/docs/07-threat-model.md" data-i18n="dev.perm.threatLink">脅威モデル 07</a></li>
               <li><a href="https://github.com/KAKURITU-P/W2In/blob/main/docs/10-limitations.md" data-i18n="dev.perm.limitsLink">制限 10</a></li>
             </ul>
