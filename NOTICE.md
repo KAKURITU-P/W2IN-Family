@@ -23,6 +23,7 @@ license does not relicense the products they represent.
 | `assets/icons/wingrdpass.svg` | [WingRDPass](https://github.com/KAKURITU-P/WingRDPass) vector launcher icon | adapted from Android vector drawable to SVG |
 | `assets/icons/easyw2in.svg` | [EasyW2IN](https://github.com/KAKURITU-P/EasyW2IN) favicon | unmodified |
 | `assets/img/easyw2in-ogp.png` | [EasyW2IN](https://github.com/KAKURITU-P/EasyW2IN) OGP image | unmodified |
+| `assets/w2in/418-Teapot-1912.8.16.w2in` | 418 Teapot by BC-KONGO (publisher `ddg173.bc-kongo`), supervised by KAKURITU-P | unmodified; distributed only from 418.html |
 
 The W2IN Family mark (`assets/icons/w2in-family.svg`) and favicon
 (`assets/icons/favicon.svg`) were created for this portal.

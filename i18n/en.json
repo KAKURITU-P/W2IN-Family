@@ -690,5 +690,16 @@
   "teapot.facts.now": "Today",
   "teapot.facts.nowValue": "Unused in RFC 9110",
   "teapot.facts.here": "On this site",
-  "teapot.facts.hereValue": "Easter egg. No effect on normal browsing."
+  "teapot.facts.hereValue": "Easter egg. No effect on normal browsing.",
+  "teapot.souvenir.title": "Souvenir",
+  "teapot.souvenir.lead": "Since you're here, fancy a cup of tea?",
+  "teapot.souvenir.p1": "Requires a W2IN-compatible runtime and a Windows PC to connect to.",
+  "teapot.souvenir.p2": "Pressing \"Pour tea\" in the Input sends Win+S, the fixed URL text and Enter to the connected PC. Downloading the package alone does not send input.",
+  "teapot.souvenir.urlLabel": "URL sent",
+  "teapot.souvenir.download": "Download 418-Teapot-1912.8.16.w2in",
+  "teapot.souvenir.shaLabel": "SHA-256",
+  "teapot.souvenir.factsTitle": "Package facts",
+  "teapot.souvenir.author": "Author",
+  "teapot.souvenir.supervisor": "Supervised by",
+  "teapot.souvenir.signature": "Signature"
 }

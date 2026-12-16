@@ -154,7 +154,25 @@ Chrome 159 で 9 HTML ページ（index, clients, w2in, pads, downloads, develop
 - ブラウザ: JA / EN、ライト / ダークで表示確認。コンソールエラー 0。
 - 検証画像: `docs/screenshots/dev-easyw2in/`（desktop JA / EN dark、mobile JA）。
 
-## 12. 未検証
+## 12. 418ページのお土産（2026-12-16）
+
+作業ブランチ `feature/418-teapot-souvenir`。418ページ限定で `418 Teapot` 1912.8.16 を配布する。
+
+- 配布原本: `H:\リモート鯖\pdf\418-Teapot-1912.8.16.w2in`（15,090 bytes）
+- SHA-256: `ec66133a800bb620829f4102aad5aff8aad64cf5e44bf73e8b07e39082b7b91d`
+- manifest: `dev.example.teapot418`、version `1912.8.16`、publisher `ddg173.bc-kongo`、specVersion `0.1`、protocol `1`
+- Ed25519: `manifest.json` の生バイトに対して `META-INF/publisher.sig` を検証し、有効。公開鍵は 32 bytes
+- integrity: `content/` の全6ファイルが SHA-256 一致。manifest に未記載のコンテンツファイルなし
+- 権限: `input.keyboard`、`input.text`
+- 動作: Input のボタンで Win+S → 固定 MDN URL の文字入力 → Enter。Input 自体は外部通信しない
+- 公開物: `assets/w2in/418-Teapot-1912.8.16.w2in`（原本を再圧縮・編集せずコピー）
+- 検査: `check_links` 374 / 0 errors、`check_i18n` 691 / 0 missing / 0 unused、`update_releases` 17 tests OK
+- Lighthouse `418.html`: Accessibility 100、Best Practices 100、SEO 100
+- レスポンシブ: 9ページ × 日英 × 明暗 × 390 / 834 / 1440px = 108ケース、横スクロール 0
+- ブラウザ: JA / EN、ライト / ダークで表示確認。コンソールエラー 0
+- 検証画像: `docs/screenshots/418-souvenir/`（desktop JA / EN dark、mobile JA）
+
+## 13. 未検証
 
 - Safari、Firefox、実 Android / iOS 端末、各社 WebView。
 - スクリーンリーダー（NVDA / TalkBack など）による実機読み上げ。
