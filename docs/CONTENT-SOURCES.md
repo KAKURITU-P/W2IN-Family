@@ -15,7 +15,7 @@
 | W2IN のローカル参照 | `H:\AIcoder\SWingRDP\third-party\w2in`（上流 `2b0fed6` = v0.1.0-beta.9 のスナップショット） | SDK、スキーマ、参照実装の構成確認 |
 | W2IN Box | W2In リポジトリの `README.md`、Releases API（v1.0.0） | 参照 Runtime、検証端末、v1.0.0 の位置付け |
 | W2In-Pads | <https://github.com/KAKURITU-P/W2In-Pads> の `README.md`、Releases API（v1.0.1） | VN / FX パッケージ、署名、忠実性、未確認事項 |
-| EasyW2IN | <https://github.com/KAKURITU-P/EasyW2IN> の `README.md`、`LICENSE`、`assets/favicon.svg`、`assets/ogp.png`、<https://easyw2in.kakuritux99a.f5.si/> | Web 制作ツール、Apache-2.0、Web公開中（GitHub Release なし）、Runtime ではない位置付け |
+| EasyW2IN | <https://github.com/KAKURITU-P/EasyW2IN> の `README.md`、`LICENSE`、`assets/favicon.svg`、`assets/ogp.png`、<https://easyw2in.kakuritux99a.f5.si/> | Web 制作ツール、Apache-2.0、Web公開中（Release は `data/releases.json` を参照）、Runtime ではない位置付け |
 | WingRDPad VN | <https://github.com/KAKURITU-P/WingRDPad-VN> の `README.md`、Releases API（V1.0.1） | 機能、操作方法、TCP 接続 |
 | WingRDPad FX | <https://github.com/KAKURITU-P/WingRDPad-FX> の `README.md`、Releases API（V1.0.1） | グリッド、プリセット、JSON |
 | WingRDPass | <https://github.com/KAKURITU-P/WingRDPass> の `README.md`、Releases API（v0.1.0） | 暫定 RFCOMM リレー、未実装機能 |

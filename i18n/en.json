@@ -391,7 +391,7 @@
   "pads.easy.p2": "It is a tool for authoring Inputs, not an RDP client or a W2IN runtime. Web app availability and GitHub Releases are treated independently.",
   "pads.easy.ogpCaption": "Official EasyW2IN image",
   "pads.easy.statusTitle": "Availability",
-  "pads.easy.status": "The web app is available. There is no GitHub Release yet, and verification in a real runtime is not complete. No version or download link is shown until they are.",
+  "pads.easy.status": "The web app is available. Web app availability and GitHub Releases are independent, and verification in a real runtime is not complete. A version or download link is shown only when one is confirmed.",
   "pads.easy.asideTitle": "Tool facts",
   "pads.easy.web": "Web app",
   "pads.easy.developer": "Developer",
