@@ -4,12 +4,20 @@
 
 This repository contains the public portal site for the W2IN Family. It introduces RDP clients, the W2IN open Input spec, Input packages, and native tools for users and developers.
 
-## Get started
+- Owner: KAKURITU-P
+- Public URL: <https://kakuritu-p.github.io/W2IN-Family/>
+- Public branch: `main`
+- Deployment: GitHub Pages / GitHub Actions
 
-- **Visit the portal**: <https://kakuritu-p.github.io/W2IN-Family/>
-- **Repository**: <https://github.com/KAKURITU-P/W2IN-Family>
-- **Public branch**: `main`
-- **Deployment**: GitHub Pages / GitHub Actions (`.github/workflows/pages.yml`)
+## Screenshots
+
+| Desktop / Light / Japanese | Desktop / Dark / English |
+| --- | --- |
+| ![Desktop light Japanese](docs/screenshots/desktop-light-ja.png) | ![Desktop dark English](docs/screenshots/desktop-dark-en.png) |
+
+| Mobile / Light / Japanese | Mobile / Dark / English |
+| --- | --- |
+| ![Mobile light Japanese](docs/screenshots/mobile-light-ja.png) | ![Mobile dark English](docs/screenshots/mobile-dark-en.png) |
 
 ## Overview
 
