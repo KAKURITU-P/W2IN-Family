@@ -7,6 +7,9 @@
 - **Good for**: <who / what situation>
 - **What you get**: <main benefit/capability in plain words>
 
+<!-- Optional: a hero image for main products, or a preview in the relevant section.
+![Short description of what the image shows](docs/images/example.png) -->
+
 ## Get started
 
 - **Download / Use**: [Latest release](https://github.com/KAKURITU-P/<repo>/releases/latest) or <public URL>
