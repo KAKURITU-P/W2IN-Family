@@ -1,14 +1,17 @@
 # <Product>
 
-[日本語](README.ja.md) | [Portal](https://kakuritu-p.github.io/W2IN-Family/) | [Wiki](https://github.com/KAKURITU-P/W2In/wiki)
+[???](README.ja.md) | [Portal](https://kakuritu-p.github.io/W2IN-Family/) | [Wiki](https://github.com/KAKURITU-P/W2In/wiki)
 
-<One or two sentences: what users can do with this product, who it is for, and what it runs on.>
+<One sentence: what users can do with this product and why it is useful.>
+
+- **Good for**: <who / what situation>
+- **What you get**: <main benefit/capability in plain words>
 
 ## Get started
 
-- **Download**: [Latest release](https://github.com/KAKURITU-P/<repo>/releases/latest)
+- **Download / Use**: [Latest release](https://github.com/KAKURITU-P/<repo>/releases/latest) or <public URL>
 - **Requirements**: <Android version / browser / runtime>
-- **Install**: <one line, or link to installation docs>
+- **Install / First step**: <one line, or link to installation docs>
 
 ## Overview
 
@@ -33,6 +36,11 @@
 2. ...
 
 For detailed guides, see the [Wiki](...).
+
+## Security and limitations
+
+- <security/trust note users need before use>
+- <known limitation / unsupported case>
 
 ## Related projects
 
