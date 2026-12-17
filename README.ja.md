@@ -2,12 +2,10 @@
 
 [English](README.md) | [ポータル](https://kakuritu-p.github.io/W2IN-Family/)
 
-W2IN Family の公開ポータルサイトです。RDP クライアント、公開 Input 規格 W2IN、Input パッケージ、ネイティブツールを、一般利用者と開発者の両方に向けて紹介しています。
+用途に合った W2IN Family 製品を見つけるためのポータルです。RDP クライアント、公開 Input 仕様 W2IN、すぐ使える Input パッケージ、制作ツールを比較し、ダウンロードやドキュメントへ移動できます。
 
-- 主体: KAKURITU-P
-- 公開 URL: <https://kakuritu-p.github.io/W2IN-Family/>
-- 公開ブランチ: `main`
-- デプロイ: GitHub Pages / GitHub Actions
+- **こんな用途に**: どの W2IN Family 製品/ツールを使うか比較したい利用者、仕様やパッケージの入り口を探す開発者。
+- **できること**: 製品概要の比較、ダウンロード/状態リンクの確認、サードパーティ notices 参照、ポータル更新情報の確認。
 
 ## スクリーンショット
 
