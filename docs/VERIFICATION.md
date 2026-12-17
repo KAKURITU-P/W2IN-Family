@@ -156,17 +156,18 @@ Chrome 159 で 9 HTML ページ（index, clients, w2in, pads, downloads, develop
 
 ## 12. 418ページのお土産（2026-12-16）
 
-作業ブランチ `feature/418-teapot-souvenir`。418ページ限定で `418 Teapot` 1912.8.16 を配布する。
+作業ブランチ `feature/418-teapot-1913`。418ページ限定で `418 Teapot` 1913.8.16 を配布する。旧 1912.8.16 は Git 履歴に保全し、現行の配布対象から外した。
 
-- 配布原本: `H:\リモート鯖\pdf\418-Teapot-1912.8.16.w2in`（15,090 bytes）
-- SHA-256: `ec66133a800bb620829f4102aad5aff8aad64cf5e44bf73e8b07e39082b7b91d`
-- manifest: `dev.example.teapot418`、version `1912.8.16`、publisher `ddg173.bc-kongo`、specVersion `0.1`、protocol `1`
-- Ed25519: `manifest.json` の生バイトに対して `META-INF/publisher.sig` を検証し、有効。公開鍵は 32 bytes
+- 配布原本: `D:\windows\Download\418-Teapot-1913.8.16.w2in`（15,991 bytes）
+- SHA-256: `961880ac03afeb4ba32c3c77b6679dbe394017cb2966dbc5c8902e54e4217af5`
+- manifest: `dev.example.teapot418`、version `1913.8.16`、publisher `ddg173.bc-kongo`、specVersion `0.1`、protocol `1`
+- Ed25519: `manifest.json` の生バイトに対して `META-INF/publisher.sig` を検証し、有効。公開鍵は旧版と同一（32 bytes）
 - integrity: `content/` の全6ファイルが SHA-256 一致。manifest に未記載のコンテンツファイルなし
-- 権限: `input.keyboard`、`input.text`
-- 動作: Input のボタンで Win+S → 固定 MDN URL の文字入力 → Enter。Input 自体は外部通信しない
-- 公開物: `assets/w2in/418-Teapot-1912.8.16.w2in`（原本を再圧縮・編集せずコピー）
-- 検査: `check_links` 374 / 0 errors、`check_i18n` 691 / 0 missing / 0 unused、`update_releases` 17 tests OK
+- 権限: `input.keyboard`、`input.text`（必須）、`display.info`（任意）
+- 動作: Input のボタンで Win+S → 固定 MDN URL の文字入力 → Enter。入力マクロと紅茶の演出は旧版から変更なし
+- 言語: Runtime の `uiLanguage`（`display.info` 承認時）。未承認時は端末言語（日本語 / 英語）
+- 公開物: `assets/w2in/418-Teapot-1913.8.16.w2in`（原本を再圧縮・編集せずコピー）
+- 検査: `check_links` 374 / 0 errors、`check_i18n` 692 / 0 missing / 0 unused、`update_releases` 17 tests OK
 - Lighthouse `418.html`: Accessibility 100、Best Practices 100、SEO 100
 - レスポンシブ: 9ページ × 日英 × 明暗 × 390 / 834 / 1440px = 108ケース、横スクロール 0
 - ブラウザ: JA / EN、ライト / ダークで表示確認。コンソールエラー 0

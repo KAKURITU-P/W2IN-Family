@@ -697,7 +697,7 @@
   "teapot.souvenir.p1": "Requires a W2IN-compatible runtime and a Windows PC to connect to.",
   "teapot.souvenir.p2": "Pressing \"Pour tea\" in the Input sends Win+S, the fixed URL text and Enter to the connected PC. Downloading the package alone does not send input.",
   "teapot.souvenir.urlLabel": "URL sent",
-  "teapot.souvenir.download": "Download 418-Teapot-1912.8.16.w2in",
+  "teapot.souvenir.download": "Download 418-Teapot-1913.8.16.w2in",
   "teapot.souvenir.shaLabel": "SHA-256",
   "teapot.souvenir.factsTitle": "Package facts",
   "teapot.souvenir.author": "Author",

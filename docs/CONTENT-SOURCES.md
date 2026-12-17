@@ -16,7 +16,7 @@
 | W2IN Box | W2In リポジトリの `README.md`、Releases API（v1.0.0） | 参照 Runtime、検証端末、v1.0.0 の位置付け |
 | W2In-Pads | <https://github.com/KAKURITU-P/W2In-Pads> の `README.md`、Releases API（v1.0.1） | VN / FX パッケージ、署名、忠実性、未確認事項 |
 | EasyW2IN | <https://github.com/KAKURITU-P/EasyW2IN> の `README.md`、`LICENSE`、`assets/favicon.svg`、`assets/ogp.png`、<https://easyw2in.kakuritux99a.f5.si/> | Web 制作ツール、Apache-2.0、Web公開中（Release は `data/releases.json` を参照）、Runtime ではない位置付け |
-| 418 Teapot | `H:\リモート鯖\pdf\418-Teapot-1912.8.16.w2in` の `manifest.json`、`META-INF/publisher.json`、`META-INF/publisher.sig` | 418ページ限定の署名済み Input。作者 BC-KONGO、監修 KAKURITU-P、SHA-256 `ec66133a800bb620829f4102aad5aff8aad64cf5e44bf73e8b07e39082b7b91d` |
+| 418 Teapot | `D:\windows\Download\418-Teapot-1913.8.16.w2in` の `manifest.json`、`META-INF/publisher.json`、`META-INF/publisher.sig` | 418ページ限定の署名済み Input。作者 BC-KONGO、監修 KAKURITU-P、SHA-256 `961880ac03afeb4ba32c3c77b6679dbe394017cb2966dbc5c8902e54e4217af5` |
 | WingRDPad VN | <https://github.com/KAKURITU-P/WingRDPad-VN> の `README.md`、Releases API（V1.0.1） | 機能、操作方法、TCP 接続 |
 | WingRDPad FX | <https://github.com/KAKURITU-P/WingRDPad-FX> の `README.md`、Releases API（V1.0.1） | グリッド、プリセット、JSON |
 | WingRDPass | <https://github.com/KAKURITU-P/WingRDPass> の `README.md`、Releases API（v0.1.0） | 暫定 RFCOMM リレー、未実装機能 |
