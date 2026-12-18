@@ -267,6 +267,24 @@
     }
   }
 
+  function localText(value) {
+    if (typeof value === 'string') return value;
+    if (value && typeof value === 'object') return value[root.lang] || value.ja || value.en || '';
+    return '';
+  }
+
+  function localAsset(value) {
+    if (typeof value !== 'string' || !value) return null;
+    try {
+      var url = new URL(value, doc.baseURI);
+      if (url.origin !== window.location.origin) return null;
+      if (!/\.(png|jpe?g|gif|webp|svg)$/i.test(url.pathname)) return null;
+      return url.href;
+    } catch (error) {
+      return null;
+    }
+  }
+
   function renderThirdParty() {
     if (!thirdParty || !Array.isArray(thirdParty.items)) return;
     if (thirdPartyLang === root.lang) return;
@@ -285,6 +303,10 @@
 
     thirdParty.items.forEach(function (item) {
       var li = doc.createElement('li');
+      li.className = 'third-party-item';
+      var text = doc.createElement('div');
+      text.className = 'third-party-text';
+
       var heading = doc.createElement('p');
       heading.className = 'name-text';
       var name = item.url ? doc.createElement('a') : doc.createElement('span');
@@ -301,14 +323,62 @@
       if (item.license) metaParts.push(item.license);
       meta.textContent = metaParts.length ? '  ' + metaParts.join(' · ') : '';
       heading.appendChild(meta);
+      text.appendChild(heading);
 
       var description = doc.createElement('p');
-      description.className = 'small';
-      var copy = item.description || {};
-      description.textContent = copy[root.lang] || copy.ja || copy.en || '';
+      description.className = 'small third-party-desc';
+      description.textContent = localText(item.description);
+      text.appendChild(description);
 
-      li.appendChild(heading);
-      li.appendChild(description);
+      var verification = localText(item.verification);
+      if (verification) {
+        var note = doc.createElement('p');
+        note.className = 'fine third-party-verification';
+        note.textContent = verification;
+        text.appendChild(note);
+      }
+
+      if (href) {
+        var links = doc.createElement('p');
+        links.className = 'third-party-links';
+        var link = doc.createElement('a');
+        link.href = href;
+        link.textContent = 'GitHub';
+        links.appendChild(link);
+        text.appendChild(links);
+      }
+
+      var media = doc.createElement('div');
+      media.className = 'third-party-media';
+      var images = Array.isArray(item.images) ? item.images : [];
+      images.forEach(function (image) {
+        if (!image || typeof image !== 'object') return;
+        var src = localAsset(image.src);
+        if (!src) return;
+        var figure = doc.createElement('figure');
+        figure.className = 'third-party-figure';
+        var img = doc.createElement('img');
+        img.src = src;
+        img.alt = localText(image.alt);
+        img.loading = 'lazy';
+        img.decoding = 'async';
+        if (typeof image.width === 'number' && image.width > 0) img.width = image.width;
+        if (typeof image.height === 'number' && image.height > 0) img.height = image.height;
+        figure.appendChild(img);
+        var caption = localText(image.caption);
+        if (caption) {
+          var figcaption = doc.createElement('figcaption');
+          figcaption.textContent = caption;
+          figure.appendChild(figcaption);
+        }
+        media.appendChild(figure);
+      });
+
+      li.appendChild(text);
+      if (media.childNodes.length) {
+        li.appendChild(media);
+        li.className += ' has-media';
+      }
       list.appendChild(li);
     });
   }

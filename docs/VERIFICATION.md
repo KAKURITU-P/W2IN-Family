@@ -198,7 +198,21 @@ Chrome 159 で 9 HTML ページ（index, clients, w2in, pads, downloads, develop
 - EasyW2IN の Web アプリリンク（<https://easy.w2in.workers.dev/>）は HTTP 200
 - 自動デプロイ: Workers Builds の Git 連携は未設定。API トークンを置く Actions デプロイは二重デプロイを避けるため撤去した
 
-## 15. 未検証
+## 15. 分割GODAN の掲載（2026-12-18）
+
+作業ブランチ `feature/split-godan-listing`。作者 AoneSenbongi の確認済みで、第三者 Input として `pads.html#third-party` に掲載した。
+
+- 出典: <https://github.com/AoneSenbongi/SplitGODAN> の `README.md`、`LICENSE`（MIT）、`docs/images/letters.png`、`docs/images/symbols.png`、`SplitGODAN-0.1.9.w2in` の manifest
+- バージョン: 0.1.9（リポジトリのパッケージ名）。専用 Release はなし
+- 画像: `assets/img/third-party/split-godan/letters.png`（824×834、SHA-256 `06e98d47ad39d34dc29924123f993c0b1e1888ef1f3e2721b5c9767a19d45f2d`）、`symbols.png`（824×834、`f17c2d2928818eb9e629c3e5e07358ee418db64507f0b6edb287de06515aed93`）。原本を変更せず保存し、外部画像リクエストは行わない
+- 表示: PC・タブレットは左に紹介文、右にプレビュー。スマートフォンは紹介文の下にプレビュー。画像は縦横比を維持
+- 作者 README: 0.1.9 は自動テストと模擬接続で SDK 呼び出しを確認済み。Android 実機・実 RDP 表示は未検証。W2IN 適合性試験は未実施。未署名の試作版
+- データ構造: `images`（任意）と `verification`（任意）を `data/third-party-inputs.json` に追加。画像なし Input も同じ renderer で表示
+- 検証: 9ページ × 日英 × 明暗 × 390 / 834 / 1440px = 108ケース、横スクロール 0。pads の Lighthouse は 100 / 100 / 100。リンク 381 / 0 errors、翻訳キー 692 / 0 missing / 0 unused、`update_releases` 17 tests OK。コンソールエラー 0
+- 画像なし経路: JSON を一時的に変更して確認し、原本へバイト単位で復元
+- 公式 Input・W2IN 適合認証済みとしては扱っていない
+
+## 16. 未検証
 
 - Safari、Firefox、実 Android / iOS 端末、各社 WebView。
 - スクリーンリーダー（NVDA / TalkBack など）による実機読み上げ。

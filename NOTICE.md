@@ -28,6 +28,13 @@ license does not relicense the products they represent.
 The W2IN Family mark (`assets/icons/w2in-family.svg`) and favicon
 (`assets/icons/favicon.svg`) were created for this portal.
 
+## Third-party Input preview images
+
+| Asset | Source | License |
+| --- | --- | --- |
+| `assets/img/third-party/split-godan/letters.png` | [SplitGODAN](https://github.com/AoneSenbongi/SplitGODAN) `docs/images/letters.png` | MIT, © 2026 AoneSenbongi; unmodified |
+| `assets/img/third-party/split-godan/symbols.png` | [SplitGODAN](https://github.com/AoneSenbongi/SplitGODAN) `docs/images/symbols.png` | MIT, © 2026 AoneSenbongi; unmodified |
+
 ## Other assets
 
 - Fonts: system fonts only. No web fonts are bundled or fetched.

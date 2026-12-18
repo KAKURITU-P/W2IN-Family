@@ -87,14 +87,31 @@ W2IN 規格の版（1.0）は `data/releases.json` の製品 Release とは別�
   "version": "1.0.0",
   "license": "MIT",
   "description": {
-    "ja": "短い日本語の説明。",
-    "en": "A short English description."
-  }
+    "ja": "短い日本語の説明。\n\n2段落目。",
+    "en": "A short English description.\n\nSecond paragraph."
+  },
+  "verification": {
+    "ja": "作者 README に基づく検証状況。",
+    "en": "Verification status from the author's README."
+  },
+  "images": [
+    {
+      "src": "assets/img/third-party/example/letters.png",
+      "width": 824,
+      "height": 834,
+      "alt": { "ja": "画像の内容。", "en": "What the image shows." },
+      "caption": { "ja": "英字配列", "en": "Letter layout" }
+    }
+  ]
 }
 ```
 
 - `url` は `https://` のみ。表示時に検証する。
-- `description` は言語ごとに書く。片方が無い場合は他方にフォールバックする。
+- `description` は言語ごとに書く。片方が無い場合は他方にフォールバックする。段落は `\n\n` で区切る。
+- `verification` は任意。作者 README の範囲を超えず、未検証の機能を保証済みとして書かない。
+- `images` は任意。`src` は `assets/` 配下のローカル画像だけを使い、表示時に同一オリジンと画像拡張子を検証する。外部画像は読み込まない。
+- `width` / `height` は原本のピクセル寸法を書き、縦横比を維持して切り抜かない。
+- 画像の出典・作者・ライセンスは `NOTICE.md` に記録する。
 - 作者名・ライセンス・バージョンは省略可能だが、確認できたものは必ず書く。
 - 一覧は `pads.html#third-party` に表示される。空のときは空状態の文言が出る。
 

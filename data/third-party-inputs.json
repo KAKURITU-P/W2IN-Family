@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-15",
+  "updated": "2026-12-18",
   "policy": "Only third-party W2IN Inputs listed with the author's permission and a clear license are shown. No .w2in package files are redistributed by this portal.",
   "schema": {
     "name": "Display name of the Input",
@@ -7,7 +7,53 @@
     "url": "https:// link to the author's project page",
     "version": "Published package version",
     "license": "SPDX license identifier",
-    "description": { "ja": "Japanese description", "en": "English description" }
+    "description": { "ja": "Japanese description; use \\n\\n for paragraphs", "en": "English description; use \\n\\n for paragraphs" },
+    "verification": { "ja": "Optional verification note from the author's README", "en": "Optional English verification note" },
+    "images": "Optional array of {src, width, height, alt:{ja,en}, caption:{ja,en}}; src is a local path below assets/"
   },
-  "items": []
+  "items": [
+    {
+      "name": "分割GODAN（SplitGODAN）",
+      "author": "AoneSenbongi",
+      "url": "https://github.com/AoneSenbongi/SplitGODAN",
+      "version": "0.1.9",
+      "license": "MIT",
+      "description": {
+        "ja": "縦持ちのスマートフォンから、両手の親指でPCを操作するためのW2IN入力パネルです。左側に母音、右側に子音を配置した分割GODAN配列と、中央のトラックパッドを組み合わせています。\n\nフリックによる文字入力、記号配列への切り替え、マウス操作、スクロールに対応しています。また、SWingRDPの実験的な独自APIを利用した表示の拡大・縮小および移動にも対応しています。",
+        "en": "SplitGODAN is a W2IN input panel for operating a PC with both thumbs while holding a smartphone vertically. It combines a split GODAN layout, with vowels on the left and consonants on the right, with a central trackpad.\n\nIt supports flick text input, switching to the symbol layout, mouse operation and scrolling. It also supports zooming and panning through SWingRDP's experimental custom API."
+      },
+      "verification": {
+        "ja": "作者 README: 0.1.9 は SWingRDP の実験的な表示制御 API に対応。自動テストと模擬接続での SDK 呼び出しは確認済みですが、Android 実機と実 RDP での表示は未検証です。W2IN 適合性試験は未実施で、未署名の試作版です。端末側のズームには SWingRDP 1.3.0-beta.4 以降で独自拡張権限の承認が必要です。",
+        "en": "Author README: 0.1.9 supports SWingRDP's experimental display-control API. Automated tests and SDK calls over a mock connection are confirmed, but display on Android devices and over real RDP is unverified. W2IN conformance has not been tested, and this is an unsigned prototype. On-device zoom requires SWingRDP 1.3.0-beta.4 or later and approval of the custom extension permission."
+      },
+      "images": [
+        {
+          "src": "assets/img/third-party/split-godan/letters.png",
+          "width": 824,
+          "height": 834,
+          "alt": {
+            "ja": "英字配列。左に母音、右に子音、中央にトラックパッドを配置。",
+            "en": "Letter layout with vowels on the left, consonants on the right and a trackpad in the middle."
+          },
+          "caption": {
+            "ja": "英字配列（作者のリポジトリより）",
+            "en": "Letter layout (from the author's repository)"
+          }
+        },
+        {
+          "src": "assets/img/third-party/split-godan/symbols.png",
+          "width": 824,
+          "height": 834,
+          "alt": {
+            "ja": "記号配列。中央のパッドと上下の補助キー。",
+            "en": "Symbol layout with the central pad and upper and lower auxiliary keys."
+          },
+          "caption": {
+            "ja": "記号配列（作者のリポジトリより）",
+            "en": "Symbol layout (from the author's repository)"
+          }
+        }
+      ]
+    }
+  ]
 }
