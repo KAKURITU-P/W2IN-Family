@@ -31,9 +31,15 @@ Node がある環境では `npx wrangler@4.173.1 login` / `npx wrangler@4.173.1 
 - 既定の HTML 正規化により `/clients.html` は `/clients` へ 307 リダイレクトする。canonical と OGP の URL は拡張子なしの最終 URL に合わせている。
 - 無料枠で運用し、広告・アクセス解析は導入しない。
 
-### 自動デプロイ
+### 自動デプロイ（Workers Builds）
 
-`.github/workflows/cloudflare.yml` は main への push と手動実行に対応する。ただし GitHub Actions は OAuth の対話認証を使えないため、CI 用の認証情報（API トークンまたは Cloudflare Workers Builds の Git 連携）が設定されるまで自動デプロイは動かない。それまでは手動の Wrangler デプロイを現行手順とする。
+Cloudflare の Workers Builds の Git 連携を優先する。Cloudflare ダッシュボードで Worker `family` をリポジトリへ接続し、次を設定する。
+
+- Production branch: `main`
+- Build command: `python tools/assemble_site.py`
+- Deploy command: `npx wrangler deploy`
+
+これにより API トークンを GitHub に置かずに main 更新でデプロイできる。Git 連携の設定には Cloudflare ダッシュボードと GitHub の認証が必要なため、リポジトリ内のワークフローでは行わない。設定が完了するまでは手動の Wrangler デプロイを使う。
 
 ## 方法 B: GitHub Pages（旧・当面維持）
 
@@ -51,7 +57,7 @@ Node がある環境では `npx wrangler@4.173.1 login` / `npx wrangler@4.173.1 
 
 `.github/workflows/update-releases.yml` が1時間ごと（毎時17分）と手動実行で `data/releases.json` を更新する。
 
-- 変更があるときだけ `github-actions[bot]` 名義でコミットし、`pages.yml` と `cloudflare.yml` を dispatch して再デプロイする。変更がなければコミットも再デプロイもしない。
+- 変更があるときだけ `github-actions[bot]` 名義でコミットし、`pages.yml` を dispatch して GitHub Pages を再デプロイする。Cloudflare は Workers Builds が接続済みなら push からデプロイされる。変更がなければコミットも再デプロイもしない。
 - 取得・検証に失敗した場合は既存データを保持し、ジョブを失敗させる。
 - 更新ワークフローは `contents: write`（コミット）と `actions: write`（Pages ワークフローの dispatch）を使う。製品リポジトリへの書き込みは行わない。
 
@@ -94,4 +100,4 @@ python -m http.server 8000
 - カスタムドメイン: なし。Cloudflare は `*.workers.dev`、GitHub Pages は `*.github.io`。
 - CNAME ファイル: なし。
 - アクセス解析: なし（方針として導入しない）。
-- Cloudflare の CI 用認証: 未設定（自動デプロイは未稼働）。
+- Cloudflare Workers Builds の Git 連携: 未設定（手動の Wrangler デプロイで運用）。

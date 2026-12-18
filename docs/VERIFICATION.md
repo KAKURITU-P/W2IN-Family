@@ -115,7 +115,7 @@ Chrome 159 で 9 HTML ページ（index, clients, w2in, pads, downloads, develop
 
 作業ブランチ `feature/easyw2in-listing`。本番（`main` / GitHub Pages）への反映はまだ行っていない。
 
-- 一次情報: <https://github.com/KAKURITU-P/EasyW2IN>（README、LICENSE: Apache-2.0）、<https://easyw2in.kakuritux99a.f5.si/>（HTTP 200、title `EasyW2IN`）。
+- 一次情報: <https://github.com/KAKURITU-P/EasyW2IN>（README、LICENSE: Apache-2.0）、<https://easy.w2in.workers.dev/>（HTTP 200、title `EasyW2IN`）。
 - Release: GitHub Releases API で Release なし（`/releases/latest` は 404）。バージョン・ダウンロードリンクは表示せず、`data/releases.json` は `stable: null` / `prerelease: null`。Web アプリは公開中として扱う。
 - 掲載: index の製品一覧と関係図、pads のページ内ナビと EasyW2IN 節、developers の開発資料、about のライセンス一覧。
 - 公式素材: EasyW2IN の favicon を製品アイコン、1200×630 の OGP 画像を節内の公式イメージとして使用（どちらも原本を変更せず Apache-2.0 の帰属を `NOTICE.md` に記載）。製品スクリーンショットは未掲載。`docs/screenshots/easyw2in/` にはポータル画面の検証画像だけを置く。
@@ -186,7 +186,7 @@ Chrome 159 で 9 HTML ページ（index, clients, w2in, pads, downloads, develop
 
 作業ブランチ `feature/cloudflare-workers-assets`。Wrangler 4.173.1 の OAuth Device Authorization で Cloudflare Workers へ手動デプロイした。
 
-- Worker: `family`、公開 URL: <https://family.w2in.workers.dev/>、Version ID `53500261-6f4f-4b40-a37b-812ef9735cf1`
+- Worker: `family`、公開 URL: <https://family.w2in.workers.dev/>、Version ID `2accbc98-0e2f-4c54-b275-50bc1b7f8993`
 - 配信: `_site` のみ（`wrangler.jsonc`、`tools/assemble_site.py`）
 - 418: `/418` と `/418.html` は `run_worker_first` で Worker が処理し、HTTP 418 と `X-Robots-Tag: noindex` を返す。`418.html` に `<meta name="robots" content="noindex">` も追加
 - 実測: `/` 200、`/clients` 200、`/missing-page` 404、`/418` 418、`/418.html` 418、`/assets/w2in/418-Teapot-1913.8.16.w2in` 200（SHA-256 `961880ac...7af5` 一致）
@@ -194,8 +194,9 @@ Chrome 159 で 9 HTML ページ（index, clients, w2in, pads, downloads, develop
 - 108ケース（9ページ × 日英 × 明暗 × 390 / 834 / 1440px）で横スクロール 0
 - 英語9ページのコンソール: 418 の document status 以外はエラーなし。418 の1件は 418 応答自体によるブラウザの記録で、スクリプトエラーではない
 - 公開物: `_site` 31ファイル。`wrangler.jsonc`、`README.md`、`docs/` は 404
-- EasyW2IN の Web アプリリンクは新公開先から HTTP 200 を確認
-- 自動デプロイ: `.github/workflows/cloudflare.yml` は CI 用認証情報が未設定のため未稼働。OAuth は対話認証のため CI では使えない
+- 418 の内部取得: CSS、JavaScript、英語辞書は 200、リダイレクト 0。画像はインライン SVG のみ。紅茶 Input は 200 で SHA-256 一致
+- EasyW2IN の Web アプリリンク（<https://easy.w2in.workers.dev/>）は HTTP 200
+- 自動デプロイ: Workers Builds の Git 連携は未設定。API トークンを置く Actions デプロイは二重デプロイを避けるため撤去した
 
 ## 15. 未検証
 

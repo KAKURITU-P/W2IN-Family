@@ -55,8 +55,7 @@ jobs:
         if: steps.commit.outputs.changed == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
-        # A push made with GITHUB_TOKEN does not trigger another workflow,
-        # so dispatch both deployment workflows explicitly.
-        run: |
-          gh workflow run pages.yml --ref main
-          gh workflow run cloudflare.yml --ref main
+        # A push made with GITHUB_TOKEN does not trigger another GitHub Actions
+        # workflow, so dispatch Pages explicitly. Cloudflare Workers Builds,
+        # once connected, deploys from the Git push itself.
+        run: gh workflow run pages.yml --ref main
