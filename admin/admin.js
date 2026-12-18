@@ -21,6 +21,7 @@
     drafts: {},
     snapshot: "",
     dirty: false,
+    busy: false,
   };
 
   function t(key, fallback) {
@@ -626,6 +627,16 @@
     state.dirty = false;
   }
 
+  function setProposalBusy(value) {
+    state.busy = value;
+    ["propose", "propose-authors"].forEach(function (id) {
+      var button = $(id);
+      if (!button) return;
+      button.disabled = value;
+      button.setAttribute("aria-busy", String(value));
+    });
+  }
+
   function renderArticleList() {
     var list = $("article-list");
     list.replaceChildren();
@@ -701,6 +712,7 @@
     var meta = parseJson(articleFile.content, "article.json");
     state.current = {
       slug: slug,
+      language: meta.language || "ja",
       articleSha: articleFile.sha,
       bodySha: bodyFile ? bodyFile.sha : null,
       bodyPath: bodyFile ? bodyFile.path : null,
@@ -715,6 +727,8 @@
     state.pendingImages = [];
     writeEditor(meta, bodyFile ? bodyFile.content : "");
     $("editor-state").textContent = meta.draft ? t("admin.status.draft", "下書き") : t("admin.status.published", "公開中");
+    $("language").disabled = true;
+    $("language-note").hidden = false;
     showView("editor");
     resetSnapshot();
   }
@@ -739,6 +753,8 @@
     state.pendingImages = [];
     writeEditor(meta, "");
     $("editor-state").textContent = t("admin.status.new", "新規");
+    $("language").disabled = false;
+    $("language-note").hidden = true;
     showView("editor");
     resetSnapshot();
   }
@@ -751,16 +767,20 @@
   function persistDrafts() {
     try {
       localStorage.setItem(DRAFTS_KEY, JSON.stringify(state.drafts));
+      return true;
     } catch (error) {
-      message("editor-message", t("admin.msg.draftStorage", "下書き保存領域が不足しています。ファイルへ書き出してください。"), true);
+      return false;
     }
   }
 
   function saveDraft(silent) {
     var id = (state.current && state.current.slug) || $("slug").value.trim() || "draft-" + Date.now();
+    var previous = state.drafts[id];
     state.drafts[id] = {
       id: id,
       slug: $("slug").value.trim(),
+      isNew: !state.current,
+      language: $("language").value,
       savedAt: new Date().toISOString(),
       metaText: $("metadata").value,
       markdown: $("markdown").value,
@@ -775,10 +795,17 @@
       originalAuthorsObj: state.authorsOriginal.obj,
       pendingImages: state.pendingImages,
     };
-    persistDrafts();
+    if (!persistDrafts()) {
+      if (previous) state.drafts[id] = previous;
+      else delete state.drafts[id];
+      markDirty();
+      message("editor-message", t("admin.msg.draftStorage", "下書きを保存できませんでした。未保存のままです。ファイルへ書き出してください。"), true);
+      return false;
+    }
     renderDraftList();
     resetSnapshot();
     if (!silent) message("editor-message", t("admin.draftSaved", "下書きを保存しました。"));
+    return true;
   }
 
   function renderDraftList() {
@@ -832,19 +859,27 @@
       obj: draft.originalAuthorsObj,
       sha: draft.authorsSha,
     };
-    state.current = draft.slug ? { slug: draft.slug, articleSha: draft.articleSha, bodySha: draft.bodySha } : null;
+    var isNew = draft.isNew !== undefined ? draft.isNew === true : !draft.articleSha;
+    state.current = isNew
+      ? null
+      : (draft.slug ? { slug: draft.slug, language: draft.language || meta.language || "ja", articleSha: draft.articleSha, bodySha: draft.bodySha } : null);
     state.original = {
       metaText: draft.originalMetaText || "",
       metaObj: draft.originalMetaObj || null,
       markdown: draft.originalMarkdown || "",
-      articleSha: draft.articleSha,
-      bodySha: draft.bodySha,
+      articleSha: isNew ? null : draft.articleSha,
+      bodySha: isNew ? null : draft.bodySha,
     };
     state.pendingImages = Array.isArray(draft.pendingImages) ? draft.pendingImages : [];
     renderAuthorPicker();
     renderAuthorLists();
     renderAuthorEditor();
     renderImages();
+    $("language").disabled = !isNew;
+    $("language-note").hidden = isNew;
+    $("editor-state").textContent = isNew
+      ? t("admin.status.new", "新規")
+      : (meta.draft ? t("admin.status.draft", "下書き") : t("admin.status.published", "公開中"));
     showView("editor");
     resetSnapshot();
     message("editor-message", t("admin.msg.draftLoaded", "下書きを読み込みました。保存時の基準 SHA を競合検出に使用します。"));
@@ -882,6 +917,7 @@
   }
 
   async function proposeArticle() {
+    if (state.busy) return;
     var meta;
     try {
       meta = readMetaFromForm();
@@ -895,6 +931,10 @@
     }
     if (state.current && state.current.slug !== meta.slug) {
       message("editor-message", t("admin.slugChange", "既存記事の Slug は変更できません。新規記事として作成してください。"), true);
+      return;
+    }
+    if (state.current && state.current.language && meta.language !== state.current.language) {
+      message("editor-message", t("admin.languageFixed", "既存記事の記事言語は変更できません。"), true);
       return;
     }
     if (!meta.authors.length) {
@@ -919,26 +959,31 @@
       return;
     }
     var title = meta.title[meta.language] || meta.title.ja || meta.title.en || meta.slug;
+    setProposalBusy(true);
     try {
       var result = await api("proposals", { method: "POST", body: JSON.stringify({ title: title, changes: changes }) });
       message("editor-message", t("admin.proposalCreated", "Pull Request を作成しました。") + " " + (result.pullRequest ? result.pullRequest.url : ""));
       resetSnapshot();
     } catch (error) {
       if (error.paths) {
-        saveDraft(true);
-        message("editor-message", t("admin.conflict", "競合: 読み込み後に main が変更されました。下書きは保持されています。再読込するか手動で統合してください。") + " " + error.paths.join(", "), true);
+        var saved = saveDraft(true);
+        message("editor-message", t("admin.conflict", "競合: 読み込み後に main が変更されました。下書きは保持されています。再読込するか手動で統合してください。") + " " + error.paths.join(", ") + (saved ? "" : " " + t("admin.msg.draftStorage", "下書きを保存できませんでした。未保存のままです。ファイルへ書き出してください。")), true);
       } else {
         message("editor-message", t("admin.msg.errorPrefix", "エラー") + ": " + error.message, true);
       }
+    } finally {
+      setProposalBusy(false);
     }
   }
 
   async function proposeAuthorsOnly() {
+    if (state.busy) return;
     if (sameJson(state.authors, state.authorsOriginal.obj)) {
       message("authors-message", t("admin.noChanges", "提案する変更がありません。"));
       return;
     }
     var content = JSON.stringify({ authors: state.authors }, null, 2) + "\n";
+    setProposalBusy(true);
     try {
       var result = await api("proposals", {
         method: "POST",
@@ -954,6 +999,8 @@
       } else {
         message("authors-message", t("admin.msg.errorPrefix", "エラー") + ": " + error.message, true);
       }
+    } finally {
+      setProposalBusy(false);
     }
   }
 

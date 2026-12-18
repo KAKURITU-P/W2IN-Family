@@ -823,7 +823,7 @@
   "admin.msg.imageTooLarge": "Image is too large.",
   "admin.msg.imageExists": "Image already added.",
   "admin.msg.articleObject": "article.json must be an object.",
-  "admin.msg.draftStorage": "Draft storage is full or unavailable. Export the draft to a file instead.",
+  "admin.msg.draftStorage": "The draft could not be saved. It remains unsaved; export it to a file instead.",
   "admin.status.draft": "Draft",
   "admin.status.published": "Published",
   "admin.msg.authorsMissing": "authors.json is not in main yet. A proposal will create it.",
@@ -838,5 +838,6 @@
   "admin.msg.slugInvalid": "Slug is invalid.",
   "admin.msg.authorRequired": "At least one primary author is required.",
   "admin.msg.slugGenerate": "An ASCII slug could not be generated; enter one manually.",
-  "admin.msg.errorPrefix": "Error"
+  "admin.msg.errorPrefix": "Error",
+  "admin.languageFixed": "The article language of an existing article cannot be changed."
 }
