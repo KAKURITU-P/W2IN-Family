@@ -71,6 +71,7 @@
 .journal-tags {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: 0.35rem;
   margin: 0.5rem 0 0;
   padding: 0;
@@ -78,13 +79,23 @@
 }
 
 .journal-tags li {
-  padding: 0.05rem 0.4rem;
+  display: inline-flex;
+  align-items: center;
+  min-height: 1.7em;
+  margin: 0;
+  padding: 0.12rem 0.45rem;
   border: 1px solid var(--line);
   border-radius: var(--radius);
   background: var(--surface);
   color: var(--muted);
   font-family: var(--font-mono);
   font-size: 0.66rem;
+  line-height: 1.2;
+}
+
+/* The shared li + li rule must not shift Journal tags vertically. */
+.journal-tags li + li {
+  margin-top: 0;
 }
 
 .journal-article-shell {

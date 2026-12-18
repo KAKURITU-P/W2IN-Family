@@ -9,6 +9,7 @@ The Journal is generated from journal/; admin/ is included only with
 from __future__ import annotations
 
 import argparse
+import re
 import shutil
 import sys
 from pathlib import Path
@@ -59,14 +60,16 @@ def main() -> int:
     (OUT / "assets" / "icons" / "wingrdpass.xml").unlink(missing_ok=True)
     (OUT / ".nojekyll").touch()
 
-    if base_path != "/":
-        not_found = OUT / "404.html"
-        text = not_found.read_text(encoding="utf-8")
-        marker = '<base href="/">'
-        if marker not in text:
-            print("error: 404.html has no base marker", file=sys.stderr)
-            return 1
-        not_found.write_text(text.replace(marker, f'<base href="{base_path}">', 1), encoding="utf-8")
+    not_found = OUT / "404.html"
+    text = not_found.read_text(encoding="utf-8")
+
+    def prefix_url(match: re.Match) -> str:
+        attr, value = match.group(1), match.group(2)
+        if value.startswith(("#", "/", "//", "http://", "https://", "mailto:", "data:")):
+            return match.group(0)
+        return f'{attr}="{base_path}{value}"'
+
+    not_found.write_text(re.sub(r'(href|src)="([^"]+)"', prefix_url, text), encoding="utf-8")
 
     build_journal(ROOT / "journal", OUT)
     if args.with_admin:

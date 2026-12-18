@@ -447,18 +447,37 @@ def draw_brand(draw: ImageDraw.ImageDraw, x: int, y: int, size: int) -> None:
     )
 
 
-def badge_size(draw: ImageDraw.ImageDraw, title: str, language: str, font) -> tuple[str, int, int, tuple]:
+def badge_metrics(draw: ImageDraw.ImageDraw, title: str, language: str, font) -> dict:
     label = TITLE_LABEL[title][language]
     width, height, box = text_size(draw, label, font)
-    return label, width + 14, height + 4, box
+    return {"title": title, "label": label, "width": width + 14, "height": height, "box": box}
 
 
-def draw_badge(draw: ImageDraw.ImageDraw, x: int, y: int, title: str, language: str, font) -> int:
-    label, width, height, box = badge_size(draw, title, language, font)
-    background, foreground = TITLE_STYLE[title]
-    draw.rounded_rectangle([x, y, x + width, y + height], radius=4, fill=background)
-    draw.text((x + 7 - box[0], y + 2 - box[1]), label, font=font, fill=foreground)
-    return width
+def draw_badge_at(
+    draw: ImageDraw.ImageDraw,
+    x: int,
+    y: int,
+    badge: dict,
+    font,
+    height: int,
+) -> None:
+    background, foreground = TITLE_STYLE[badge["title"]]
+    draw.rounded_rectangle([x, y, x + badge["width"], y + height], radius=4, fill=background)
+    draw.text(
+        (x + 7 - badge["box"][0], y + (height - badge["height"]) / 2 - badge["box"][1]),
+        badge["label"],
+        font=font,
+        fill=foreground,
+    )
+
+
+def ellipsize(draw: ImageDraw.ImageDraw, text: str, font, max_width: int) -> str:
+    if text_size(draw, text, font)[0] <= max_width:
+        return text
+    value = text
+    while value and text_size(draw, value + "…", font)[0] > max_width:
+        value = value[:-1]
+    return value.rstrip() + "…"
 
 
 def draw_authors(
@@ -473,30 +492,88 @@ def draw_authors(
 ) -> int:
     name_font = ogp_font(19, 600)
     badge_font = ogp_font(15, 700)
-    line_height = 29
-    cursor_x, cursor_y, line = x, y, 1
-    ids = article.authors + article.co_authors
-    for index, author_id in enumerate(ids):
+    line_gap = 6
+
+    units = []
+    max_badge_text_height = 0
+    for author_id in article.authors + article.co_authors:
         author = authors[author_id]
         titles = [title for title in TITLE_ORDER if title in author.get("titles", [])]
         name = author["name"]
-        name_width = text_size(draw, name, name_font)[0]
-        badge_widths = [badge_size(draw, title, language, badge_font)[1] for title in titles]
-        unit_width = name_width + sum(width + 5 for width in badge_widths) + 12
-        if cursor_x > x and cursor_x + unit_width > x + max_width:
-            if line == max_lines:
-                draw.text((x + max_width - 18, cursor_y), "…", font=name_font, fill=OGP_MUTED)
-                return cursor_y + line_height
-            line += 1
-            cursor_x = x
-            cursor_y += line_height
-        draw.text((cursor_x, cursor_y), name, font=name_font, fill=OGP_TEXT)
-        cursor_x += name_width + 6
-        for title, width in zip(titles, badge_widths):
-            draw_badge(draw, cursor_x, cursor_y + 2, title, language, badge_font)
-            cursor_x += width + 5
-        cursor_x += 12
-    return cursor_y + line_height
+        _, name_height, name_box = text_size(draw, name, name_font)
+        badges = [badge_metrics(draw, title, language, badge_font) for title in titles]
+        for badge in badges:
+            max_badge_text_height = max(max_badge_text_height, badge["height"])
+        units.append({"name": name, "name_height": name_height, "name_box": name_box, "badges": badges})
+
+    badge_height = max_badge_text_height + 6 if max_badge_text_height else 0
+    for unit in units:
+        unit["name_width"] = unit["name_box"][2] - unit["name_box"][0]
+        unit["width"] = (
+            unit["name_width"]
+            + sum(badge["width"] + 5 for badge in unit["badges"])
+            + (6 if unit["badges"] else 0)
+            + 12
+        )
+        if unit["width"] > max_width:
+            badges_width = sum(badge["width"] + 5 for badge in unit["badges"]) + (6 if unit["badges"] else 0)
+            available = max_width - badges_width - 12
+            if available < 24:
+                available = 24
+            unit["name"] = ellipsize(draw, unit["name"], name_font, available)
+            _, unit["name_height"], unit["name_box"] = text_size(draw, unit["name"], name_font)
+            unit["name_width"] = unit["name_box"][2] - unit["name_box"][0]
+            unit["width"] = (
+                unit["name_width"]
+                + badges_width
+                + 12
+            )
+        unit["height"] = max(unit["name_height"], badge_height if unit["badges"] else 0)
+
+    lines = []
+    current = []
+    current_width = 0
+    for unit in units:
+        if current and current_width + unit["width"] > max_width:
+            lines.append(current)
+            current = []
+            current_width = 0
+        current.append(unit)
+        current_width += unit["width"]
+    if current:
+        lines.append(current)
+
+    truncated = len(lines) > max_lines
+    lines = lines[:max_lines]
+    cursor_y = y
+    last_end = x
+    last_center = y
+    for line in lines:
+        row_height = max(unit["height"] for unit in line)
+        center = cursor_y + row_height / 2
+        cursor_x = x
+        for unit in line:
+            name_y = center - unit["name_height"] / 2 - unit["name_box"][1]
+            draw.text((cursor_x, name_y), unit["name"], font=name_font, fill=OGP_TEXT)
+            cursor_x += unit["name_width"] + 6
+            badge_y = center - badge_height / 2
+            for badge in unit["badges"]:
+                draw_badge_at(draw, cursor_x, badge_y, badge, badge_font, badge_height)
+                cursor_x += badge["width"] + 5
+            last_end = cursor_x
+            cursor_x += 12
+        last_center = center
+        cursor_y += row_height + line_gap
+    if truncated:
+        _, mark_height, mark_box = text_size(draw, "…", name_font)
+        mark_x = min(last_end + 6, x + max_width - (mark_box[2] - mark_box[0]))
+        draw.text(
+            (mark_x - mark_box[0], last_center - mark_height / 2 - mark_box[1]),
+            "…",
+            font=name_font,
+            fill=OGP_MUTED,
+        )
+    return cursor_y
 
 
 def generate_ogp(article: Article, authors: dict, target: Path) -> None:
@@ -518,7 +595,7 @@ def generate_ogp(article: Article, authors: dict, target: Path) -> None:
         y += 56
 
     summary_font = ogp_font(24, 400)
-    y += 4
+    y += 24
     for line in wrap_text(draw, article.display_summary, summary_font, 1032, 3):
         draw.text((84, y), line, font=summary_font, fill=OGP_MUTED)
         y += 33

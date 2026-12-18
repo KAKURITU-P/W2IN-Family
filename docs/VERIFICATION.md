@@ -259,7 +259,7 @@ Chrome 159 で 9 HTML ページ（index, clients, w2in, pads, downloads, develop
 ### 検証数値
 
 - Python テスト 31 OK、Deno テスト 23 passed。
-- 翻訳キー 833件、不足 0、未使用 0。リンク 397件、0 errors。
+- 翻訳キー 833件、不足 0、未使用 0。リンク 396件、0 errors。
 - 132ケース（ポータル9ページ + Journal 2ページ）× 日英 × 明暗 × 390 / 834 / 1440px で横スクロール 0。
 
 ## 18. 未検証
