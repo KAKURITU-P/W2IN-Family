@@ -10,6 +10,8 @@ import shutil
 import sys
 from pathlib import Path
 
+from build_journal import build as build_journal
+
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "_site"
 
@@ -43,6 +45,8 @@ def main() -> int:
     # Kept in the repository as the source vector, but not published.
     (OUT / "assets" / "icons" / "wingrdpass.xml").unlink(missing_ok=True)
     (OUT / ".nojekyll").touch()
+
+    build_journal(ROOT / "journal", OUT)
 
     count = sum(1 for path in OUT.rglob("*") if path.is_file())
     print(f"assembled {OUT} ({count} files)")
