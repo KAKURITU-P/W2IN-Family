@@ -151,6 +151,7 @@ const x = 1;
         self.assertIn("&lt;script&gt;", article)
         self.assertNotIn("<script>alert(1)</script>", article)
         self.assertNotIn('href="javascript:', article)
+        self.assertTrue((self.out / "journal/features/images/pad.png").is_file())
 
     def test_external_image_is_rejected(self) -> None:
         self.add_article("external-image", body="![x](https://example.com/x.png)")
@@ -164,6 +165,51 @@ const x = 1;
 
     def test_unknown_author_title_is_rejected(self) -> None:
         self.write_authors({"tester": {"name": "Test Author", "titles": ["admin"]}})
+        with self.assertRaises(ValueError):
+            self.build()
+
+    def test_unreferenced_disallowed_image_is_rejected(self) -> None:
+        self.add_article("bad-extra")
+        images = self.source / "articles" / "bad-extra" / "images"
+        images.mkdir()
+        (images / "evil.svg").write_bytes(PNG)
+        with self.assertRaises(ValueError):
+            self.build()
+
+    def test_fake_png_is_rejected(self) -> None:
+        self.add_article("fake-png", body="![x](images/fake.png)")
+        images = self.source / "articles" / "fake-png" / "images"
+        images.mkdir()
+        (images / "fake.png").write_bytes(b"<html>not an image</html>")
+        with self.assertRaises(ValueError):
+            self.build()
+
+    def test_oversized_image_is_rejected(self) -> None:
+        self.add_article("huge-image", body="![x](images/huge.png)")
+        images = self.source / "articles" / "huge-image" / "images"
+        images.mkdir()
+        (images / "huge.png").write_bytes(b"\x89PNG\r\n\x1a\n" + b"0" * build_journal.MAX_IMAGE_BYTES)
+        with self.assertRaises(ValueError):
+            self.build()
+
+    def test_directory_in_images_is_rejected(self) -> None:
+        self.add_article("image-dir")
+        (self.source / "articles" / "image-dir" / "images").mkdir()
+        (self.source / "articles" / "image-dir" / "images" / "nested").mkdir()
+        with self.assertRaises(ValueError):
+            self.build()
+
+    def test_symlink_image_is_rejected(self) -> None:
+        self.add_article("image-link")
+        images = self.source / "articles" / "image-link" / "images"
+        images.mkdir()
+        target = images / "real.png"
+        target.write_bytes(PNG)
+        link = images / "link.png"
+        try:
+            link.symlink_to(target)
+        except OSError:
+            self.skipTest("symlink creation is not permitted")
         with self.assertRaises(ValueError):
             self.build()
 

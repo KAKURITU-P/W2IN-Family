@@ -147,6 +147,7 @@ python tools/assemble_site.py --with-admin
    - `ACCESS_AUD`
    - `ADMIN_EMAILS`（カンマ区切りの許可リスト）
    - `ADMIN_ORIGIN`（`https://family.w2in.workers.dev`）
+   - `ADMIN_PUBLIC_IDENTITIES`（任意。`{"admin@example.com":"octocat"}` のような公開識別子の対応。PR 本文にはメールを出さない）
 10. 管理画面に未認証でアクセスできないこと、公開 Journal はログインなしで読めることを確認する。
 
 Worker は `Cf-Access-Jwt-Assertion` ヘッダーを検証する。Static Assets の内部ルーターは `ctx.access` をユーザー Worker へ渡さないため、`ctx.access` だけに依存しない。JWT は RS256、`kid`、`iss`、`aud`、`exp`、`nbf`、メールアドレスを確認する。JWKS はチームドメインから取得して短期間キャッシュする。
@@ -203,10 +204,12 @@ GitHub App が未設定でも公開 Journal は動作する。管理画面の一
 - 書き込み API は `Origin`、`X-W2IN-CSRF: 1`、JSON Content-Type、`Sec-Fetch-Site` を確認する。
 - CORS ヘッダーは返さない。OPTIONS は許可しない。
 - パスは `journal/articles/<slug>/...` と `journal/authors.json` の許可リストのみ。`..`、絶対パス、未知の拡張子を拒否する。
+- 記事画像は `images/` 直下の許可形式のみ。拡張子、magic bytes、サイズ、symlink、ディレクトリを検証し、検証済みファイルだけを公開物へコピーする。
+- 読み込み時のファイル SHA を変更提案時に main と照合し、競合時は PR を作らず 409 と対象パスを返す。
 - slug・著者 ID は正規表現で制限し、サイズ上限を設ける。
 - `article.json` から `titles` などの称号フィールドを拒否する。称号は `authors.json` だけで管理する。
 - GitHub App は最小権限（Contents / Pull requests）とし、main へ直接 push しない。作業ブランチと Draft PR だけを作る。
-- 提案者の Access メールと記事著者 ID を PR 本文で区別する。
+- PR 本文には Access の認証メールを書かず、`ADMIN_PUBLIC_IDENTITIES` の公開識別子と記事著者 ID を区別して表示する。
 - 下書きは localStorage またはファイル。PR ブランチは公開リポジトリ上にあるため秘密ではない。
 - 管理 HTML/JS/CSS は GitHub Pages の公開物に含めない。Cloudflare でも Access 検証後にだけ配信する。
 - 管理レスポンスは `Cache-Control: no-store`、CSP、`X-Frame-Options: DENY`、`nosniff` を付ける。
@@ -215,11 +218,12 @@ GitHub App が未設定でも公開 Journal は動作する。管理画面の一
 
 ## 検証済み
 
-- 公開 Journal のビルドテスト 7件（空状態、複数記事、称号、複数称号、翻訳、下書き除外、長文/コード/表/画像、raw HTML のエスケープ、外部画像・欠損画像の拒否、未知の称号の拒否）。
-- Deno テスト 20件（Access JWT の正常・期限切れ・aud/iss 不一致・不正署名・alg none・JWKS 失敗、許可・不許可メール、CSRF/Origin/Content-Type、パストラバーサル、称号の不正変更、GitHub App JWT と PR 作成のモック）。
+- 公開 Journal のビルドテスト 12件（空状態、複数記事、称号、複数称号、翻訳、下書き除外、長文/コード/表/画像、raw HTML のエスケープ、外部画像・欠損画像の拒否、未知の称号の拒否、許可外拡張子・偽PNG・過大画像・画像ディレクトリ・symlink の拒否）。
+- Deno テスト 23件（Access JWT の正常・期限切れ・aud/iss 不一致・不正署名・alg none・JWKS 失敗、許可・不許可メール、CSRF/Origin/Content-Type、パストラバーサル、称号の不正変更、公開識別子とメールの分離、expected SHA の検証と競合時の書き込み抑止、GitHub App JWT と PR 作成のモック）。
 - 公開 Journal のブラウザ表示: 記事なし、2記事、称号の有無、翻訳リンク、表・コード・引用・画像、390/834/1440px、日英・明暗。
 - 管理画面の静的 UI: 日英切替、テーマ切替、プレビュー、差分、下書き保存・復元。API は静的サーバー上で 404 になるため「Access が必要」と表示。
 - `wrangler dev` で `/admin`、`/admin/`、`/admin/index.html`、`/admin/api/session` が 403。`/` は 200、`/418` は 418、存在しないパスは 404。
+- 管理パスの迂回: `//admin/`、`/admin%2Findex.html` などは `/admin/` へ 307、または 403/404 となり、管理 HTML は返らない。`/ADMIN/` は 404。
 - 管理画面は `--with-admin` を付けた場合だけ `_site/admin/` に含まれる。
 
 ## 未検証
@@ -228,7 +232,7 @@ GitHub App が未設定でも公開 Journal は動作する。管理画面の一
 - GitHub App の実作成・インストール・実 PR 作成。
 - Workers Builds の Git 連携と自動デプロイ。
 - 実メンテナーによる管理画面の操作。
-- 同時編集の競合は GitHub API のエラーとして扱うが、実環境での再現は未実施。
+- 同時編集の競合検出は自動試験済み。実環境での同時編集の再現は未実施。
 - 初回記事の内容・著者・公開時期。
 
 ## 初回記事

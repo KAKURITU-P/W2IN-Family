@@ -9,6 +9,7 @@
     current: null,
     original: { metadata: "", markdown: "", authors: "" },
     pendingImages: [],
+    authorsSha: null,
     draftKey: "w2in.journal.draft",
   };
 
@@ -45,7 +46,11 @@
     var response = await fetch(API + path, Object.assign({ credentials: "same-origin" }, opts, { headers: headers }));
     var data = {};
     try { data = await response.json(); } catch (error) { /* no JSON */ }
-    if (!response.ok) throw new Error(data.error || ("HTTP " + response.status));
+    if (!response.ok) {
+      var failure = new Error(data.error || ("HTTP " + response.status));
+      if (Array.isArray(data.paths)) failure.paths = data.paths;
+      throw failure;
+    }
     return data;
   }
 
@@ -229,6 +234,7 @@
   async function loadAuthors() {
     var file = await api("authors");
     $("authors").value = file.content;
+    state.authorsSha = file.sha;
     state.original.authors = file.content;
   }
 
@@ -279,7 +285,7 @@
     $("markdown").value = bodyFile ? bodyFile.content : "";
     $("body-name").textContent = bodyFile ? bodyFile.path.split("/").pop() : "body." + (metadata.language || "ja") + ".md";
     $("editor-state").textContent = slug;
-    state.current = { slug: slug, articlePath: articleFile.path, bodyPath: bodyFile ? bodyFile.path : null };
+    state.current = { slug: slug, articlePath: articleFile.path, articleSha: articleFile.sha, bodyPath: bodyFile ? bodyFile.path : null, bodySha: bodyFile ? bodyFile.sha : null };
     state.original = { metadata: articleFile.content, markdown: bodyFile ? bodyFile.content : "", authors: $("authors").value };
     state.pendingImages = [];
     renderImages();
@@ -407,16 +413,16 @@
     var language = $("language").value;
     var changes = [];
     if (!state.current || normalized.text !== state.original.metadata) {
-      changes.push({ path: "journal/articles/" + slug + "/article.json", content: normalized.text });
+      changes.push({ path: "journal/articles/" + slug + "/article.json", content: normalized.text, expectedSha: state.current ? state.current.articleSha : null });
     }
     if (!state.current || $("markdown").value !== state.original.markdown) {
-      changes.push({ path: "journal/articles/" + slug + "/body." + language + ".md", content: $("markdown").value });
+      changes.push({ path: "journal/articles/" + slug + "/body." + language + ".md", content: $("markdown").value, expectedSha: state.current ? state.current.bodySha : null });
     }
     state.pendingImages.forEach(function (image) {
-      changes.push({ path: "journal/articles/" + slug + "/" + image.path, contentBase64: image.base64 });
+      changes.push({ path: "journal/articles/" + slug + "/" + image.path, contentBase64: image.base64, expectedSha: null });
     });
     if ($("authors").value !== state.original.authors) {
-      changes.push({ path: "journal/authors.json", content: $("authors").value });
+      changes.push({ path: "journal/authors.json", content: $("authors").value, expectedSha: state.authorsSha });
     }
     if (!changes.length) {
       message(t("admin.noChanges", "提案する変更がありません。"));
@@ -428,7 +434,12 @@
       var result = await api("proposals", { method: "POST", body: JSON.stringify({ title: title, changes: changes }) });
       message(t("admin.proposalCreated", "Pull Request を作成しました。") + " " + (result.pullRequest ? result.pullRequest.url : ""));
     } catch (error) {
-      message(error.message, true);
+      if (error.paths) {
+        saveDraft();
+        message(t("admin.conflict", "競合: 読み込み後に main が変更されました。下書きは保持されています。再読込するか手動で統合してください。") + " " + error.paths.join(", "), true);
+      } else {
+        message(error.message, true);
+      }
     }
   }
 
@@ -495,7 +506,7 @@
     renderImages();
     try {
       state.session = await api("session");
-      $("session").textContent = state.session.email;
+      $("session").textContent = state.session.publicName || "";
     } catch (error) {
       $("session").textContent = t("admin.accessRequired", "Cloudflare Access が必要です。");
       return;

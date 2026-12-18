@@ -5,6 +5,7 @@ import {
   checkWriteRequest,
   handleAdmin,
   isAdminPath,
+  publicIdentity,
   validateChanges,
 } from "../src/admin.js";
 
@@ -45,6 +46,10 @@ Deno.test("admin paths are explicit", () => {
   assert.equal(isAdminPath("/admin"), true);
   assert.equal(isAdminPath("/admin/"), true);
   assert.equal(isAdminPath("/admin/api/session"), true);
+  assert.equal(isAdminPath("//admin/"), true);
+  assert.equal(isAdminPath("/admin%2Findex.html"), true);
+  assert.equal(isAdminPath("/ADMIN/"), true);
+  assert.equal(isAdminPath("/foo/../admin/"), true);
   assert.equal(isAdminPath("/administrator"), false);
   assert.equal(isAdminPath("/journal/"), false);
 });
@@ -120,20 +125,43 @@ Deno.test("image changes use base64 and stay under images/", () => {
   assert.equal(result.changes[0].encoding, "base64");
 });
 
-Deno.test("proposal metadata distinguishes the executor from the authors", () => {
+Deno.test("proposal metadata uses only the public identity", () => {
   const proposal = buildProposal(
     { title: "Example", changes: [articleChange()] },
-    { email: "admin@example.com" },
+    { publicName: "octocat" },
   );
   assert.match(proposal.branch, /^journal\/proposal-example-/);
-  assert.match(proposal.body, /Access identity \(executor\): admin@example\.com/);
+  assert.match(proposal.body, /Public identity: octocat/);
+  assert.doesNotMatch(proposal.body, /@example\.com/);
   assert.match(proposal.body, /Article author IDs: alice/);
   assert.match(proposal.title, /^Journal: Example/);
+});
+
+Deno.test("public identity never falls back to the email", () => {
+  const email = "admin@example.com";
+  assert.equal(publicIdentity(email, {}), "W2IN Journal maintainer");
+  assert.equal(
+    publicIdentity(email, { ADMIN_PUBLIC_IDENTITIES: JSON.stringify({ [email]: "octocat" }) }),
+    "octocat",
+  );
+  assert.equal(
+    publicIdentity(email, { ADMIN_PUBLIC_IDENTITIES: JSON.stringify({ [email]: { display: "Octo Admin" } }) }),
+    "Octo Admin",
+  );
+});
+
+Deno.test("an invalid expected SHA is rejected", () => {
+  assert.throws(
+    () => validateChanges([{ ...articleChange(), expectedSha: "not-a-sha" }]),
+    /expected SHA/,
+  );
 });
 
 Deno.test("admin routes default to deny", async () => {
   const missing = await handleAdmin(new Request(`${ORIGIN}/admin/`), {});
   assert.equal(missing.status, 403);
+  const preview = await handleAdmin(new Request("https://preview.example.workers.dev/admin/"), {});
+  assert.equal(preview.status, 403);
   const configured = {
     ACCESS_TEAM_DOMAIN: "w2in.cloudflareaccess.com",
     ACCESS_AUD: "aud",
@@ -186,6 +214,7 @@ Deno.test("an allowed Access identity can read the admin page and session", asyn
     ACCESS_AUD: "aud",
     ADMIN_EMAILS: "admin@example.com",
     ADMIN_ORIGIN: ORIGIN,
+    ADMIN_PUBLIC_IDENTITIES: JSON.stringify({ "admin@example.com": { github: "octocat" } }),
     ASSETS: {
       fetch: async () => new Response("<html>admin</html>", { status: 200, headers: { "content-type": "text/html" } }),
     },
@@ -212,7 +241,9 @@ Deno.test("an allowed Access identity can read the admin page and session", asyn
     options,
   );
   assert.equal(session.status, 200);
-  assert.equal((await session.json()).email, "admin@example.com");
+  const sessionBody = await session.json();
+  assert.equal(sessionBody.publicName, "octocat");
+  assert.equal("email" in sessionBody, false);
 });
 
 Deno.test("an Access identity outside the allowlist is rejected", async () => {

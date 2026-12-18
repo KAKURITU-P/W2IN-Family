@@ -178,6 +178,25 @@ async function getFile(env, path, options) {
   }
 }
 
+function encodedPath(path) {
+  return path.split("/").map(encodeURIComponent).join("/");
+}
+
+export async function fileSha(env, path, ref, options = {}) {
+  try {
+    const file = await githubRequest(
+      env,
+      `/repos/${repository(env)}/contents/${encodedPath(path)}?ref=${encodeURIComponent(ref)}`,
+      options,
+    );
+    if (Array.isArray(file)) return "directory";
+    return file && file.type === "file" ? file.sha : null;
+  } catch (error) {
+    if (error instanceof GitHubError && error.status === 404) return null;
+    throw error;
+  }
+}
+
 export async function listArticles(env, options = {}) {
   const repo = repository(env);
   let entries;
@@ -234,6 +253,19 @@ export async function createProposal(env, proposal, options = {}) {
   const ref = await githubRequest(env, `/repos/${repo}/git/ref/heads/main`, options);
   const baseSha = ref.object.sha;
   const baseCommit = await githubRequest(env, `/repos/${repo}/git/commits/${baseSha}`, options);
+
+  const conflicts = [];
+  for (const change of proposal.changes) {
+    const current = await fileSha(env, change.path, baseSha, options);
+    const expected = change.expectedSha || null;
+    if (current !== expected) conflicts.push(change.path);
+  }
+  if (conflicts.length) {
+    const error = new Error("Files changed on main since they were loaded.");
+    error.name = "ConflictError";
+    error.paths = conflicts;
+    throw error;
+  }
 
   const treeEntries = [];
   for (const change of proposal.changes) {

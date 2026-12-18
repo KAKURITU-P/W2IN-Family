@@ -81,6 +81,35 @@ def parse_date(value, field_name: str) -> str:
     return value
 
 
+def image_kind(path: Path) -> str | None:
+    head = path.read_bytes()[:12]
+    if head.startswith(b"\x89PNG\r\n\x1a\n"):
+        return "png"
+    if head.startswith(b"\xff\xd8\xff"):
+        return "jpeg"
+    if head.startswith(b"GIF87a") or head.startswith(b"GIF89a"):
+        return "gif"
+    if head[:4] == b"RIFF" and head[8:12] == b"WEBP":
+        return "webp"
+    return None
+
+
+def validate_image(path: Path, article_dir: Path) -> None:
+    if path.is_symlink():
+        fail(f"image must not be a symlink: {path.name}")
+    if not path.is_file():
+        fail(f"image is not a file: {path.name}")
+    resolved = path.resolve()
+    if article_dir.resolve() not in resolved.parents:
+        fail(f"image escapes the article: {path.name}")
+    if path.suffix.lower() not in IMAGE_EXTENSIONS:
+        fail(f"image type is not allowed: {path.name}")
+    if path.stat().st_size > MAX_IMAGE_BYTES:
+        fail(f"image is too large: {path.name}")
+    if image_kind(path) is None:
+        fail(f"image data is not a supported raster format: {path.name}")
+
+
 def safe_article_path(article_dir: Path, value: str, *, image: bool) -> Path:
     if not isinstance(value, str) or not value:
         fail("asset path is missing")
@@ -96,11 +125,23 @@ def safe_article_path(article_dir: Path, value: str, *, image: bool) -> Path:
     if not target.is_file():
         fail(f"asset does not exist: {value!r}")
     if image:
-        if target.suffix.lower() not in IMAGE_EXTENSIONS:
-            fail(f"image type is not allowed: {value!r}")
-        if target.stat().st_size > MAX_IMAGE_BYTES:
-            fail(f"image is too large: {value!r}")
+        validate_image(target, article_dir)
     return target
+
+
+def copy_article_images(article_dir: Path, target: Path) -> None:
+    images_dir = article_dir / "images"
+    if not images_dir.exists():
+        return
+    if images_dir.is_symlink() or not images_dir.is_dir():
+        fail(f"images must be a directory: {article_dir.name}")
+    output = target / "images"
+    output.mkdir(parents=True, exist_ok=True)
+    for entry in sorted(images_dir.iterdir()):
+        if entry.is_dir() or entry.is_symlink():
+            fail(f"images must contain plain files only: {entry.name}")
+        validate_image(entry, article_dir)
+        shutil.copy2(entry, output / entry.name)
 
 
 def validate_link(href: str) -> None:
@@ -479,9 +520,7 @@ def build_index(articles: list[Article], authors: dict, by_slug: dict, out: Path
 def build_article(article: Article, authors: dict, by_slug: dict, out: Path) -> None:
     target = out / "journal" / article.slug
     target.mkdir(parents=True, exist_ok=True)
-    images_dir = article.directory / "images"
-    if images_dir.is_dir():
-        shutil.copytree(images_dir, target / "images", dirs_exist_ok=True)
+    copy_article_images(article.directory, target)
 
     og_image = None
     if article.images:

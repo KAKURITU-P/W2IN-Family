@@ -29,8 +29,46 @@ function fail(status, message) {
   return json({ error: message }, status);
 }
 
+export function publicIdentity(email, env) {
+  const raw = env.ADMIN_PUBLIC_IDENTITIES;
+  if (raw) {
+    try {
+      const map = JSON.parse(raw);
+      const entry = map[String(email).toLowerCase()];
+      if (typeof entry === "string" && entry.trim()) return entry.trim();
+      if (entry && typeof entry === "object") {
+        if (typeof entry.github === "string" && entry.github.trim()) return entry.github.trim();
+        if (typeof entry.display === "string" && entry.display.trim()) return entry.display.trim();
+      }
+    } catch (_) {
+      /* fall through to the generic public name */
+    }
+  }
+  return "W2IN Journal maintainer";
+}
+
 export function isAdminPath(pathname) {
-  return pathname === "/admin" || pathname.startsWith("/admin/");
+  const normalized = normalizePath(pathname);
+  return normalized === "/admin" || normalized.startsWith("/admin/");
+}
+
+function normalizePath(pathname) {
+  let decoded = String(pathname || "/");
+  try {
+    decoded = decodeURIComponent(decoded);
+  } catch (_) {
+    decoded = String(pathname || "/");
+  }
+  const parts = [];
+  for (const part of decoded.replace(/\\/g, "/").toLowerCase().split("/")) {
+    if (!part || part === ".") continue;
+    if (part === "..") {
+      parts.pop();
+      continue;
+    }
+    parts.push(part);
+  }
+  return "/" + parts.join("/");
 }
 
 export function checkWriteRequest(request, env) {
@@ -160,12 +198,16 @@ export function validateChanges(changes) {
     const path = change.path;
     if (seen.has(path)) throw new Error(`Duplicate path: ${path}`);
     seen.add(path);
+    if (change.expectedSha !== undefined && change.expectedSha !== null && !/^[0-9a-f]{40,64}$/.test(String(change.expectedSha))) {
+      throw new Error(`Invalid expected SHA for ${path}.`);
+    }
+    const expectedSha = change.expectedSha || null;
 
     if (path === "journal/authors.json") {
       if (typeof change.content !== "string") throw new Error("authors.json content must be text.");
       if (utf8Length(change.content) > MAX_TEXT_BYTES) throw new Error("authors.json is too large.");
       validateAuthors(change.content);
-      normalized.push({ path, content: change.content, encoding: "utf-8" });
+      normalized.push({ path, content: change.content, encoding: "utf-8", expectedSha });
       continue;
     }
 
@@ -177,7 +219,7 @@ export function validateChanges(changes) {
       if (typeof change.contentBase64 !== "string") throw new Error("Image changes need contentBase64.");
       const bytes = decodeBase64(change.contentBase64);
       if (bytes.length > MAX_IMAGE_BYTES) throw new Error("Image is too large.");
-      normalized.push({ path, content: change.contentBase64, encoding: "base64" });
+      normalized.push({ path, content: change.contentBase64, encoding: "base64", expectedSha });
       continue;
     }
 
@@ -198,7 +240,7 @@ export function validateChanges(changes) {
       validateArticle(parsed, slug);
       articleMeta = parsed;
     }
-    normalized.push({ path, content: change.content, encoding: "utf-8" });
+    normalized.push({ path, content: change.content, encoding: "utf-8", expectedSha });
   }
 
   return { slug: articleSlug || "authors", articleMeta, changes: normalized };
@@ -215,7 +257,7 @@ export function buildProposal(body, identity) {
   const prBody = [
     "Submitted through the W2IN Journal admin.",
     "",
-    `- Access identity (executor): ${identity.email}`,
+    `- Public identity: ${identity.publicName}`,
     `- Article author IDs: ${authors.length ? authors.join(", ") : "(authors.json only)"}`,
     `- Article slug: ${validated.slug}`,
     `- Base branch: main`,
@@ -236,7 +278,10 @@ async function handleApi(request, env, identity, url, options) {
   const path = url.pathname.slice("/admin/api".length);
 
   if (path === "/session" && method === "GET") {
-    return json({ email: identity.email, githubConfigured: githubConfigured(env) });
+    return json({
+      publicName: publicIdentity(identity.email, env),
+      githubConfigured: githubConfigured(env),
+    });
   }
 
   if (["/authors", "/articles"].includes(path) || path.startsWith("/articles/")) {
@@ -275,13 +320,16 @@ async function handleApi(request, env, identity, url, options) {
     if (!githubConfigured(env)) return fail(503, "GitHub integration is not configured.");
     let proposal;
     try {
-      proposal = buildProposal(body, identity);
+      proposal = buildProposal(body, { publicName: publicIdentity(identity.email, env) });
     } catch (error) {
       return fail(400, error.message);
     }
     try {
       return json(await createProposal(env, proposal, options), 201);
     } catch (error) {
+      if (error.name === "ConflictError") {
+        return json({ error: error.message, paths: error.paths }, 409);
+      }
       return fail(502, error.message);
     }
   }
@@ -312,7 +360,7 @@ export async function handleAdmin(request, env, options = {}) {
   }
 
   if (request.method !== "GET" && request.method !== "HEAD") return fail(405, "Method not allowed.");
-  if (url.pathname.includes("..") || url.pathname.includes("\\")) return fail(400, "Invalid path.");
+  if (/%|\\|\.\./.test(url.pathname) || url.pathname.includes("//")) return fail(400, "Invalid path.");
   const assetPath = url.pathname.endsWith("/") ? `${url.pathname}index.html` : url.pathname;
   const asset = await env.ASSETS.fetch(new Request(new URL(assetPath, url), { method: request.method, headers: request.headers }));
   if (!asset.ok) return fail(404, "Not found.");

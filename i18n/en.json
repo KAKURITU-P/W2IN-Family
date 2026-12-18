@@ -766,6 +766,7 @@
   "admin.noDraft": "No saved draft.",
   "admin.draftLoaded": "Draft loaded.",
   "admin.slugChange": "An existing article's slug cannot be changed. Create it as a new article.",
+  "admin.conflict": "Conflict: main changed after these files were loaded. The draft has been kept. Reload or merge the changes manually.",
   "admin.noChanges": "There are no changes to propose.",
   "admin.proposalCreated": "Pull request created.",
   "admin.imageAdded": "Image added.",

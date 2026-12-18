@@ -70,6 +70,9 @@ Deno.test("proposal creates a branch and PR without writing to main", async () =
     }
     if (path === "/repos/KAKURITU-P/W2IN-Family/git/ref/heads/main") return jsonResponse({ object: { sha: "base" } });
     if (path === "/repos/KAKURITU-P/W2IN-Family/git/commits/base") return jsonResponse({ tree: { sha: "tree0" } });
+    if (path === "/repos/KAKURITU-P/W2IN-Family/contents/journal/articles/example/article.json") {
+      return jsonResponse({ type: "file", sha: "sha1" });
+    }
     if (path === "/repos/KAKURITU-P/W2IN-Family/git/blobs") return jsonResponse({ sha: "blob1" });
     if (path === "/repos/KAKURITU-P/W2IN-Family/git/trees") return jsonResponse({ sha: "tree1" });
     if (path === "/repos/KAKURITU-P/W2IN-Family/git/commits") return jsonResponse({ sha: "commit1" });
@@ -92,7 +95,7 @@ Deno.test("proposal creates a branch and PR without writing to main", async () =
       commitMessage: "Journal proposal: Example",
       title: "Journal: Example",
       body: "Submitted by admin@example.com",
-      changes: [{ path: "journal/articles/example/article.json", content: "{}", encoding: "utf-8" }],
+      changes: [{ path: "journal/articles/example/article.json", content: "{}", encoding: "utf-8", expectedSha: "sha1" }],
     },
     { fetchImpl, now: NOW },
   );
@@ -105,4 +108,44 @@ Deno.test("proposal creates a branch and PR without writing to main", async () =
   assert.doesNotMatch(String(refWrites[0].body), /refs\/heads\/main/);
   const pr = calls.find((call) => call.path.endsWith("/pulls"));
   assert.match(String(pr.body), /"base":"main"/);
+});
+
+Deno.test("a changed file SHA stops the proposal before any write", async () => {
+  clearTokenCache();
+  const calls = [];
+  const fetchImpl = async (url, init = {}) => {
+    const path = new URL(url).pathname;
+    calls.push({ path, method: init.method || "GET" });
+    if (path === "/app/installations/42/access_tokens") {
+      return jsonResponse({ token: "installation-token", expires_at: new Date(NOW + 3_600_000).toISOString() });
+    }
+    if (path === "/repos/KAKURITU-P/W2IN-Family/git/ref/heads/main") return jsonResponse({ object: { sha: "base" } });
+    if (path === "/repos/KAKURITU-P/W2IN-Family/git/commits/base") return jsonResponse({ tree: { sha: "tree0" } });
+    if (path === "/repos/KAKURITU-P/W2IN-Family/contents/journal/articles/example/article.json") {
+      return jsonResponse({ type: "file", sha: "changed-on-main" });
+    }
+    throw new Error(`unexpected call: ${path}`);
+  };
+  const env = {
+    GITHUB_APP_ID: "12345",
+    GITHUB_APP_PRIVATE_KEY: privateKey,
+    GITHUB_INSTALLATION_ID: "42",
+    GITHUB_REPOSITORY: "KAKURITU-P/W2IN-Family",
+  };
+  await assert.rejects(
+    () =>
+      createProposal(
+        env,
+        {
+          branch: "journal/proposal-example-1",
+          commitMessage: "Journal proposal: Example",
+          title: "Journal: Example",
+          body: "Submitted",
+          changes: [{ path: "journal/articles/example/article.json", content: "{}", encoding: "utf-8", expectedSha: "sha1" }],
+        },
+        { fetchImpl, now: NOW },
+      ),
+    (error) => error.name === "ConflictError" && error.paths.includes("journal/articles/example/article.json"),
+  );
+  assert.equal(calls.some((call) => call.path.endsWith("/git/blobs") || call.path.endsWith("/git/refs") || call.path.endsWith("/pulls")), false);
 });
