@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex">
+  <meta name="description" content="W2IN Journal maintainer admin.">
   <title data-i18n="admin.title">Journal Admin</title>
   <meta name="theme-color" content="#f4f7fa">
   <link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml">
@@ -39,68 +40,159 @@
       <p data-i18n="admin.configMissing">GitHub App が未設定です。ローカルの下書き編集はできますが、記事一覧の取得や変更提案はできません。</p>
     </div>
 
-    <div class="admin-grid">
-      <section class="admin-panel" aria-labelledby="articles-title">
+    <div class="admin-tabs" role="tablist" aria-label="Journal admin sections">
+      <button class="admin-tab is-active" type="button" role="tab" aria-selected="true" data-view="articles" data-i18n="admin.tab.articles">記事一覧</button>
+      <button class="admin-tab" type="button" role="tab" aria-selected="false" data-view="editor" data-i18n="admin.tab.editor">記事作成・編集</button>
+      <button class="admin-tab" type="button" role="tab" aria-selected="false" data-view="authors" data-i18n="admin.tab.authors">著者・称号</button>
+      <button class="admin-tab" type="button" role="tab" aria-selected="false" data-view="drafts" data-i18n="admin.tab.drafts">下書き</button>
+    </div>
+
+    <section id="view-articles" class="admin-view" aria-labelledby="articles-title">
+      <div class="admin-panel">
         <div class="admin-panel-head">
           <h2 id="articles-title" data-i18n="admin.articles">記事</h2>
           <button id="new-article" class="btn" type="button" data-i18n="admin.new">新規</button>
         </div>
+        <p class="fine" data-i18n="admin.articlesNote">公開中の記事と、draft: true の記事を区別して表示します。Draft PR は公開リポジトリ上のブランチで、ここの一覧とは別です。</p>
         <ul id="article-list" class="admin-article-list"><li class="muted">…</li></ul>
-      </section>
+      </div>
+    </section>
 
-      <section class="admin-panel admin-editor" aria-labelledby="editor-title">
+    <section id="view-editor" class="admin-view" aria-labelledby="editor-title" hidden>
+      <div class="admin-panel">
         <div class="admin-panel-head">
           <h2 id="editor-title" data-i18n="admin.editor">エディタ</h2>
           <span id="editor-state" class="tag tag-neutral" data-i18n="admin.unselected">未選択</span>
         </div>
-        <div class="admin-fields">
-          <label><span>Slug</span><input id="slug" type="text" autocomplete="off" spellcheck="false" pattern="[a-z0-9][a-z0-9-]*"></label>
-          <label><span data-i18n="admin.language">言語</span>
+        <div id="editor-message" class="admin-result" role="status" hidden></div>
+
+        <div class="admin-form-grid">
+          <label><span data-i18n="admin.field.titleJa">タイトル（日本語）</span><input id="title-ja" type="text"></label>
+          <label><span data-i18n="admin.field.titleEn">タイトル（英語）</span><input id="title-en" type="text"></label>
+          <label><span data-i18n="admin.field.summaryJa">概要（日本語）</span><textarea id="summary-ja" rows="2"></textarea></label>
+          <label><span data-i18n="admin.field.summaryEn">概要（英語）</span><textarea id="summary-en" rows="2"></textarea></label>
+          <label><span data-i18n="admin.field.slug">URL識別子（Slug）</span>
+            <span class="admin-inline">
+              <input id="slug" type="text" autocomplete="off" spellcheck="false" pattern="[a-z0-9][a-z0-9-]*">
+              <button id="slug-from-title" class="btn" type="button" data-i18n="admin.generateSlug">タイトルから生成</button>
+            </span>
+          </label>
+          <label><span data-i18n="admin.field.language">記事言語</span>
             <select id="language"><option value="ja">JA</option><option value="en">EN</option></select>
           </label>
+          <label><span data-i18n="admin.field.published">公開日</span><input id="published-at" type="date"></label>
+          <label><span data-i18n="admin.field.updated">更新日</span><input id="updated-at" type="date"></label>
+          <label><span data-i18n="admin.field.categories">カテゴリ（カンマ区切り）</span><input id="categories" type="text"></label>
+          <label><span data-i18n="admin.field.tags">タグ（カンマ区切り）</span><input id="tags" type="text"></label>
+          <label><span data-i18n="admin.field.translationJa">翻訳記事（JA slug）</span><input id="translation-ja" type="text"></label>
+          <label><span data-i18n="admin.field.translationEn">翻訳記事（EN slug）</span><input id="translation-en" type="text"></label>
+          <label><span data-i18n="admin.field.profileUrl">著者プロフィールURL</span><input id="article-profile" type="url" placeholder="https://"></label>
+          <label class="admin-check"><input id="draft-flag" type="checkbox"> <span data-i18n="admin.field.draft">下書き（公開しない）</span></label>
         </div>
-        <label class="admin-block"><span data-i18n="admin.metadata">Metadata (article.json)</span><textarea id="metadata" spellcheck="false"></textarea></label>
-        <label class="admin-block"><span data-i18n="admin.markdown">Markdown</span> (<span id="body-name">body.ja.md</span>)<textarea id="markdown" spellcheck="false"></textarea></label>
+
+        <h3 data-i18n="admin.section.authors">著者</h3>
+        <div class="admin-author-tools">
+          <select id="author-picker" aria-label="登録済み著者" data-i18n-attr="aria-label:admin.authorPicker"></select>
+          <button id="add-primary" class="btn" type="button" data-i18n="admin.addPrimary">主著者に追加</button>
+          <button id="add-coauthor" class="btn" type="button" data-i18n="admin.addCoAuthor">共同著者に追加</button>
+        </div>
+        <div class="admin-author-columns">
+          <div>
+            <h4 data-i18n="admin.primaryAuthors">主著者</h4>
+            <ul id="primary-authors" class="admin-author-list"></ul>
+          </div>
+          <div>
+            <h4 data-i18n="admin.coAuthors">共同著者</h4>
+            <ul id="coauthors" class="admin-author-list"></ul>
+          </div>
+        </div>
+
+        <details class="admin-details">
+          <summary data-i18n="admin.newAuthorSummary">新しい著者を登録</summary>
+          <div class="admin-form-grid">
+            <label><span data-i18n="admin.field.authorId">著者ID</span><input id="new-author-id" type="text" placeholder="example-author"></label>
+            <label><span data-i18n="admin.field.name">表示名</span><input id="new-author-name" type="text"></label>
+            <label><span data-i18n="admin.field.profileUrl">著者プロフィールURL</span><input id="new-author-profile" type="url" placeholder="https://"></label>
+          </div>
+          <div id="new-author-titles" class="admin-title-options"></div>
+          <button id="register-author" class="btn" type="button" data-i18n="admin.register">登録</button>
+        </details>
+
+        <h3 data-i18n="admin.section.body">本文（Markdown）</h3>
+        <div class="admin-toolbar" role="toolbar" aria-label="Markdown helpers">
+          <button type="button" data-md="heading" data-i18n="admin.md.heading">見出し</button>
+          <button type="button" data-md="bold"><strong data-i18n="admin.md.bold">太字</strong></button>
+          <button type="button" data-md="link" data-i18n="admin.md.link">リンク</button>
+          <button type="button" data-md="quote" data-i18n="admin.md.quote">引用</button>
+          <button type="button" data-md="code" data-i18n="admin.md.code">コード</button>
+          <button type="button" data-md="table" data-i18n="admin.md.table">表</button>
+        </div>
+        <textarea id="markdown" spellcheck="false"></textarea>
+
+        <h3 data-i18n="admin.images">画像</h3>
+        <p class="fine" data-i18n="admin.imagesNote">画像はローカルの journal/articles/&lt;slug&gt;/images/ に追加します。外部画像は読み込みません。</p>
+        <input id="image-file" type="file" accept="image/png,image/jpeg,image/gif,image/webp">
+        <div class="admin-form-grid">
+          <label><span data-i18n="admin.field.altJa">代替テキスト（日本語）</span><input id="image-alt-ja" type="text"></label>
+          <label><span data-i18n="admin.field.altEn">代替テキスト（英語）</span><input id="image-alt-en" type="text"></label>
+          <label><span data-i18n="admin.field.captionJa">キャプション（日本語）</span><input id="image-caption-ja" type="text"></label>
+          <label><span data-i18n="admin.field.captionEn">キャプション（英語）</span><input id="image-caption-en" type="text"></label>
+        </div>
+        <ul id="image-list" class="admin-image-list"></ul>
 
         <div class="admin-actions">
           <button id="preview" class="btn" type="button" data-i18n="admin.preview">プレビュー</button>
-          <button id="save-draft" class="btn" type="button" data-i18n="admin.saveDraft">下書き保存</button>
-          <button id="load-draft" class="btn" type="button" data-i18n="admin.loadDraft">下書き読込</button>
-          <button id="export-draft" class="btn" type="button" data-i18n="admin.exportDraft">書き出し</button>
-          <label class="btn admin-file"><span data-i18n="admin.importDraft">読み込み</span><input id="import-draft" type="file" accept="application/json" hidden></label>
           <button id="show-diff" class="btn" type="button" data-i18n="admin.showDiff">差分</button>
+          <button id="save-draft" class="btn" type="button" data-i18n="admin.saveDraft">下書き保存</button>
           <button id="propose" class="btn btn-primary" type="button" data-i18n="admin.propose">GitHubへ提案</button>
         </div>
-        <div id="proposal-result" class="admin-result" role="status" hidden></div>
+
+        <details class="admin-details">
+          <summary data-i18n="admin.advancedJson">JSON を直接編集（詳細設定）</summary>
+          <textarea id="metadata" class="admin-json" spellcheck="false"></textarea>
+          <button id="apply-json" class="btn" type="button" data-i18n="admin.applyJson">JSON を適用</button>
+        </details>
 
         <h3 data-i18n="admin.previewTitle">プレビュー</h3>
         <div id="preview-pane" class="journal-body prose admin-preview"></div>
         <h3 data-i18n="admin.diffTitle">差分</h3>
         <pre id="diff-pane" class="admin-diff"></pre>
-      </section>
+      </div>
+    </section>
 
-      <section class="admin-panel" aria-labelledby="authors-title">
+    <section id="view-authors" class="admin-view" aria-labelledby="authors-title" hidden>
+      <div class="admin-panel">
         <div class="admin-panel-head">
           <h2 id="authors-title" data-i18n="admin.authors">著者と称号</h2>
-          <button id="reload-authors" class="btn" type="button" data-i18n="admin.reload">再読込</button>
+          <button id="add-author-row" class="btn" type="button" data-i18n="admin.addAuthor">著者を追加</button>
         </div>
-        <p class="fine" data-i18n="admin.authorsNote">称号は表示だけです。管理画面のアクセス権限とは連動しません。</p>
-        <textarea id="authors" class="admin-authors-json" spellcheck="false"></textarea>
-      </section>
-
-      <section class="admin-panel" aria-labelledby="images-title">
-        <h2 id="images-title" data-i18n="admin.images">画像</h2>
-        <p class="fine" data-i18n="admin.imagesNote">画像はローカルの journal/articles/&lt;slug&gt;/images/ に追加します。外部画像は読み込みません。</p>
-        <input id="image-file" type="file" accept="image/png,image/jpeg,image/gif,image/webp">
-        <div class="admin-fields">
-          <label><span data-i18n="admin.altJa">Alt (JA)</span><input id="image-alt-ja" type="text"></label>
-          <label><span data-i18n="admin.altEn">Alt (EN)</span><input id="image-alt-en" type="text"></label>
+        <p class="fine" data-i18n="admin.authorsPageNote">称号は著者個人に付与します。Cloudflare Access の権限、GitHub の権限、W2IN 規格の貢献者認定とは独立しています。</p>
+        <div id="author-editor-list" class="admin-author-editor"></div>
+        <div class="admin-actions">
+          <button id="propose-authors" class="btn btn-primary" type="button" data-i18n="admin.proposeAuthors">著者情報だけを提案</button>
+          <button id="reset-authors" class="btn" type="button" data-i18n="admin.reload">再読込</button>
         </div>
-        <ul id="image-list" class="admin-image-list"></ul>
-      </section>
-    </div>
+        <div id="authors-message" class="admin-result" role="status" hidden></div>
+        <details class="admin-details">
+          <summary data-i18n="admin.advancedAuthors">authors.json を直接編集</summary>
+          <textarea id="authors" class="admin-json" spellcheck="false"></textarea>
+          <button id="apply-authors-json" class="btn" type="button" data-i18n="admin.applyJson">JSON を適用</button>
+        </details>
+      </div>
+    </section>
 
-    <p class="fine" data-i18n="admin.privacy">下書きはブラウザ内保存です。GitHub のブランチや Pull Request は公開リポジトリ上にあり、秘密情報を置けません。</p>
+    <section id="view-drafts" class="admin-view" aria-labelledby="drafts-title" hidden>
+      <div class="admin-panel">
+        <div class="admin-panel-head">
+          <h2 id="drafts-title" data-i18n="admin.tab.drafts">下書き</h2>
+          <label class="btn admin-file"><span data-i18n="admin.importDraft">読み込み</span><input id="import-draft" type="file" accept="application/json" hidden></label>
+        </div>
+        <p class="fine" data-i18n="admin.draftsNote">下書きはこのブラウザ内に保存されます。読み込み時のファイル SHA も保存し、提案時に main と照合します。GitHub のブランチや Pull Request は公開リポジトリ上にあり、秘密情報を置けません。</p>
+        <ul id="draft-list" class="admin-draft-list"></ul>
+      </div>
+    </section>
+
+    <p class="fine" data-i18n="admin.accessNote">管理画面は Cloudflare Access で保護されています。表示上の称号はアクセス権限ではありません。</p>
   </main>
 </body>
 </html>
