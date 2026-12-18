@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-17",
+  "checkedAt": "2026-12-18",
   "source": "GitHub Releases",
   "repositories": {
     "EasyW2IN": {
@@ -21,9 +21,9 @@
         ]
       },
       "prerelease": {
-        "tag": "v1.3.0-beta.1.1",
-        "name": "SWingRDP v1.3.0-beta.1.1",
-        "publishedAt": "2026-12-17",
+        "tag": "v1.3.0-beta.4",
+        "name": "SWingRDP v1.3.0-beta.4",
+        "publishedAt": "2026-12-18",
         "assets": [
           "SHA256SUMS.txt",
           "SWingRDP.apk"
