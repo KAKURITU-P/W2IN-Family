@@ -212,7 +212,20 @@ Chrome 159 で 9 HTML ページ（index, clients, w2in, pads, downloads, develop
 - 画像なし経路: JSON を一時的に変更して確認し、原本へバイト単位で復元
 - 公式 Input・W2IN 適合認証済みとしては扱っていない
 
-## 16. 未検証
+## 16. 分割GODAN 掲載レイアウトと SWingRDP 1.3.0（2026-12-18）
+
+作業ブランチ `feature/split-godan-layout`。Journal の WIP は `feature/w2in-journal`（`5b708dc`）に保持したまま、別ブランチで修正した。
+
+- コミュニティ Input 一覧を `.prose` の外へ出し、shell 全幅にした。
+- 製品名を独立した `h3`、作者・バージョン・ライセンスを `.product-meta` に整理し、リポジトリは `github.com/AoneSenbongi/SplitGODAN` の small-link に統一した。
+- プレビュー画像は 1100px 以上で2列、それ未満は1列。最大 360px で縦横比を維持する。
+- 作者 README の検証状況と、メンテナーによる追加確認（Android 実機・実 RDP 接続環境での拡大操作）を別項目にした。全機能の動作や W2IN 適合性は保証しない。
+- `data/releases.json` を更新し、SWingRDP v1.3.0 と W2IN Box v1.1.1 を反映。`clients.html` の SWingRDP 記述を v1.3.0（ローカル Display ズーム、実験的な Runtime 拡張 API）に合わせ、未検証事項を更新した。
+- 検証: 108ケースで横スクロール 0。pads の Lighthouse は 100 / 100 / 100。リンク 381 / 0 errors、翻訳キー 693 / 0 missing / 0 unused、`update_releases` 17 tests OK。ブラウザコンソールエラー 0。
+- 表示: PC（1440px）は画像2列の左右配置、タブレット（834px）は画像1列の左右配置、スマートフォン（390px）は縦積み。
+- 検証画像: `docs/screenshots/split-godan-layout/`。
+
+## 17. 未検証
 
 - Safari、Firefox、実 Android / iOS 端末、各社 WebView。
 - スクリーンリーダー（NVDA / TalkBack など）による実機読み上げ。

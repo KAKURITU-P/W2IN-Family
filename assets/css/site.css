@@ -1833,10 +1833,14 @@ code {
   border-bottom: 1px solid var(--line);
 }
 
+.third-party-body {
+  min-width: 0;
+}
+
 .third-party-item {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(220px, 320px);
-  gap: 1rem 1.5rem;
+  grid-template-columns: minmax(0, 1fr) minmax(260px, 46%);
+  gap: 1.2rem 2rem;
   align-items: start;
 }
 
@@ -1848,35 +1852,39 @@ code {
   min-width: 0;
 }
 
-.third-party-list .name-text {
+.third-party-name {
   margin: 0;
-  font-weight: 600;
-  color: var(--text-strong);
 }
 
-.third-party-list .meta {
-  margin-left: 0.5rem;
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-  color: var(--muted);
+.third-party-meta {
+  margin-top: 0.15rem;
+  text-transform: none;
+  letter-spacing: 0.02em;
 }
 
 .third-party-desc {
-  margin-top: 0.4rem;
+  margin-top: 0.45rem;
   white-space: pre-line;
 }
 
-.third-party-verification {
+.third-party-verification,
+.third-party-maintainer {
   margin-top: 0.5rem;
+  white-space: pre-line;
 }
 
 .third-party-links {
   margin: 0.4rem 0 0;
 }
 
+.third-party-links .small-link {
+  overflow-wrap: anywhere;
+}
+
 .third-party-media {
   display: grid;
-  gap: 0.8rem;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.9rem;
 }
 
 .third-party-figure {
@@ -1886,15 +1894,28 @@ code {
 .third-party-figure img {
   display: block;
   width: 100%;
+  max-width: 360px;
   height: auto;
+  margin-inline: auto;
   border: 1px solid var(--line);
   background: var(--surface);
 }
 
 .third-party-figure figcaption {
-  margin-top: 0.25rem;
+  max-width: 360px;
+  margin: 0.25rem auto 0;
   font-size: 0.7rem;
   color: var(--muted);
+}
+
+.third-party-notes {
+  margin-top: 1rem;
+}
+
+@media (min-width: 1100px) {
+  .third-party-media {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 @media (max-width: 680px) {
