@@ -3,6 +3,7 @@
   "name": "family",
   "main": "src/worker.js",
   "compatibility_date": "2026-12-18",
+  "keep_vars": true,
   "workers_dev": true,
   "assets": {
     "directory": "./_site",

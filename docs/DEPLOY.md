@@ -27,6 +27,7 @@ deno run -A npm:wrangler@4.173.1 deploy
 Node がある環境では `npx wrangler@4.173.1 login` / `npx wrangler@4.173.1 deploy`。
 
 - 認証は Wrangler の OAuth Device Authorization を使用する。API トークンは不要。
+- `wrangler.jsonc` は `keep_vars: true` を指定し、Cloudflare ダッシュボードで設定した変数・Secret をデプロイで削除しない。
 - 独自 404 は `404.html`、418 は `418.html` として配信する。
 - `/418` と `/418.html` は `run_worker_first` で Worker（`src/worker.js`）が処理し、HTTP 418 と `X-Robots-Tag: noindex` を返す。それ以外のパスは Worker を経由せず静的配信する。`/admin` と `/admin/*` は Access 検証のため Worker が処理する。
 - 既定の HTML 正規化により `/clients.html` は `/clients` へ 307 リダイレクトする。canonical と OGP の URL は拡張子なしの最終 URL に合わせている。
