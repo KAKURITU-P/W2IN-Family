@@ -58,6 +58,15 @@ journal/
 - 画像は記事ディレクトリ内のローカル画像のみ。外部画像はビルドで拒否する。
 - 著者情報と称号は本文から分離し、`authors.json` だけで管理する。
 
+## OGP画像
+
+- 公開記事ごとに `_site/journal/<slug>/ogp.png`（1200×630 PNG）をビルド時に生成する。
+- タイトル、概要、著者・共同著者、各称号、公開日を描画する。
+- 長い文字列は折り返して省略し、称号は指定色のバッジで描く。
+- フォントは `tools/fonts/NotoSansJP-VF.ttf`（SIL OFL-1.1、ビルド時のみ）。実行時の動的生成や外部画像生成 API は使わない。
+- 下書き記事の OGP は生成しない。
+- 記事ページの `og:image`、`og:image:width`、`og:image:height`、`og:image:alt`、`twitter:image` は生成画像を参照し、`twitter:card` は `summary_large_image` とする。個別記事以外は共通 OGP のまま。
+
 ## 著者と称号
 
 `journal/authors.json`:
@@ -86,6 +95,8 @@ journal/
 - 称号の付与・変更はメンテナーが行う。
 - 称号は管理画面の Access 権限とは独立している。`Maintainer` と表示されているだけでは管理 API は利用できない。
 - W2IN 規格の `CONTRIBUTORS.md` や GitHub の権限とは独立している。
+- バッジは `title-badge--<id>` の共通スタイル。指定色は maintainer `#be67f0`、development-team `#0092fa`、contributor `#02c24f`。
+- 白文字の紫・青は WCAG AA 通常文字（4.5:1）を満たさない（実測 3.29:1、3.23:1）。緑は 8.83:1。配色は代表指定のため変更していない。
 
 ## 寄稿手順（一般寄稿者）
 
@@ -111,6 +122,7 @@ python tools/assemble_site.py --with-admin
 
 - `tools/build_journal.py` が `_site/journal/` を生成する。
 - `tools/assemble_site.py` は既存の公開ファイルを集め、Journal を追加する。
+- OGP 生成には Pillow と `tools/fonts/NotoSansJP-VF.ttf`（OFL-1.1）を使う。フォントは公開物に含めない。
 - `--with-admin` を付けた場合だけ `admin/` を `_site/admin/` に含める。GitHub Pages 用の `pages.yml` は付けない。
 - `_site/` は `.gitignore` 済み。
 
@@ -224,7 +236,7 @@ GitHub App が未設定でも公開 Journal は動作する。管理画面の一
 
 ## 検証済み
 
-- 公開 Journal のビルドテスト 12件（空状態、複数記事、称号、複数称号、翻訳、下書き除外、長文/コード/表/画像、raw HTML のエスケープ、外部画像・欠損画像の拒否、未知の称号の拒否、許可外拡張子・偽PNG・過大画像・画像ディレクトリ・symlink の拒否）。
+- 公開 Journal のビルドテスト 14件（空状態、複数記事、称号、複数称号、翻訳、下書き除外、長文/コード/表/画像、raw HTML のエスケープ、外部画像・欠損画像の拒否、未知の称号の拒否、許可外拡張子・偽PNG・過大画像・画像ディレクトリ・symlink の拒否、記事OGPの生成・1200×630・メタタグ、下書きOGPの非生成、長文・混在言語・複数著者のOGP）。
 - Deno テスト 23件（Access JWT の正常・期限切れ・aud/iss 不一致・不正署名・alg none・JWKS 失敗、許可・不許可メール、CSRF/Origin/Content-Type、パストラバーサル、称号の不正変更、公開識別子とメールの分離、expected SHA の検証と競合時の書き込み抑止、GitHub App JWT と PR 作成のモック）。
 - 公開 Journal のブラウザ表示: 記事なし、2記事、称号の有無、翻訳リンク、表・コード・引用・画像、390/834/1440px、日英・明暗。
 - 管理画面のフォーム UI（API スタブ）: フォームと JSON の双方向同期、主著者・共同著者の追加と並べ替え、複数称号・称号なし、Markdown プレビュー（表を含む）、差分、下書きの SHA 保存・復元、記事提案、著者単独提案を確認。日英のラベル・ボタン・状態・入力エラーを確認し、EN 表示に日本語の残存なし。

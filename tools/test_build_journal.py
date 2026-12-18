@@ -11,6 +11,8 @@ import tempfile
 import unittest
 from pathlib import Path
 
+from PIL import Image
+
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import build_journal  # noqa: E402
 
@@ -152,6 +154,17 @@ const x = 1;
         self.assertNotIn("<script>alert(1)</script>", article)
         self.assertNotIn('href="javascript:', article)
         self.assertTrue((self.out / "journal/features/images/pad.png").is_file())
+        ogp = self.out / "journal/features/ogp.png"
+        self.assertTrue(ogp.is_file())
+        with Image.open(ogp) as image:
+            self.assertEqual(image.size, (1200, 630))
+        self.assertIn(
+            'property="og:image" content="https://family.w2in.workers.dev/journal/features/ogp.png"',
+            article,
+        )
+        self.assertIn('property="og:image:width" content="1200"', article)
+        self.assertIn('property="og:image:height" content="630"', article)
+        self.assertIn('name="twitter:card" content="summary_large_image"', article)
 
     def test_external_image_is_rejected(self) -> None:
         self.add_article("external-image", body="![x](https://example.com/x.png)")
@@ -162,6 +175,39 @@ const x = 1;
         self.add_article("missing-image", body="![x](images/missing.png)")
         with self.assertRaises(ValueError):
             self.build()
+
+    def test_draft_ogp_is_not_published(self) -> None:
+        self.add_article("draft-ogp", draft=True)
+        self.build()
+        self.assertFalse((self.out / "journal/draft-ogp/ogp.png").exists())
+
+    def test_ogp_handles_long_multilingual_and_multiple_authors(self) -> None:
+        self.write_authors(
+            {
+                "tester": {
+                    "name": "Test Author",
+                    "titles": ["development-team", "maintainer", "contributor"],
+                },
+                "plain": {"name": "Plain Author"},
+            }
+        )
+        self.add_article(
+            "long-ogp",
+            language="en",
+            title=("A very long English title " * 12).strip(),
+            summary=("A long summary with W2IN and mixed 日本語 text. " * 20).strip(),
+            authors=["tester", "plain"],
+            body="Body",
+        )
+        self.build()
+        ogp = self.out / "journal/long-ogp/ogp.png"
+        with Image.open(ogp) as image:
+            self.assertEqual(image.size, (1200, 630))
+        article = self.read("journal/long-ogp/index.html")
+        self.assertIn("title-badge--development-team", article)
+        self.assertIn("title-badge--maintainer", article)
+        self.assertIn("title-badge--contributor", article)
+        self.assertEqual(article.count("title-badge--"), 3)
 
     def test_unknown_author_title_is_rejected(self) -> None:
         self.write_authors({"tester": {"name": "Test Author", "titles": ["admin"]}})

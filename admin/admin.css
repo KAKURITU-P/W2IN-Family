@@ -262,6 +262,13 @@
   font-size: 0.8rem;
 }
 
+.admin-title-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  margin: 0.3rem 0;
+}
+
 .admin-title-options label {
   display: inline-flex;
   align-items: center;

@@ -3,6 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <base href="/">
   <title data-i18n="meta.title.404">ページが見つかりません - W2IN Family</title>
   <meta name="description" content="指定されたページは見つかりませんでした。">
   <meta name="theme-color" content="#f4f7fa">
@@ -69,14 +70,48 @@
 
   <main id="main">
     <div class="page-head">
-      <div class="shell prose">
+      <div class="shell">
         <span class="kicker">404 / Not Found</span>
-        <h1 data-i18n="notfound.title">ページが見つかりません</h1>
-        <p class="lead" data-i18n="notfound.lead">URL が変更されたか、ページが移動した可能性があります。ポータルのトップから目的のページを選んでください。</p>
-        <div class="button-row">
-          <a class="btn btn-primary" href="index.html" data-i18n="notfound.home">ポータルへ戻る</a>
-          <a class="btn" href="downloads.html" data-i18n="notfound.downloads">ダウンロード</a>
-          <a class="btn" href="developers.html" data-i18n="notfound.developers">開発者向け情報</a>
+        <div class="notfound-hero">
+          <div>
+            <p class="notfound-code" aria-hidden="true">404</p>
+            <h1 data-i18n="notfound.title">ページが見つかりません</h1>
+            <p class="lead" data-i18n="notfound.lead">URL が変更されたか、ページが移動した可能性があります。ポータルのトップから目的のページを選んでください。</p>
+            <div class="button-row">
+              <a class="btn btn-primary" href="index.html" data-i18n="notfound.home">ポータルへ戻る</a>
+              <a class="btn" href="downloads.html" data-i18n="notfound.downloads">ダウンロード</a>
+              <a class="btn" href="developers.html" data-i18n="notfound.developers">開発者向け情報</a>
+            </div>
+          </div>
+          <figure class="notfound-figure">
+            <svg viewBox="0 0 320 220" role="img" aria-labelledby="notfound-svg-title notfound-svg-desc">
+              <title id="notfound-svg-title" data-i18n="notfound.svgTitle">404 の線画</title>
+              <desc id="notfound-svg-desc" data-i18n="notfound.svgDesc">マウスカーソルがコーヒーカップをドラッグしている様子。</desc>
+              <g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M58 98h104v88H58z" stroke="var(--mark-2)" stroke-width="2" stroke-dasharray="6 5"/>
+                <rect x="54" y="94" width="8" height="8" fill="var(--surface)" stroke="var(--mark-2)" stroke-width="2"/>
+                <rect x="158" y="94" width="8" height="8" fill="var(--surface)" stroke="var(--mark-2)" stroke-width="2"/>
+                <rect x="54" y="182" width="8" height="8" fill="var(--surface)" stroke="var(--mark-2)" stroke-width="2"/>
+                <rect x="158" y="182" width="8" height="8" fill="var(--surface)" stroke="var(--mark-2)" stroke-width="2"/>
+                <path d="M30 196c-8-26 8-45 34-52 14-4 25-4 36-2" stroke="var(--mark-3)" stroke-width="2.5" stroke-dasharray="2 8"/>
+                <ellipse cx="108" cy="176" rx="54" ry="8" fill="var(--surface-2)"/>
+                <path d="M74 124h68v26a24 24 0 0 1-24 24h-20a24 24 0 0 1-24-24z" fill="var(--surface)"/>
+                <ellipse cx="108" cy="124" rx="34" ry="7" fill="var(--surface)"/>
+                <path d="M142 132c18-4 20 22 1 20" />
+                <path d="M96 108c-5-7 5-10 0-17M114 108c-5-7 5-10 0-17" stroke="var(--mark-2)"/>
+              </g>
+              <g transform="translate(146 143) scale(1.15)">
+                <path d="M0 0v22l6-5 4 9 4-2-4-9h8z" fill="var(--surface)" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/>
+              </g>
+              <g fill="var(--surface-2)" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round">
+                <path d="M176 20h128v50H214l-14 17 2-17h-26z"/>
+              </g>
+              <text x="240" y="50" text-anchor="middle" font-size="11" fill="currentColor" data-i18n="notfound.bubble">コーヒーポットはどこ？</text>
+            </svg>
+            <figcaption>
+              <a class="notfound-hint" href="418.html" data-i18n="notfound.maybe">ここかも？</a>
+            </figcaption>
+          </figure>
         </div>
       </div>
     </div>

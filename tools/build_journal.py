@@ -15,10 +15,12 @@ import shutil
 import sys
 from dataclasses import dataclass, field
 from datetime import datetime
+from functools import lru_cache
 from pathlib import Path, PurePosixPath
 from urllib.parse import urlsplit
 
 from markdown_it import MarkdownIt
+from PIL import Image, ImageDraw, ImageFont
 
 ROOT = Path(__file__).resolve().parent.parent
 JOURNAL = ROOT / "journal"
@@ -35,6 +37,27 @@ TITLE_KEYS = {
 }
 TITLE_ORDER = ("development-team", "maintainer", "contributor")
 LANG_LABEL = {"ja": "JA", "en": "EN"}
+
+OGP_WIDTH = 1200
+OGP_HEIGHT = 630
+OGP_BG = "#0d141b"
+OGP_LINE = "#24313d"
+OGP_TEXT = "#f2f6fa"
+OGP_MUTED = "#a3b2c0"
+OGP_ACCENT = "#74acd8"
+OGP_MARK2 = "#63b9ca"
+OGP_MARK3 = "#c79ab8"
+TITLE_STYLE = {
+    "maintainer": ("#be67f0", "#ffffff"),
+    "development-team": ("#0092fa", "#ffffff"),
+    "contributor": ("#02c24f", "#000000"),
+}
+TITLE_LABEL = {
+    "maintainer": {"ja": "メンテナー", "en": "Maintainer"},
+    "development-team": {"ja": "開発チーム", "en": "Development Team"},
+    "contributor": {"ja": "コントリビューター", "en": "Contributor"},
+}
+FONT_PATH = ROOT / "tools" / "fonts" / "NotoSansJP-VF.ttf"
 
 
 def fail(message: str) -> None:
@@ -312,7 +335,7 @@ def author_html(author_id: str, authors: dict) -> str:
         name = f'<a href="{html.escape(author["profileUrl"], quote=True)}">{name}</a>'
     titles = [title for title in TITLE_ORDER if title in author.get("titles", [])]
     badges = "".join(
-        f'<span class="tag tag-neutral" data-i18n="{TITLE_KEYS[title][0]}">{TITLE_KEYS[title][1]}</span>'
+        f'<span class="title-badge title-badge--{title}" data-i18n="{TITLE_KEYS[title][0]}">{TITLE_KEYS[title][1]}</span>'
         for title in titles
     )
     return f'<span class="journal-author">{name}{badges}</span>'
@@ -345,6 +368,166 @@ def translation_html(article: Article, by_slug: dict) -> str:
     if not links:
         return ""
     return f'<p class="journal-translation"><span data-i18n="journal.translation">翻訳</span>: {" / ".join(links)}</p>'
+
+
+@lru_cache(maxsize=64)
+def ogp_font(size: int, weight: int) -> ImageFont.FreeTypeFont:
+    if not FONT_PATH.is_file():
+        fail(f"OGP font is missing: {FONT_PATH}")
+    font = ImageFont.truetype(str(FONT_PATH), size)
+    if font.get_variation_axes():
+        font.set_variation_by_axes([weight])
+    return font
+
+
+def text_size(draw: ImageDraw.ImageDraw, text: str, font) -> tuple[int, int, tuple]:
+    box = draw.textbbox((0, 0), text, font=font)
+    return box[2] - box[0], box[3] - box[1], box
+
+
+def wrap_text(draw: ImageDraw.ImageDraw, text: str, font, max_width: int, max_lines: int) -> list[str]:
+    tokens = [token for token in re.findall(r"\s+|[A-Za-z0-9_./:%#@+-]+|.", " ".join(str(text).split())) if token]
+    lines: list[str] = []
+    current = ""
+    index = 0
+    while index < len(tokens) and len(lines) < max_lines:
+        token = tokens[index]
+        if token.isspace():
+            if current:
+                current += " "
+            index += 1
+            continue
+        candidate = current + token
+        if text_size(draw, candidate, font)[0] <= max_width or not current:
+            if not current and text_size(draw, token, font)[0] > max_width:
+                chunk = ""
+                for char in token:
+                    if text_size(draw, chunk + char, font)[0] <= max_width:
+                        chunk += char
+                    else:
+                        lines.append(chunk)
+                        chunk = char
+                        if len(lines) == max_lines:
+                            break
+                current = chunk
+                index += 1
+                continue
+            current = candidate
+            index += 1
+        else:
+            lines.append(current.rstrip())
+            current = ""
+    if current and len(lines) < max_lines:
+        lines.append(current.rstrip())
+    if index < len(tokens) and lines:
+        last = lines[-1]
+        while last and text_size(draw, last + "…", font)[0] > max_width:
+            last = last[:-1]
+        lines[-1] = last.rstrip() + "…"
+    return lines
+
+
+def draw_brand(draw: ImageDraw.ImageDraw, x: int, y: int, size: int) -> None:
+    scale = size / 32
+    draw.rounded_rectangle(
+        [x + 1 * scale, y + 1 * scale, x + 14.5 * scale, y + 31 * scale],
+        radius=1.75 * scale,
+        fill=OGP_TEXT,
+    )
+    draw.rounded_rectangle(
+        [x + 17.5 * scale, y + 1 * scale, x + 31 * scale, y + 13.9 * scale],
+        radius=1.75 * scale,
+        fill=OGP_MARK2,
+    )
+    draw.rounded_rectangle(
+        [x + 17.5 * scale, y + 17.5 * scale, x + 31 * scale, y + 31 * scale],
+        radius=1.75 * scale,
+        outline=OGP_MARK3,
+        width=max(1, int(1.65 * scale)),
+    )
+
+
+def badge_size(draw: ImageDraw.ImageDraw, title: str, language: str, font) -> tuple[str, int, int, tuple]:
+    label = TITLE_LABEL[title][language]
+    width, height, box = text_size(draw, label, font)
+    return label, width + 14, height + 4, box
+
+
+def draw_badge(draw: ImageDraw.ImageDraw, x: int, y: int, title: str, language: str, font) -> int:
+    label, width, height, box = badge_size(draw, title, language, font)
+    background, foreground = TITLE_STYLE[title]
+    draw.rounded_rectangle([x, y, x + width, y + height], radius=4, fill=background)
+    draw.text((x + 7 - box[0], y + 2 - box[1]), label, font=font, fill=foreground)
+    return width
+
+
+def draw_authors(
+    draw: ImageDraw.ImageDraw,
+    article: Article,
+    authors: dict,
+    language: str,
+    x: int,
+    y: int,
+    max_width: int,
+    max_lines: int,
+) -> int:
+    name_font = ogp_font(19, 600)
+    badge_font = ogp_font(15, 700)
+    line_height = 29
+    cursor_x, cursor_y, line = x, y, 1
+    ids = article.authors + article.co_authors
+    for index, author_id in enumerate(ids):
+        author = authors[author_id]
+        titles = [title for title in TITLE_ORDER if title in author.get("titles", [])]
+        name = author["name"]
+        name_width = text_size(draw, name, name_font)[0]
+        badge_widths = [badge_size(draw, title, language, badge_font)[1] for title in titles]
+        unit_width = name_width + sum(width + 5 for width in badge_widths) + 12
+        if cursor_x > x and cursor_x + unit_width > x + max_width:
+            if line == max_lines:
+                draw.text((x + max_width - 18, cursor_y), "…", font=name_font, fill=OGP_MUTED)
+                return cursor_y + line_height
+            line += 1
+            cursor_x = x
+            cursor_y += line_height
+        draw.text((cursor_x, cursor_y), name, font=name_font, fill=OGP_TEXT)
+        cursor_x += name_width + 6
+        for title, width in zip(titles, badge_widths):
+            draw_badge(draw, cursor_x, cursor_y + 2, title, language, badge_font)
+            cursor_x += width + 5
+        cursor_x += 12
+    return cursor_y + line_height
+
+
+def generate_ogp(article: Article, authors: dict, target: Path) -> None:
+    image = Image.new("RGB", (OGP_WIDTH, OGP_HEIGHT), OGP_BG)
+    draw = ImageDraw.Draw(image)
+    draw.rounded_rectangle([48, 36, 1152, 594], radius=18, outline=OGP_LINE, width=2)
+    draw_brand(draw, 84, 64, 40)
+
+    header_font = ogp_font(22, 600)
+    draw.text((136, 70), "W2IN Family", font=header_font, fill=OGP_TEXT)
+    family_width = text_size(draw, "W2IN Family", header_font)[0]
+    draw.text((136 + family_width, 70), " / Journal", font=header_font, fill=OGP_ACCENT)
+    draw.line([84, 116, 1116, 116], fill=OGP_LINE, width=2)
+
+    title_font = ogp_font(46, 700)
+    y = 142
+    for line in wrap_text(draw, article.display_title, title_font, 1032, 3):
+        draw.text((84, y), line, font=title_font, fill=OGP_TEXT)
+        y += 56
+
+    summary_font = ogp_font(24, 400)
+    y += 4
+    for line in wrap_text(draw, article.display_summary, summary_font, 1032, 3):
+        draw.text((84, y), line, font=summary_font, fill=OGP_MUTED)
+        y += 33
+
+    draw_authors(draw, article, authors, article.language, 84, max(y + 20, 445), 1032, 3)
+    draw.text((84, 552), article.published_at, font=ogp_font(17, 400), fill=OGP_MUTED)
+    draw.text((1116, 552), "family.w2in.workers.dev", font=ogp_font(15, 400), fill=OGP_MUTED, anchor="ra")
+    target.parent.mkdir(parents=True, exist_ok=True)
+    image.save(target, "PNG", optimize=True)
 
 
 def chrome() -> tuple[str, str]:
@@ -393,6 +576,10 @@ def page(
     og_title: str | None = None,
     og_description: str | None = None,
     og_image: str | None = None,
+    og_image_width: int | None = None,
+    og_image_height: int | None = None,
+    og_image_alt: str | None = None,
+    twitter_card: str = "summary",
     og_locale: str = "ja_JP",
     article: bool = False,
 ) -> str:
@@ -407,6 +594,14 @@ def page(
     og_image = og_image or f"{SITE}/assets/img/ogp.png"
     escaped_title = html.escape(title)
     escaped_desc = html.escape(description, quote=True)
+    og_image_extra = ""
+    if og_image_width and og_image_height:
+        og_image_extra += f'\n  <meta property="og:image:type" content="image/png">'
+        og_image_extra += f'\n  <meta property="og:image:width" content="{int(og_image_width)}">'
+        og_image_extra += f'\n  <meta property="og:image:height" content="{int(og_image_height)}">'
+    if og_image_alt:
+        og_image_extra += f'\n  <meta property="og:image:alt" content="{html.escape(og_image_alt, quote=True)}">'
+        og_image_extra += f'\n  <meta name="twitter:image:alt" content="{html.escape(og_image_alt, quote=True)}">'
     return f"""<!doctype html>
 <html lang="ja" class="no-js">
 <head>
@@ -421,9 +616,9 @@ def page(
   <meta property="og:title" content="{html.escape(og_title, quote=True)}">
   <meta property="og:description" content="{html.escape(og_description, quote=True)}">
   <meta property="og:url" content="{html.escape(canonical, quote=True)}">
-  <meta property="og:image" content="{html.escape(og_image, quote=True)}">
+  <meta property="og:image" content="{html.escape(og_image, quote=True)}">{og_image_extra}
   <meta property="og:locale" content="{og_locale}">
-  <meta name="twitter:card" content="summary">
+  <meta name="twitter:card" content="{html.escape(twitter_card, quote=True)}">
   <meta name="twitter:title" content="{html.escape(og_title, quote=True)}">
   <meta name="twitter:description" content="{html.escape(og_description, quote=True)}">
   <meta name="twitter:image" content="{html.escape(og_image, quote=True)}">
@@ -522,10 +717,8 @@ def build_article(article: Article, authors: dict, by_slug: dict, out: Path) -> 
     target.mkdir(parents=True, exist_ok=True)
     copy_article_images(article.directory, target)
 
-    og_image = None
-    if article.images:
-        name = PurePosixPath(article.images[0]["path"]).name
-        og_image = f"{SITE}/journal/{article.slug}/images/{name}"
+    generate_ogp(article, authors, target / "ogp.png")
+    og_image = f"{SITE}/journal/{article.slug}/ogp.png"
     updated = (
         f'<div><dt data-i18n="journal.updated">更新日</dt><dd><time datetime="{article.updated_at}">{article.updated_at}</time></dd></div>'
         if article.updated_at
@@ -568,6 +761,10 @@ def build_article(article: Article, authors: dict, by_slug: dict, out: Path) -> 
         og_title=article.display_title,
         og_description=article.display_summary,
         og_image=og_image,
+        og_image_width=OGP_WIDTH,
+        og_image_height=OGP_HEIGHT,
+        og_image_alt=f"{article.display_title} - W2IN Journal",
+        twitter_card="summary_large_image",
         og_locale="ja_JP" if article.language == "ja" else "en_US",
         article=True,
     )

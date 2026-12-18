@@ -35,6 +35,13 @@ The W2IN Family mark (`assets/icons/w2in-family.svg`) and favicon
 | `assets/img/third-party/split-godan/letters.png` | [SplitGODAN](https://github.com/AoneSenbongi/SplitGODAN) `docs/images/letters.png` | MIT, © 2026 AoneSenbongi; unmodified |
 | `assets/img/third-party/split-godan/symbols.png` | [SplitGODAN](https://github.com/AoneSenbongi/SplitGODAN) `docs/images/symbols.png` | MIT, © 2026 AoneSenbongi; unmodified |
 
+## Build-time fonts
+
+Journal OGP images are rendered at build time with Noto Sans JP from
+[Google Fonts](https://github.com/google/fonts/tree/main/ofl/notosansjp), under the
+SIL Open Font License 1.1. The font is kept in `tools/fonts/` and is not
+distributed in the site. The license text is `tools/fonts/OFL.txt`.
+
 ## Other assets
 
 - Fonts: system fonts only. No web fonts are bundled or fetched.

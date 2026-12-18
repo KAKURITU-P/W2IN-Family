@@ -133,10 +133,10 @@
     return state.authors[id] || { name: id, titles: [] };
   }
 
-  function badge(text) {
+  function titleBadge(title) {
     var span = document.createElement("span");
-    span.className = "tag tag-neutral";
-    span.textContent = text;
+    span.className = "title-badge title-badge--" + title;
+    span.textContent = titleLabel(title);
     return span;
   }
 
@@ -184,7 +184,7 @@
       name.textContent = info.name;
     }
     li.appendChild(name);
-    (info.titles || []).forEach(function (title) { li.appendChild(badge(titleLabel(title))); });
+    (info.titles || []).forEach(function (title) { li.appendChild(titleBadge(title)); });
 
     var tools = document.createElement("span");
     tools.className = "admin-author-tools-inline";
@@ -350,6 +350,7 @@
           if (input.checked && titles.indexOf(title) === -1) titles.push(title);
           if (!input.checked) titles = titles.filter(function (item) { return item !== title; });
           state.authors[id].titles = titles;
+          refreshBadges();
           syncAuthorsJson();
           markDirty();
         });
@@ -358,6 +359,15 @@
         titleBox.appendChild(label);
       });
       row.appendChild(titleBox);
+
+      var badgeBox = document.createElement("div");
+      badgeBox.className = "admin-title-badges";
+      function refreshBadges() {
+        badgeBox.replaceChildren();
+        (state.authors[id].titles || []).forEach(function (title) { badgeBox.appendChild(titleBadge(title)); });
+      }
+      refreshBadges();
+      row.appendChild(badgeBox);
 
       var remove = document.createElement("button");
       remove.type = "button";

@@ -36,7 +36,13 @@ ROOT_FILES = ("LICENSE", "NOTICE.md")
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--with-admin", action="store_true", help="include the Access-protected admin assets")
+    parser.add_argument("--base-path", default="/", help="public base path used by the 404 page (default: /)")
     args = parser.parse_args()
+    base_path = args.base_path.strip() or "/"
+    if not base_path.startswith("/"):
+        base_path = "/" + base_path
+    if not base_path.endswith("/"):
+        base_path += "/"
 
     if OUT.exists():
         shutil.rmtree(OUT)
@@ -52,6 +58,15 @@ def main() -> int:
     # Kept in the repository as the source vector, but not published.
     (OUT / "assets" / "icons" / "wingrdpass.xml").unlink(missing_ok=True)
     (OUT / ".nojekyll").touch()
+
+    if base_path != "/":
+        not_found = OUT / "404.html"
+        text = not_found.read_text(encoding="utf-8")
+        marker = '<base href="/">'
+        if marker not in text:
+            print("error: 404.html has no base marker", file=sys.stderr)
+            return 1
+        not_found.write_text(text.replace(marker, f'<base href="{base_path}">', 1), encoding="utf-8")
 
     build_journal(ROOT / "journal", OUT)
     if args.with_admin:

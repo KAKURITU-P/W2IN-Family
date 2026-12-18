@@ -225,7 +225,44 @@ Chrome 159 で 9 HTML ページ（index, clients, w2in, pads, downloads, develop
 - 表示: PC（1440px）は画像2列の左右配置、タブレット（834px）は画像1列の左右配置、スマートフォン（390px）は縦積み。
 - 検証画像: `docs/screenshots/split-godan-layout/`。
 
-## 17. 未検証
+## 17. 404ページ・称号バッジ・記事OGP（2026-12-18）
+
+作業ブランチ `feature/notfound-and-title-badges`。
+
+### 404ページ
+
+- 418ページと共通のヒーロー構成（大きな `404`、見出し、説明、移動ボタン、右側の線画）。
+- SVG は通常の矢印カーソルがコーヒーカップをドラッグする線画。選択枠、点線の移動軌跡、日英対応の吹き出しを含む。
+- 小さな「ここかも？ / Maybe here?」から `418.html` へ遷移する。自動リダイレクトは行わない。
+- `<base>` をビルド時に設定する。Cloudflare は `/`、GitHub Pages は `/W2IN-Family/`（`assemble_site.py --base-path`）。
+- 深い階層 `/a/b/c` で HTTP 404 を返し、CSS、JavaScript、SVG、各移動先リンクが 200 であることを両環境のローカル再現で確認。
+- 418ページの説明を「フッターまたは404ページの小さなリンクから到達」に最小修正。
+- Lighthouse 404: Accessibility 100、Best Practices 100、SEO 100。12ケース（3幅 × 日英 × 明暗）で横スクロール 0。
+
+### 称号バッジ
+
+- 共通 `.title-badge` を使用。指定色は maintainer `#be67f0` / `#ffffff`、development-team `#0092fa` / `#ffffff`、contributor `#02c24f` / `#000000`。`font-weight: 700`。
+- 実測コントラスト比: maintainer **3.29:1**、development-team **3.23:1**、contributor **8.83:1**。
+- 紫・青の白文字は WCAG AA の通常文字 4.5:1 を満たさない。Lighthouse の `color-contrast` が Journal 一覧・記事ページで指摘。配色は代表指定のため変更していない。
+- 記事一覧、記事ページ、共同著者、管理画面の著者表示・称号管理で共通スタイルを使用。称号なしは非表示、複数称号は並列表示。
+
+### 記事OGP
+
+- 公開記事ごとに 1200×630 の PNG を `_site/journal/<slug>/ogp.png` に生成。
+- タイトル、概要、著者・共同著者、各称号、公開日を描画。長文は折り返して省略。
+- Noto Sans JP（SIL OFL-1.1）を `tools/fonts/` に固定し、Pillow 13.0.0 を使用。外部画像生成 API や実行時生成は使わない。
+- 下書き記事の OGP は生成しない。
+- 記事ページに `og:image`、`og:image:width`、`og:image:height`、`og:image:alt`、`twitter:image`、`twitter:card=summary_large_image` を設定。
+- 公開済み2記事と、長文・混在言語・複数著者・複数称号・称号なしのサンプルを目視確認。確認画像は `docs/screenshots/journal-ogp/`。
+- 記事ページの `heading-order` 指摘は、公開済み記事本文の H3 → H5 によるもので、今回の配色やバッジとは別。
+
+### 検証数値
+
+- Python テスト 31 OK、Deno テスト 23 passed。
+- 翻訳キー 833件、不足 0、未使用 0。リンク 397件、0 errors。
+- 132ケース（ポータル9ページ + Journal 2ページ）× 日英 × 明暗 × 390 / 834 / 1440px で横スクロール 0。
+
+## 18. 未検証
 
 - Safari、Firefox、実 Android / iOS 端末、各社 WebView。
 - スクリーンリーダー（NVDA / TalkBack など）による実機読み上げ。
