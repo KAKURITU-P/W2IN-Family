@@ -307,43 +307,46 @@
       var text = doc.createElement('div');
       text.className = 'third-party-text';
 
-      var heading = doc.createElement('p');
-      heading.className = 'name-text';
+      var heading = doc.createElement('h3');
+      heading.className = 'product-title third-party-name';
       var name = item.url ? doc.createElement('a') : doc.createElement('span');
       var href = item.url ? safeHttpsUrl(item.url) : null;
       name.textContent = item.name || '';
       if (href) name.href = href;
       heading.appendChild(name);
-
-      var meta = doc.createElement('span');
-      meta.className = 'meta';
-      var metaParts = [];
-      if (item.author) metaParts.push(item.author);
-      if (item.version) metaParts.push('v' + item.version);
-      if (item.license) metaParts.push(item.license);
-      meta.textContent = metaParts.length ? '  ' + metaParts.join(' · ') : '';
-      heading.appendChild(meta);
       text.appendChild(heading);
+
+      var meta = doc.createElement('p');
+      meta.className = 'product-meta third-party-meta';
+      [item.author, item.version ? 'v' + item.version : '', item.license].forEach(function (value) {
+        if (!value) return;
+        var span = doc.createElement('span');
+        span.textContent = value;
+        meta.appendChild(span);
+      });
+      if (meta.childNodes.length) text.appendChild(meta);
 
       var description = doc.createElement('p');
       description.className = 'small third-party-desc';
       description.textContent = localText(item.description);
       text.appendChild(description);
 
-      var verification = localText(item.verification);
-      if (verification) {
+      ['verification', 'maintainerVerification'].forEach(function (key) {
+        var value = localText(item[key]);
+        if (!value) return;
         var note = doc.createElement('p');
-        note.className = 'fine third-party-verification';
-        note.textContent = verification;
+        note.className = 'fine ' + (key === 'verification' ? 'third-party-verification' : 'third-party-maintainer');
+        note.textContent = value;
         text.appendChild(note);
-      }
+      });
 
       if (href) {
         var links = doc.createElement('p');
         links.className = 'third-party-links';
         var link = doc.createElement('a');
+        link.className = 'small-link';
         link.href = href;
-        link.textContent = 'GitHub';
+        link.textContent = href.replace(/^https:\/\//, '').replace(/\/$/, '');
         links.appendChild(link);
         text.appendChild(links);
       }

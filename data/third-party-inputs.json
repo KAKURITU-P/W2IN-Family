@@ -9,6 +9,7 @@
     "license": "SPDX license identifier",
     "description": { "ja": "Japanese description; use \\n\\n for paragraphs", "en": "English description; use \\n\\n for paragraphs" },
     "verification": { "ja": "Optional verification note from the author's README", "en": "Optional English verification note" },
+    "maintainerVerification": { "ja": "Optional additional confirmation by a maintainer", "en": "Optional English maintainer note" },
     "images": "Optional array of {src, width, height, alt:{ja,en}, caption:{ja,en}}; src is a local path below assets/"
   },
   "items": [
@@ -23,8 +24,12 @@
         "en": "SplitGODAN is a W2IN input panel for operating a PC with both thumbs while holding a smartphone vertically. It combines a split GODAN layout, with vowels on the left and consonants on the right, with a central trackpad.\n\nIt supports flick text input, switching to the symbol layout, mouse operation and scrolling. It also supports zooming and panning through SWingRDP's experimental custom API."
       },
       "verification": {
-        "ja": "作者 README: 0.1.9 は SWingRDP の実験的な表示制御 API に対応。自動テストと模擬接続での SDK 呼び出しは確認済みですが、Android 実機と実 RDP での表示は未検証です。W2IN 適合性試験は未実施で、未署名の試作版です。端末側のズームには SWingRDP 1.3.0-beta.4 以降で独自拡張権限の承認が必要です。",
-        "en": "Author README: 0.1.9 supports SWingRDP's experimental display-control API. Automated tests and SDK calls over a mock connection are confirmed, but display on Android devices and over real RDP is unverified. W2IN conformance has not been tested, and this is an unsigned prototype. On-device zoom requires SWingRDP 1.3.0-beta.4 or later and approval of the custom extension permission."
+        "ja": "作者 README: 0.1.9 は SWingRDP の実験的な表示制御 API に対応。自動テストと模擬接続での SDK 呼び出しは確認済みですが、Android 実機と実 RDP での表示は未検証です。W2IN 適合性試験は未実施で、未署名の試作版です。端末側のズームには SWingRDP の独自拡張権限の承認が必要です。",
+        "en": "Author README: 0.1.9 supports SWingRDP's experimental display-control API. Automated tests and SDK calls over a mock connection are confirmed, but display on Android devices and over real RDP is unverified. W2IN conformance has not been tested, and this is an unsigned prototype. On-device zoom requires approval of SWingRDP's custom extension permission."
+      },
+      "maintainerVerification": {
+        "ja": "メンテナーによる追加確認: v0.1.9 の Android 実機・実 RDP 接続環境で、表示の拡大操作を確認済みです。全機能の動作や W2IN 規格への適合性を保証するものではありません。",
+        "en": "Additional confirmation by a maintainer: zoom was verified in v0.1.9 on an Android device over a real RDP connection. This does not guarantee every feature or W2IN conformance."
       },
       "images": [
         {
