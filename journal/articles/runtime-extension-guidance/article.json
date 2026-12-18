@@ -1,0 +1,44 @@
+{
+  "slug": "runtime-extension-guidance",
+  "language": "ja",
+  "title": {
+    "ja": "W2IN規格を変更しないRuntime独自拡張の設計指針",
+    "en": "Runtime Extension Design Guidance Without Changing W2IN"
+  },
+  "summary": {
+    "ja": "SWingRDPと分割GODANの先行事例を背景に、Runtime独自拡張の設計指針を整備しました。W2IN 1.0を変更することなく、実装の自由度と安全性の両立を目指す補助文書の制定経緯を紹介します。",
+    "en": "Drawing on the implementation experience of SWingRDP and SplitGODAN, this article introduces the rationale behind the Runtime Extension Design Guidance, an informative document intended to balance implementation freedom and security without modifying W2IN 1.0."
+  },
+  "authors": [
+    "planning-department"
+  ],
+  "coAuthors": [
+    "w2in-specification-team"
+  ],
+  "publishedAt": "2026-12-18",
+  "categories": [
+    "規格・設計"
+  ],
+  "tags": [
+    "W2IN",
+    "SWingRDP",
+    "SplitGODAN",
+    "Runtime"
+  ],
+  "body": {
+    "ja": "body.ja.md"
+  },
+  "images": [
+    {
+      "path": "images/----------2026-12-18-231557.png",
+      "alt": {
+        "ja": "",
+        "en": ""
+      },
+      "caption": {
+        "ja": "",
+        "en": ""
+      }
+    }
+  ]
+}
