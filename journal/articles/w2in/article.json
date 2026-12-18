@@ -1,0 +1,23 @@
+{
+  "slug": "w2in",
+  "language": "ja",
+  "title": {
+    "ja": "W2IN通信を開設!!",
+    "en": "Open W2IN Journal"
+  },
+  "summary": {
+    "ja": "W2IN通信を開設したお知らせ兼journalテスト"
+  },
+  "authors": [
+    "kakuritup"
+  ],
+  "coAuthors": [],
+  "publishedAt": "2026-12-18",
+  "categories": [],
+  "tags": [],
+  "body": {
+    "ja": "body.ja.md"
+  },
+  "images": [],
+  "profileUrl": "https://github.com/KAKURITU-P"
+}
