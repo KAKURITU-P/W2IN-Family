@@ -1,8 +1,13 @@
+import { handleAdmin } from "./admin.js";
+
 const TEAPOT_PATHS = new Set(["/418", "/418.html"]);
 
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+
+    const admin = await handleAdmin(request, env);
+    if (admin) return admin;
 
     if (!TEAPOT_PATHS.has(url.pathname)) {
       return env.ASSETS.fetch(request);

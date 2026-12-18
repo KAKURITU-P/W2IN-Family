@@ -3,9 +3,12 @@
 
 This mirrors the published file set of .github/workflows/pages.yml:
 only the portal pages, assets, data, i18n, LICENSE and NOTICE.md are copied.
+The Journal is generated from journal/; admin/ is included only with
+--with-admin (after Cloudflare Access is configured).
 """
 from __future__ import annotations
 
+import argparse
 import shutil
 import sys
 from pathlib import Path
@@ -31,6 +34,10 @@ ROOT_FILES = ("LICENSE", "NOTICE.md")
 
 
 def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--with-admin", action="store_true", help="include the Access-protected admin assets")
+    args = parser.parse_args()
+
     if OUT.exists():
         shutil.rmtree(OUT)
     OUT.mkdir(parents=True)
@@ -47,6 +54,12 @@ def main() -> int:
     (OUT / ".nojekyll").touch()
 
     build_journal(ROOT / "journal", OUT)
+    if args.with_admin:
+        admin = ROOT / "admin"
+        if not admin.is_dir():
+            print("error: admin/ is missing", file=sys.stderr)
+            return 1
+        shutil.copytree(admin, OUT / "admin")
 
     count = sum(1 for path in OUT.rglob("*") if path.is_file())
     print(f"assembled {OUT} ({count} files)")

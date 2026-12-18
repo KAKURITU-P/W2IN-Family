@@ -7,6 +7,8 @@
 
   var doc = document;
   var root = doc.documentElement;
+  var SCRIPT_URL = document.currentScript ? document.currentScript.src : '';
+  var SITE_ROOT = SCRIPT_URL ? new URL('../../', SCRIPT_URL) : doc.baseURI;
 
   function t(key, ja, en) {
     var fallback = root.lang === 'en' ? en : ja;
@@ -237,7 +239,7 @@
   }
 
   if (doc.querySelector('[data-release], [data-release-files], [data-release-assets], [data-release-checked]')) {
-    fetch(new URL('data/releases.json', doc.baseURI), { credentials: 'same-origin' })
+    fetch(new URL('data/releases.json', SITE_ROOT), { credentials: 'same-origin' })
       .then(function (response) {
         if (!response.ok) throw new Error('HTTP ' + response.status);
         return response.json();
@@ -387,7 +389,7 @@
   }
 
   if (doc.getElementById('third-party-list')) {
-    fetch(new URL('data/third-party-inputs.json', doc.baseURI), { credentials: 'same-origin' })
+    fetch(new URL('data/third-party-inputs.json', SITE_ROOT), { credentials: 'same-origin' })
       .then(function (response) {
         if (!response.ok) throw new Error('HTTP ' + response.status);
         return response.json();

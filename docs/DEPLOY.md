@@ -15,9 +15,10 @@
 
 ## 方法 A: Cloudflare Workers Static Assets（現行）
 
-`wrangler.jsonc` は Worker 名 `family`、`assets.directory` `./_site`、`not_found_handling` `404-page` を指定する。
+`wrangler.jsonc` は Worker 名 `family`、`assets.directory` `./_site`、`not_found_handling` `404-page`、`run_worker_first` に `/418`・`/418.html`・`/admin`・`/admin/*` を指定する。
 
 ```powershell
+python -m pip install -r tools/requirements.txt
 python tools/assemble_site.py
 deno run -A npm:wrangler@4.173.1 login --device
 deno run -A npm:wrangler@4.173.1 deploy
@@ -27,7 +28,7 @@ Node がある環境では `npx wrangler@4.173.1 login` / `npx wrangler@4.173.1 
 
 - 認証は Wrangler の OAuth Device Authorization を使用する。API トークンは不要。
 - 独自 404 は `404.html`、418 は `418.html` として配信する。
-- `/418` と `/418.html` は `run_worker_first` で Worker（`src/worker.js`）が処理し、HTTP 418 と `X-Robots-Tag: noindex` を返す。それ以外のパスは Worker を経由せず静的配信する。
+- `/418` と `/418.html` は `run_worker_first` で Worker（`src/worker.js`）が処理し、HTTP 418 と `X-Robots-Tag: noindex` を返す。それ以外のパスは Worker を経由せず静的配信する。`/admin` と `/admin/*` は Access 検証のため Worker が処理する。
 - 既定の HTML 正規化により `/clients.html` は `/clients` へ 307 リダイレクトする。canonical と OGP の URL は拡張子なしの最終 URL に合わせている。
 - 無料枠で運用し、広告・アクセス解析は導入しない。
 
@@ -36,10 +37,17 @@ Node がある環境では `npx wrangler@4.173.1 login` / `npx wrangler@4.173.1 
 Cloudflare の Workers Builds の Git 連携を優先する。Cloudflare ダッシュボードで Worker `family` をリポジトリへ接続し、次を設定する。
 
 - Production branch: `main`
-- Build command: `python tools/assemble_site.py`
+- Build command: `python -m pip install -r tools/requirements.txt && python tools/assemble_site.py`（管理画面を含める場合は Access 設定後に `--with-admin`）
 - Deploy command: `npx wrangler deploy`
 
 これにより API トークンを GitHub に置かずに main 更新でデプロイできる。Git 連携の設定には Cloudflare ダッシュボードと GitHub の認証が必要なため、リポジトリ内のワークフローでは行わない。設定が完了するまでは手動の Wrangler デプロイを使う。
+
+### Journal と管理画面
+
+- 公開 Journal は `python tools/assemble_site.py` で `_site/journal/` に生成する。
+- 管理画面は `python tools/assemble_site.py --with-admin` でのみ含める。Cloudflare Access の設定が完了するまで本番では使わない。
+- GitHub Pages の `pages.yml` は `--with-admin` を使わない。
+- 詳細は [JOURNAL.md](JOURNAL.md)。
 
 ## 方法 B: GitHub Pages（旧・当面維持）
 

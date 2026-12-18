@@ -15,6 +15,8 @@
   var DEFAULT_LANG = 'ja';
   var SUPPORTED = ['ja', 'en'];
   var STORAGE_KEY = 'w2in.lang';
+  var SCRIPT_URL = document.currentScript ? document.currentScript.src : '';
+  var SITE_ROOT = SCRIPT_URL ? new URL('../../', SCRIPT_URL) : document.baseURI;
 
   var current = DEFAULT_LANG;
   var dictionary = null;
@@ -112,7 +114,7 @@
 
   function loadEnglish() {
     if (dictionary) return Promise.resolve(dictionary);
-    return fetch(new URL('i18n/en.json', document.baseURI), { credentials: 'same-origin' })
+    return fetch(new URL('i18n/en.json', SITE_ROOT), { credentials: 'same-origin' })
       .then(function (response) {
         if (!response.ok) throw new Error('HTTP ' + response.status);
         return response.json();

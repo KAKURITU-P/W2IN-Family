@@ -29,6 +29,9 @@ jobs:
         with:
           python-version: "3.12"
 
+      - name: Install Journal build dependency
+        run: python -m pip install -r tools/requirements.txt
+
       - name: Assemble static site
         run: python tools/assemble_site.py
 
