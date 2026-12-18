@@ -7,6 +7,18 @@
         "development-team"
       ],
       "profileUrl": "https://github.com/KAKURITU-P"
+    },
+    "w2in-specification-team": {
+      "name": "開発部 W2IN規格制定チーム",
+      "titles": [
+        "development-team"
+      ]
+    },
+    "planning-department": {
+      "name": "企画部",
+      "titles": [
+        "maintainer"
+      ]
     }
   }
 }
