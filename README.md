@@ -1,6 +1,6 @@
 # W2IN Family Portal
 
-[日本語](README.ja.md) | [Portal](https://kakuritu-p.github.io/W2IN-Family/)
+[日本語](README.ja.md) | [Portal](https://family.w2in.workers.dev/)
 
 Find the right W2IN Family product for your use case. This portal introduces the RDP clients, the W2IN open Input spec, ready-made Input packages, and creation tools so users and developers can compare options and jump to downloads/docs.
 

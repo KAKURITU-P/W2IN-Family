@@ -182,7 +182,22 @@ Chrome 159 で 9 HTML ページ（index, clients, w2in, pads, downloads, develop
 - Lighthouse `w2in.html`: Accessibility 100、Best Practices 100、SEO 100。
 - リンク 374 / 0 errors、翻訳キー 692 / 0 missing / 0 unused、`update_releases` 17 tests OK。
 
-## 14. 未検証
+## 14. Cloudflare Workers Static Assets 移行（2026-12-18）
+
+作業ブランチ `feature/cloudflare-workers-assets`。Wrangler 4.173.1 の OAuth Device Authorization で Cloudflare Workers へ手動デプロイした。
+
+- Worker: `family`、公開 URL: <https://family.w2in.workers.dev/>、Version ID `53500261-6f4f-4b40-a37b-812ef9735cf1`
+- 配信: `_site` のみ（`wrangler.jsonc`、`tools/assemble_site.py`）
+- 418: `/418` と `/418.html` は `run_worker_first` で Worker が処理し、HTTP 418 と `X-Robots-Tag: noindex` を返す。`418.html` に `<meta name="robots" content="noindex">` も追加
+- 実測: `/` 200、`/clients` 200、`/missing-page` 404、`/418` 418、`/418.html` 418、`/assets/w2in/418-Teapot-1913.8.16.w2in` 200（SHA-256 `961880ac...7af5` 一致）
+- `/clients.html` は Cloudflare の HTML 正規化で `/clients` へ 307（最終 URL は 200）。GitHub Pages は両方 200
+- 108ケース（9ページ × 日英 × 明暗 × 390 / 834 / 1440px）で横スクロール 0
+- 英語9ページのコンソール: 418 の document status 以外はエラーなし。418 の1件は 418 応答自体によるブラウザの記録で、スクリプトエラーではない
+- 公開物: `_site` 31ファイル。`wrangler.jsonc`、`README.md`、`docs/` は 404
+- EasyW2IN の Web アプリリンクは新公開先から HTTP 200 を確認
+- 自動デプロイ: `.github/workflows/cloudflare.yml` は CI 用認証情報が未設定のため未稼働。OAuth は対話認証のため CI では使えない
+
+## 15. 未検証
 
 - Safari、Firefox、実 Android / iOS 端末、各社 WebView。
 - スクリーンリーダー（NVDA / TalkBack など）による実機読み上げ。

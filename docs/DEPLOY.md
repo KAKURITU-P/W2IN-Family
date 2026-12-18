@@ -1,18 +1,41 @@
-# GitHub Pages へのデプロイ
+# デプロイと公開
 
-公開 URL: <https://kakuritu-p.github.io/W2IN-Family/>
+公開 URL（現行）: <https://family.w2in.workers.dev/>
+公開 URL（旧・当面維持）: <https://kakuritu-p.github.io/W2IN-Family/>
 
-最終確認: 2026-12-15
+最終確認: 2026-12-18
 
 ## 構成
 
 - 完全な静的サイト。サーバー側の処理はない。
 - HTML / CSS / JavaScript のみ。ビルドツールやフレームワークは必須ではない。
-- すべてのリンクは相対パスで、`/W2IN-Family/` のようなサブディレクトリ配信に対応する。
+- すべてのリンクは相対パスで、ルート配信（Cloudflare Workers）と `/W2IN-Family/` のようなサブディレクトリ配信（GitHub Pages）の両方に対応する。
 - 外部 CDN、Web フォント、広告、アクセス解析、追跡スクリプトは使わない。
 - `.nojekyll` を配置し、Jekyll の処理を無効にする。
 
-## 方法 A: GitHub Actions（同梱のワークフロー）
+## 方法 A: Cloudflare Workers Static Assets（現行）
+
+`wrangler.jsonc` は Worker 名 `family`、`assets.directory` `./_site`、`not_found_handling` `404-page` を指定する。
+
+```powershell
+python tools/assemble_site.py
+deno run -A npm:wrangler@4.173.1 login --device
+deno run -A npm:wrangler@4.173.1 deploy
+```
+
+Node がある環境では `npx wrangler@4.173.1 login` / `npx wrangler@4.173.1 deploy`。
+
+- 認証は Wrangler の OAuth Device Authorization を使用する。API トークンは不要。
+- 独自 404 は `404.html`、418 は `418.html` として配信する。
+- `/418` と `/418.html` は `run_worker_first` で Worker（`src/worker.js`）が処理し、HTTP 418 と `X-Robots-Tag: noindex` を返す。それ以外のパスは Worker を経由せず静的配信する。
+- 既定の HTML 正規化により `/clients.html` は `/clients` へ 307 リダイレクトする。canonical と OGP の URL は拡張子なしの最終 URL に合わせている。
+- 無料枠で運用し、広告・アクセス解析は導入しない。
+
+### 自動デプロイ
+
+`.github/workflows/cloudflare.yml` は main への push と手動実行に対応する。ただし GitHub Actions は OAuth の対話認証を使えないため、CI 用の認証情報（API トークンまたは Cloudflare Workers Builds の Git 連携）が設定されるまで自動デプロイは動かない。それまでは手動の Wrangler デプロイを現行手順とする。
+
+## 方法 B: GitHub Pages（旧・当面維持）
 
 `.github/workflows/pages.yml` が `main` への push または手動実行でサイトを公開する。
 
@@ -28,13 +51,13 @@
 
 `.github/workflows/update-releases.yml` が1時間ごと（毎時17分）と手動実行で `data/releases.json` を更新する。
 
-- 変更があるときだけ `github-actions[bot]` 名義でコミットし、`pages.yml` を dispatch して再デプロイする。変更がなければコミットも再デプロイもしない。
+- 変更があるときだけ `github-actions[bot]` 名義でコミットし、`pages.yml` と `cloudflare.yml` を dispatch して再デプロイする。変更がなければコミットも再デプロイもしない。
 - 取得・検証に失敗した場合は既存データを保持し、ジョブを失敗させる。
 - 更新ワークフローは `contents: write`（コミット）と `actions: write`（Pages ワークフローの dispatch）を使う。製品リポジトリへの書き込みは行わない。
 
 詳細は [UPDATE-PRODUCTS.md](UPDATE-PRODUCTS.md)。
 
-## 方法 B: ブランチからの配信
+## 方法 C: ブランチからの配信
 
 Actions を使わない場合:
 
@@ -61,16 +84,14 @@ python -m http.server 8000
 
 ## 公開結果
 
-- 公開日: 2026-12-15
-- URL: <https://kakuritu-p.github.io/W2IN-Family/>
-- 方式: GitHub Actions（Source: GitHub Actions、`build_type=workflow`）
-- ワークフロー実行: run `49463115866`（3回目の試行で成功）
-- 公開コミット: `2a2f511`
-- 初回の deploy ジョブは `github-pages` 環境のブランチポリシーが `feature/portal-site` のみを許可していたため失敗。既定ブランチを `main` に変更し、`main` のポリシーを追加して再実行した。
-- 公開後の確認: `docs/VERIFICATION.md` の「公開後の検証」。
+- 2026-12-18: Cloudflare Workers Static Assets へ `family` をデプロイ。URL: <https://family.w2in.workers.dev/>。Wrangler 4.173.1、OAuth Device Authorization。
+- 2026-12-15: GitHub Pages を公開（旧）。URL: <https://kakuritu-p.github.io/W2IN-Family/>。workflow run `49463115866`、公開コミット `2a2f511`。
+- 初回の Pages deploy ジョブは `github-pages` 環境のブランチポリシーが `feature/portal-site` のみを許可していたため失敗。既定ブランチを `main` に変更し、`main` のポリシーを追加して再実行した。
+- 公開後の確認: `docs/VERIFICATION.md`。
 
 ## 未設定のもの
 
-- カスタムドメイン: なし（`*.github.io` のまま）。
+- カスタムドメイン: なし。Cloudflare は `*.workers.dev`、GitHub Pages は `*.github.io`。
 - CNAME ファイル: なし。
 - アクセス解析: なし（方針として導入しない）。
+- Cloudflare の CI 用認証: 未設定（自動デプロイは未稼働）。

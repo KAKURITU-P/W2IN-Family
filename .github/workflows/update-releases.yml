@@ -56,5 +56,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         # A push made with GITHUB_TOKEN does not trigger another workflow,
-        # so dispatch the Pages workflow explicitly.
-        run: gh workflow run pages.yml --ref main
+        # so dispatch both deployment workflows explicitly.
+        run: |
+          gh workflow run pages.yml --ref main
+          gh workflow run cloudflare.yml --ref main

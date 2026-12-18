@@ -1,5 +1,6 @@
 build/
 _site/
+.wrangler/
 *.tmp
 __pycache__/
 *.pyc

@@ -1,6 +1,6 @@
 # W2IN Family Portal
 
-[English](README.md) | [ポータル](https://kakuritu-p.github.io/W2IN-Family/)
+[English](README.md) | [ポータル](https://family.w2in.workers.dev/)
 
 用途に合った W2IN Family 製品を見つけるためのポータルです。RDP クライアント、公開 Input 仕様 W2IN、すぐ使える Input パッケージ、制作ツールを比較し、ダウンロードやドキュメントへ移動できます。
 
