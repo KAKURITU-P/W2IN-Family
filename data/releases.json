@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-18",
+  "checkedAt": "2026-12-19",
   "source": "GitHub Releases",
   "repositories": {
     "EasyW2IN": {
@@ -20,7 +20,15 @@
           "SWingRDP.apk"
         ]
       },
-      "prerelease": null
+      "prerelease": {
+        "tag": "v1.4.0-rc.1",
+        "name": "SWingRDP v1.4.0 RC1",
+        "publishedAt": "2026-12-19",
+        "assets": [
+          "SHA256SUMS.txt",
+          "SWingRDP.apk"
+        ]
+      }
     },
     "W2In": {
       "url": "https://github.com/KAKURITU-P/W2In",
